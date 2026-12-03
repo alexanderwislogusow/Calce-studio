@@ -127,6 +127,7 @@ pre{background:#f4f6ff;border:1px solid var(--bd);border-radius:12px;padding:10p
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--bd);background:#eef0fb}
 #lb{position:fixed;inset:0;background:#000d;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:12px}#lb img{max-width:100%;max-height:78vh;border-radius:12px}#lb .row{width:100%;max-width:420px}
 #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#161c40;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;z-index:70;display:none;max-width:90%;text-align:center}
+#upd{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);max-width:520px;margin:auto;background:#161c40;color:#fff;border-radius:18px;padding:12px 14px;z-index:65;display:none;align-items:center;justify-content:space-between;gap:10px;font-size:14px;box-shadow:0 12px 30px #0005}#upd button{border:0;border-radius:12px;background:#fff;color:#161c40;font-weight:700;padding:9px 14px;font-family:inherit;flex:none}
 .inv{border:1px solid var(--bd);border-radius:18px;background:#fff;padding:12px;margin-bottom:10px}.inv.low{border-color:#f0b4ad;background:#fff7f6}
 .inv .ih{display:flex;justify-content:space-between;align-items:center;gap:10px}.inv .nm{font-weight:700;font-size:15px}
 .iq{display:flex;align-items:center;gap:6px}.iq button{border:0;background:var(--s2);color:var(--a);width:38px;height:38px;border-radius:12px;font-size:20px;font-weight:700}.iq .qv{width:auto;min-width:74px;padding:0 8px;font-size:13px;font-weight:600;color:var(--t)}.iq .qv b{font-size:18px;display:block;line-height:1.1}
@@ -269,12 +270,14 @@ pre{background:#f4f6ff;border:1px solid var(--bd);border-radius:12px;padding:10p
 <section id="p6" class="panel">
  <div class="card"><h2>Team verbinden</h2>
   <div class="tst" id="tst">Nicht verbunden. Rezepte bleiben nur auf diesem Handy.</div>
-  <label>Firebase-Konfiguration</label>
-  <textarea id="fbcfg" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." };'></textarea>
-  <div class="row mt"><div><label>Teamcode (mind. 8 Zeichen)</label><input id="tcode" autocapitalize="none" autocomplete="off"></div><div><label>Dein Name</label><input id="tname"></div></div>
+  <div class="row"><div><label>Teamcode (mind. 8 Zeichen)</label><input id="tcode" autocapitalize="none" autocomplete="off"></div><div><label>Dein Name</label><input id="tname"></div></div>
   <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:var(--t);font-weight:500"><input type="checkbox" id="tauto"> Neue Rezepte automatisch teilen</label>
   <button class="btn" id="tcon">Verbinden</button><button class="btn g" id="tdis">Trennen</button>
-  <div class="src">Der Teamcode ist wie ein gemeinsames Passwort. Wer Code und Konfiguration kennt, kann Rezepte, geteilte Projekte, Fotos und das Lager des Teams lesen und ändern. Gib den Code nur an Menschen weiter, denen du vertraust.</div>
+  <details><summary>Anderes Firebase-Projekt verwenden</summary>
+   <div class="src">Nur nötig, wenn ihr ein anderes Firebase-Projekt nutzt. Leer lassen, dann gilt das eingebaute Projekt.</div>
+   <textarea id="fbcfg" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." };'></textarea>
+  </details>
+  <div class="src">Der Teamcode ist wie ein gemeinsames Passwort. Wer ihn kennt, kann Rezepte, geteilte Projekte, Fotos und das Lager des Teams lesen und ändern. Gib den Code nur an Menschen weiter, denen du vertraust. Schreibe ihn beim Eintippen genau so, wie ihn dein Team verwendet.</div>
  </div>
  <div class="card"><h2>Daten sichern</h2>
   <div class="src" style="margin-top:0">Projekte, Rezepte, Lager, Eigene Werte und Fotos als Datei sichern oder wieder einlesen. Die Team-Verbindung ist nicht enthalten.</div>
@@ -317,10 +320,12 @@ service cloud.firestore {
   <button class="btn g" id="rcopy">Regeln kopieren</button>
  </div>
  <div class="card"><h2>Deine Base-Nummern</h2><div class="bm" id="bmg"></div></div>
+ <div class="src" style="text-align:center;margin-bottom:12px">Calce Studio · Version <span id="ver"></span></div>
 </section>
 </main>
 <div id="lb"><img id="lbi" alt=""><div class="row"><button class="btn g" id="lbx" style="margin:0">Schließen</button><button class="btn dg" id="lbd" style="margin:0">Löschen</button></div></div>
 <div id="toast"></div>
+<div id="upd"><span>Neue Version verfügbar.</span><button id="updb">Aktualisieren</button></div>
 <div id="prt"></div>
 
 <script>
@@ -359,21 +364,23 @@ $("rz").onclick=()=>{cu={};localStorage.removeItem("cs_cu2");calc()};
 $("mx").innerHTML=MIX.map(c=>`<button class="pill">${c}</button>`).join("");
 document.querySelectorAll("#mx .pill").forEach(p=>p.onclick=()=>{$("code").value=p.textContent;calc()});
 var CL={on:false,items:[],uid:null,push:null,rm:null,pPush:null,pDel:null,iSet:null,iInc:null,iDel:null,phPush:null,phDel:null,phWatch:null,perr:"",ierr:"",err:""};
+const FB_DEFAULT={apiKey:"AIzaSyAm2dfHYrCa9FteDmOGk5yUPZhHHiM6CAg",authDomain:"artidecorative-71371.firebaseapp.com",projectId:"artidecorative-71371",storageBucket:"artidecorative-71371.firebasestorage.app",messagingSenderId:"1075009049855",appId:"1:1075009049855:web:892d02a1d58c53129aa8ca"};
 const rec=()=>{try{return JSON.parse(localStorage.getItem("cs_rec")||"[]")}catch(e){return[]}};
 const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function lines(x,b){return (x.p||[]).map(q=>`${esc(q.n)}: <b style="color:var(--t)">${f1((+q.ml||0)*b)} ml</b>`).join("<br>")}
 function book(){const r=rec(),b=bk();$("bk2").innerHTML=r.length?r.map((x,i)=>`<div class="rc"><div class="t"><span>${esc(x.n)}</span><span><button class="x" onclick="shr(${i})">Teilen</button> <button class="x" onclick="del(${i})">Löschen</button></span></div><div class="l">${lines(x,b)}</div></div>`).join(""):'<div class="empty">Noch keine Rezepte gespeichert.</div>';teamRender()}
 function teamRender(){const st=$("tst"),b=bk();if(!st)return;const t2=()=>{const x=$("tst2");if(x){x.className=st.className;x.textContent=st.textContent}};
- if(CL.err){st.className="tst er";st.textContent="Fehler: "+CL.err}else if(CL.on){st.className="tst ok";st.textContent="Verbunden · Team "+(JSON.parse(localStorage.getItem("cs_fb")||"{}").code||"")}else if(localStorage.getItem("cs_fb")){st.className="tst";st.textContent="Verbinde …"}else{st.className="tst";st.textContent="Nicht verbunden. Verbinden unter Einstellungen (Zahnrad oben rechts)."}
+ if(CL.err){st.className="tst er";st.textContent="Fehler: "+CL.err}else if(CL.on){st.className="tst ok";st.textContent="Verbunden · Team "+(JSON.parse(localStorage.getItem("cs_fb")||"{}").code||"")}else if(localStorage.getItem("cs_fb")){st.className="tst";st.textContent="Verbinde …"}else{st.className="tst";st.textContent="Nicht verbunden. Teamcode und Namen eintragen und auf Verbinden tippen."}
  t2();$("tm").innerHTML=CL.on?(CL.items.length?CL.items.map(x=>`<div class="rc"><div class="t"><span>${esc(x.n)}</span>${x.uid===CL.uid?`<button class="x" onclick="trm('${esc(x.id)}')">Löschen</button>`:""}</div><div class="l">von <b style="color:var(--t)">${esc(x.by||"?")}</b><br>${lines(x,b)}</div></div>`).join(""):'<div class="empty">Noch keine geteilten Rezepte.</div>'):"";
  if(window.__ready){renderHome();renderShareUi();renderInv()}}
 window.teamRender=teamRender;window.trm=id=>{if(CL.rm&&confirm("Geteiltes Rezept löschen?"))CL.rm(id)};
 window.shr=i=>{const x=rec()[i];if(!x)return;if(!CL.push){alert("Erst unter Einstellungen das Team verbinden.");return}CL.push(x).then(()=>alert("Mit Team geteilt")).catch(e=>alert("Fehler: "+e.message))};
-(function(){let c=null;try{c=JSON.parse(localStorage.getItem("cs_fb")||"null")}catch(e){}if(c){$("fbcfg").value=JSON.stringify(c.cfg);$("tcode").value=c.code||"";$("tname").value=c.name||""}$("tauto").checked=localStorage.getItem("cs_auto")=="1"})();
+(function(){let c=null;try{c=JSON.parse(localStorage.getItem("cs_fb")||"null")}catch(e){}if(c){if(c.cfg&&c.cfg.apiKey&&c.cfg.apiKey!=FB_DEFAULT.apiKey)$("fbcfg").value=JSON.stringify(c.cfg);$("tcode").value=c.code||"";$("tname").value=c.name||""}$("tauto").checked=localStorage.getItem("cs_auto")=="1"})();
 $("tauto").onchange=e=>localStorage.setItem("cs_auto",e.target.checked?"1":"0");
-$("tcon").onclick=()=>{const t=$("fbcfg").value,cfg={};let m;const re=/["']?(apiKey|authDomain|projectId|storageBucket|messagingSenderId|appId)["']?\s*:\s*["']([^"']+)["']/g;while(m=re.exec(t))cfg[m[1]]=m[2];
+$("tcon").onclick=()=>{const t=$("fbcfg").value.trim();let cfg=FB_DEFAULT;
+ if(t){cfg={};let m;const re=/["']?(apiKey|authDomain|projectId|storageBucket|messagingSenderId|appId)["']?\s*:\s*["']([^"']+)["']/g;while(m=re.exec(t))cfg[m[1]]=m[2];
+  if(!cfg.apiKey||!cfg.projectId||!cfg.appId){alert("Konfiguration unvollständig (apiKey, projectId, appId nötig). Zum Verwenden des eingebauten Projekts das Feld leeren.");return}}
  const code=$("tcode").value.trim(),name=$("tname").value.trim();
- if(!cfg.apiKey||!cfg.projectId||!cfg.appId){alert("Konfiguration unvollständig (apiKey, projectId, appId nötig).");return}
  if(!/^[A-Za-z0-9_-]{8,40}$/.test(code)){alert("Teamcode: 8–40 Zeichen, nur Buchstaben, Zahlen, - und _.");return}
  if(!name){alert("Bitte deinen Namen eintragen.");return}
  localStorage.setItem("cs_fb",JSON.stringify({cfg,code,name}));location.reload()};
@@ -452,7 +459,7 @@ cv.onclick=e=>{const R=cv.getBoundingClientRect(),x=Math.max(4,Math.round((e.cli
 $("cu").onclick=()=>{pick(ch,"Kamera-Scan");go("p2");setTimeout(()=>$("rec").scrollIntoView({behavior:"smooth"}),80)};
 calc();
 
-/* ---------- Navigation mit Verlauf (Zurück-Taste) ---------- */
+const APP_VERSION="2026-12-03.1";
 const TITLES={ph:["Calce Studio","Arti Decorative · Loft &amp; Unico"],p5:["Aufbau","Projekt, Material und Verarbeitung Schritt für Schritt"],p2:["Farbe &amp; Mischen","Farbton wählen oder Formel eingeben"],p4:["Rezepte","Gespeicherte und geteilte Rezepte"],p6:["Einstellungen","Team, Sicherung und Base-Nummern"],p7:["Lager","Bestand und Lieferungen"]};
 let DEPTH=0;
 function show(id){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("on"));$(id).classList.add("on");
@@ -480,7 +487,6 @@ let PR={list:[],cur:null};
 function plload(){try{PR=JSON.parse(localStorage.getItem("cs_proj")||"null")||PR}catch(e){}if(!PR.list.length)newProj("Projekt 1");if(!PR.list.some(p=>p.id==PR.cur))PR.cur=PR.list[0].id}
 function newProj(n){const p={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:n,sys:"Loft",var:"1",sub:"est",seal:"p42",area:20,res:10,sl:false,note:"",done:{},shared:false,color:null};PR.list.push(p);PR.cur=p.id;return p}
 const P_=()=>PR.list.find(p=>p.id==PR.cur);
-/* ---------- Projekte teilen ---------- */
 let PUSHT=null,LASTP={};
 const myName=()=>{try{return JSON.parse(localStorage.getItem("cs_fb")||"{}").name||""}catch(e){return""}};
 const isMine=P=>!P.owner||P.owner==CL.uid;
@@ -579,7 +585,6 @@ let TM={};try{TM=JSON.parse(localStorage.getItem("cs_tmr")||"{}")}catch(e){}
 const tsave=()=>localStorage.setItem("cs_tmr",JSON.stringify(TM));
 const A_=P=>+P.area>0;
 
-/* ---------- Lager ---------- */
 let INV=[];try{INV=JSON.parse(localStorage.getItem("cs_inv")||"[]")}catch(e){}
 const isave=()=>localStorage.setItem("cs_inv",JSON.stringify(INV));
 const norm=s=>String(s==null?"":s).toLowerCase().replace(/[^a-z0-9äöüß]+/g," ").trim();
@@ -637,8 +642,7 @@ $("impb").onclick=()=>{if(!IMP.length)return;const note=$("impn").value.trim()||
  IMP.forEach(r=>{let it=impFind(r);if(!it){let id=slug(r.art||r.name)||("i"+Date.now().toString(36));while(INV.some(x=>x.id==id))id+="-"+Math.random().toString(36).slice(2,4);it={id,name:r.name,art:r.art,unit:r.unit,qty:0,min:0,note:"",log:[]};INV.push(it)}
   invAdjust(it,r.qty,note);n++});
  $("imp").value="";$("impn").value="";$("impo").innerHTML="";$("impb").style.display="none";IMP=[];toast(n+" Artikel eingebucht")};
-/* ---------- Fotos ---------- */
-let IDBP=null;const PH={unsub:null,key:"",cur:null};
+let IDBP=null;const PH={unsub:null,key:"",cur:null,pid:null};
 function idb(){return IDBP||(IDBP=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error("kein IndexedDB"));const r=indexedDB.open("cs_photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("p",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
 async function phAll(pid){try{const d=await idb();return await new Promise(res=>{const o=[],q=d.transaction("p").objectStore("p").openCursor();q.onsuccess=e=>{const c=e.target.result;if(c){if(!pid||c.value.pid==pid)o.push(c.value);c.continue()}else res(o.sort((a,b)=>b.t-a.t))};q.onerror=()=>res([])})}catch(e){return[]}}
 async function phPut(v){try{const d=await idb();await new Promise(res=>{const t=d.transaction("p","readwrite");t.objectStore("p").put(v);t.oncomplete=res;t.onerror=res})}catch(e){}}
@@ -654,7 +658,6 @@ $("lbx").onclick=()=>{$("lb").style.display="none"};
 $("lbd").onclick=async()=>{if(!LB)return;const P=P_(),own=!LB.uid||LB.uid==CL.uid;if(!own){toast("Nur wer das Foto gemacht hat, kann es löschen.");return}if(!confirm("Foto löschen?"))return;await phRm(LB.id);if(P&&P.shared&&CL.phDel)CL.phDel(P.id,LB.id).catch(()=>{});$("lb").style.display="none";renderPhotos()};
 function phRemote(list){let w=[];list.forEach(c=>{const d=c.data||{};if(!PH.pid)return;w.push(c.type=="removed"?phRm(c.id):phPut({id:c.id,pid:PH.pid,data:String(d.data||""),t:+d.t||Date.now(),by:String(d.by||""),uid:String(d.uid||"")}))});Promise.all(w).then(renderPhotos)}
 function phWatchSwitch(){const P=P_(),key=P?P.id+"|"+(P.shared?1:0)+"|"+(CL.phWatch?1:0):"";if(key==PH.key)return;PH.key=key;if(PH.unsub){try{PH.unsub()}catch(e){}PH.unsub=null}PH.pid=null;if(P&&P.shared&&CL.phWatch){PH.pid=P.id;PH.unsub=CL.phWatch(P.id,phRemote)}}
-/* ---------- Farbe im Projekt ---------- */
 function renderColor(P){const c=P.color;$("pcolc").innerHTML=c?`<div class="pcol"><div class="sw3" style="background:${c.h||"#eef0fb"}"></div><div style="min-width:0"><b>${esc(c.t||"Formel")}</b><div class="src" style="margin:2px 0 0">Kat ${c.kat} · ${esc(c.prod)} · Mengen je Eimer</div></div></div>${(c.p||[]).map(q=>`<div class="part"><div class="ph"><span class="chip">${esc(q.n)}</span><span class="pv">${f1(q.ml)} ml</span></div></div>`).join("")}`:'<div class="empty" style="padding:6px 0">Noch keine Farbe im Projekt gespeichert.</div>'}
 $("pcolgo").onclick=()=>go("p2");
 $("spj").onclick=()=>{if(!cur)return;const P=P_(),R=raw(cur,+$("st").value),p=bmap.map(x=>({n:`Base ${x.n} (${close(R[x.id])})`,ml:Math.round(R[x.id]*10)/10})).filter(x=>x.ml>=.5);P.color={h:cur,t:curT,kat:fac,prod,p};psave();toast("Farbe im Projekt „"+P.name+"“ gespeichert")};
@@ -721,7 +724,6 @@ $("psl").onchange=e=>{P_().sl=e.target.checked;psave();renderAuf()};$("pnote").o
 seg("psys",v=>{const P=P_();P.sys=v;P.var="1";psave();renderAuf()});seg("psub",v=>{P_().sub=v;psave();renderAuf()});seg("pseal",v=>{P_().seal=v;psave();renderAuf()});
 VI.forEach(e=>e.oninput=()=>{vsave();renderAuf()});
 $("v_reset").onclick=()=>{if(confirm("Alle Werte auf die Kompendiumwerte zurücksetzen? Eigene Eintragungen gehen verloren.")){localStorage.removeItem("cs_vals2");vload();renderAuf()}};
-/* ---------- Projektblatt (PDF per Drucken) ---------- */
 $("pprint").onclick=()=>{const P=P_(),S=mkSteps(P),rows=aggBuy(S),vl=(VARS[P.sys].find(v=>v[0]==P.var)||[0,""])[1];
  let h=`<h1>${esc(P.name)}</h1><div>${esc(P.sys)} · ${esc(vl)} · ${P.sub=="est"?"Estrich / Platten":"Fliesen"} · ${f1(+P.area||0)} m² (+${f1(+P.res||0)} % Reserve) · Stand ${new Date().toLocaleDateString("de-DE")}</div>`;
  if(P.note)h+=`<div style="margin-top:6px">${esc(P.note)}</div>`;
@@ -730,14 +732,17 @@ $("pprint").onclick=()=>{const P=P_(),S=mkSteps(P),rows=aggBuy(S),vl=(VARS[P.sys
  h+=`<h2>Schritte</h2>`+S.map((s,i)=>`<div class="st2"><b>${i+1}. ${esc(s.t)}</b>${P.done[s.id]?" (erledigt)":""}${s.opt?" (optional)":""}<ul>${(s.mats||[]).map(m=>`<li>${esc(m.n)}: <b>${esc(m.q)}</b>${m.sub?" – "+esc(m.sub):""}</li>`).join("")}${(s.how||[]).map(x=>`<li>${esc(x)}</li>`).join("")}${s.wait?`<li>Wartezeit: ${esc(s.wait.txt)}</li>`:""}</ul></div>`).join("");
  h+=`<div style="margin-top:12px;font-size:10px">Richtwerte aus dem Technischen Kompendium und den Merkblättern von Arti Decorative. Genaue Mengen per Probeauftrag ermitteln.</div>`;
  $("prt").innerHTML=h;setTimeout(()=>window.print(),50)};
-/* ---------- Backup ---------- */
 $("bexp").onclick=async()=>{const ph=await phAll();const o={app:"calce-studio",v:1,t:Date.now(),proj:PR,rec:rec(),vals:localStorage.getItem("cs_vals2"),cu:cu,inv:INV,photos:ph};const b=new Blob([JSON.stringify(o)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="calce-studio-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();toast("Backup gespeichert")};
 $("bimp").onclick=()=>$("bimpf").click();
 $("bimpf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!="calce-studio")throw new Error("Das ist keine Calce-Studio-Sicherung.");if(!confirm("Sicherung einlesen? Projekte, Rezepte, Lager und Eigene Werte auf diesem Handy werden ersetzt."))return;
  if(o.proj)localStorage.setItem("cs_proj",JSON.stringify(o.proj));if(o.rec)localStorage.setItem("cs_rec",JSON.stringify(o.rec));if(o.vals)localStorage.setItem("cs_vals2",o.vals);if(o.cu)localStorage.setItem("cs_cu2",JSON.stringify(o.cu));if(o.inv)localStorage.setItem("cs_inv",JSON.stringify(o.inv));
  for(const p of o.photos||[])await phPut(p);toast("Eingelesen");setTimeout(()=>location.reload(),600)}catch(x){alert("Fehler: "+x.message)}e.target.value=""};
-/* ---------- Als App installieren (nur bei https) ---------- */
+/* ---------- App installieren und Updates ---------- */
+$("ver").textContent=APP_VERSION;
 if(/^https?:$/.test(location.protocol)){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.appendChild(l);const i=document.createElement("link");i.rel="apple-touch-icon";i.href="icon-192.png";document.head.appendChild(i);if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}
+async function chkUpd(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch("index.html?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text(),m=t.match(/APP_VERSION\s*=\s*"(\d[^"]*)"/);if(m&&m[1]!=APP_VERSION)$("upd").style.display="flex"}catch(e){}}
+$("updb").onclick=async()=>{try{const r=await fetch("index.html?nc="+Date.now(),{cache:"no-store"});if(r.ok){const c=await caches.open("calce-studio-v2"),a=r.clone(),b=r.clone();await c.put(new Request("index.html"),a);await c.put(new Request(location.pathname),b)}}catch(e){}location.reload()};
+setTimeout(chkUpd,3000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chkUpd()});
 vload();plload();renderAuf();window.__ready=true;renderShareUi();renderInv();go("ph");
 
 </script>
