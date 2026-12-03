@@ -132,6 +132,8 @@ pre{background:#f4f6ff;border:1px solid var(--bd);border-radius:12px;padding:10p
 .inv .ih{display:flex;justify-content:space-between;align-items:center;gap:10px}.inv .nm{font-weight:700;font-size:15px}
 .iq{display:flex;align-items:center;gap:6px}.iq button{border:0;background:var(--s2);color:var(--a);width:38px;height:38px;border-radius:12px;font-size:20px;font-weight:700}.iq .qv{width:auto;min-width:74px;padding:0 8px;font-size:13px;font-weight:600;color:var(--t)}.iq .qv b{font-size:18px;display:block;line-height:1.1}
 .inv .lgl{font-size:11.5px;color:var(--m);margin-top:6px}
+.rs{font-size:12px;color:var(--warn);margin-top:6px}
+.reo{border-color:#f0b4ad;background:#fff7f6}
 #prt{display:none}
 @media print{body{background:#fff;padding:0}body>*:not(#prt){display:none!important}#prt{display:block;padding:8mm;font-size:12px;color:#000}#prt h1{font-size:20px;margin:0 0 4px}#prt h2{font-size:14px;margin:14px 0 4px;border-bottom:1px solid #000}#prt table{width:100%;border-collapse:collapse}#prt td{padding:3px 4px;border-bottom:1px solid #ccc;vertical-align:top}#prt .st2{margin:6px 0;page-break-inside:avoid}#prt ul{margin:2px 0 0 16px;padding:0}}
 </style></head><body>
@@ -173,7 +175,7 @@ pre{background:#f4f6ff;border:1px solid var(--bd);border-radius:12px;padding:10p
  <button class="btn g" id="pprint" style="margin-top:0;margin-bottom:12px">Projektblatt als PDF speichern oder drucken</button>
  <div class="sec">Schritt für Schritt</div>
  <div id="psteps"></div>
- <div class="src" style="margin:0 4px 12px">Timer laufen zuverlässig nur, solange Calce Studio geöffnet bleibt und bleiben auf diesem Handy. Meldungen erlaubt der Browser nach der ersten Nachfrage.</div>
+ <div class="src" style="margin:0 4px 12px">Timer laufen zuverlässig nur, solange Calce Studio geöffnet bleibt und bleiben auf diesem Handy. Meldungen erlaubt der Browser nach der ersten Nachfrage. „Material verbraucht“ bucht die Mengen des Schritts vom Lager ab.</div>
  <div class="sec">Mischverhältnisse</div>
  <div class="card"><h2>Mischrechner</h2>
   <label>Produkt</label><select id="mv_sel"></select>
@@ -181,14 +183,14 @@ pre{background:#f4f6ff;border:1px solid var(--bd);border-radius:12px;padding:10p
   <div id="mv_out" class="mt"></div><div class="src" id="mv_note"></div>
  </div>
  <details class="card" style="margin-top:0"><summary>Eigene Werte &amp; Mischverhältnisse</summary>
-  <div class="src">Hier stehen die Werte aus dem Technischen Kompendium und den Merkblättern. Leere Felder fehlen in den Unterlagen. Trage sie aus dem Datenblatt oder vom Gebinde ein.</div>
+  <div class="src">Hier stehen die Werte aus dem Technischen Kompendium und den Merkblättern. Leere Felder fehlen in den Unterlagen. Trage sie aus dem Datenblatt oder vom Gebinde ein. Die Gebindegrößen brauchst du auch, damit Lagerbestand in Gebinden und Verbrauch in kg zusammenpassen.</div>
   <div class="mt"><b>Fondo Pozzolanico und Super Level 50</b></div>
   <div class="mg"><div><label>Fondo Verbrauch (kg/m²)</label><input class="vi" id="v_fk" type="number" inputmode="decimal" step="0.1"></div><div><label>Fondo-Gebinde (kg)</label><input class="vi" id="v_fa" type="number" inputmode="decimal" step="1"></div><div><label>Wasser min (L je Gebinde)</label><input class="vi" id="v_w1" type="number" inputmode="decimal" step="0.1"></div><div><label>Wasser max (L je Gebinde)</label><input class="vi" id="v_w2" type="number" inputmode="decimal" step="0.1"></div><div><label>Super Level (kg/m² je mm)</label><input class="vi" id="v_sk" type="number" inputmode="decimal" step="0.1"></div><div><label>Super-Level-Gebinde (kg)</label><input class="vi" id="v_sa" type="number" inputmode="decimal" step="1"></div><div><label>Wasser min (L je Gebinde)</label><input class="vi" id="v_sw1" type="number" inputmode="decimal" step="0.1"></div><div><label>Wasser max (L je Gebinde)</label><input class="vi" id="v_sw2" type="number" inputmode="decimal" step="0.1"></div></div>
   <div class="src">Laut Kompendium: Fondo Pozzolanico 1 Gebinde Pulver + 2,8–3,0 L Wasser, Super Level 50 1 Gebinde + 2,5–2,7 L Wasser. Die Gebindegröße steht dort nicht. Trage sie vom Sack ein. Fondo-Verbrauch 1,5 kg/m² laut Merkblatt Marmorino Wände &amp; Böden.</div>
   <div class="mt"><b>Primer und Spachtelmassen</b></div><div class="mg"><div><label>Primer Unico (ml/m²)</label><input class="vi" id="v_pr" type="number" inputmode="decimal" step="10"></div><div><label>Gebinde Loft/Unico (kg)</label><input class="vi" id="v_geb" type="number" inputmode="decimal" step="1"></div><div><label>Loft Grob (kg/m²)</label><input class="vi" id="v_lg" type="number" inputmode="decimal" step="0.05"></div><div><label>Loft Fein (kg/m²)</label><input class="vi" id="v_lf" type="number" inputmode="decimal" step="0.05"></div><div><label>Loft Porzellan (kg/m²)</label><input class="vi" id="v_lp" type="number" inputmode="decimal" step="0.05"></div><div><label>Unico Medio (kg/m²)</label><input class="vi" id="v_um" type="number" inputmode="decimal" step="0.05"></div><div><label>Unico Fino (kg/m²)</label><input class="vi" id="v_uf" type="number" inputmode="decimal" step="0.01"></div><div><label>Unico Extrafino (kg/m²)</label><input class="vi" id="v_ue" type="number" inputmode="decimal" step="0.01"></div></div>
   <div class="src">Loft grob 0,8 kg/m² und fein 0,4 kg/m² laut Kompendium. Das Loft-Merkblatt nennt 1,0 und 0,5 kg/m². Unico Medio 0,9–1,0, Fino 0,33, Extra Fino 0,25 kg/m².</div>
-  <div class="mt"><b>Versiegelung P5 (Art.-Nr. 507-8)</b></div><div class="mg"><div><label>Verbrauch je Schicht (ml/m²)</label><input class="vi" id="v_5v" type="number" inputmode="decimal" step="5"></div><div><label>Wasser (% vom Produkt)</label><input class="vi" id="v_5w" type="number" inputmode="decimal" step="1"></div><div><label>Teile A</label><input class="vi" id="v_5a" type="number" inputmode="decimal" step="1"></div><div><label>Teile B (Härter)</label><input class="vi" id="v_5b" type="number" inputmode="decimal" step="1"></div></div><div class="mt"><b>Versiegelung P4</b></div><div class="mg"><div><label>Verbrauch je Schicht (ml/m²)</label><input class="vi" id="v_4v" type="number" inputmode="decimal" step="5"></div><div><label>Wasser (% vom Produkt)</label><input class="vi" id="v_4w" type="number" inputmode="decimal" step="1"></div><div><label>Teile A</label><input class="vi" id="v_4a" type="number" inputmode="decimal" step="1"></div><div><label>Teile B (Härter)</label><input class="vi" id="v_4b" type="number" inputmode="decimal" step="1"></div></div><div class="mt"><b>Versiegelung P2</b></div><div class="mg"><div><label>Verbrauch je Schicht (ml/m²)</label><input class="vi" id="v_2v" type="number" inputmode="decimal" step="5"></div><div><label>Wasser (% vom Produkt)</label><input class="vi" id="v_2w" type="number" inputmode="decimal" step="1"></div><div><label>Teile A</label><input class="vi" id="v_2a" type="number" inputmode="decimal" step="1"></div><div><label>Teile B (Härter)</label><input class="vi" id="v_2b" type="number" inputmode="decimal" step="1"></div></div>
-  <div class="src">„Verbrauch“ ist die fertig gemischte Menge je Schicht. Das Verhältnis steht im Merkblatt der Versiegelung oder auf dem Etikett. Ohne Teile A/B zeigt die App nur die Gesamtmenge.</div>
+  <div class="mt"><b>Versiegelung P5 (Art.-Nr. 507-8), Mischung nach Gewicht</b></div><div class="mg"><div><label>Verbrauch je Schicht (g/m²)</label><input class="vi" id="v_5v" type="number" inputmode="decimal" step="5"></div><div><label>Wasser (% vom Produkt)</label><input class="vi" id="v_5w" type="number" inputmode="decimal" step="1"></div><div><label>Teile A (Gewicht)</label><input class="vi" id="v_5a" type="number" inputmode="decimal" step="1"></div><div><label>Teile B Härter (Gewicht)</label><input class="vi" id="v_5b" type="number" inputmode="decimal" step="1"></div><div><label>Gebinde Base A (kg)</label><input class="vi" id="v_5g" type="number" inputmode="decimal" step="0.5"></div><div><label>Gebinde Härter B (kg)</label><input class="vi" id="v_5h" type="number" inputmode="decimal" step="0.05"></div></div><div class="src">P5 wird nach Gewicht gemischt, Standard 10 zu 1 mit 2,5 kg Base A je Gebinde. Das Härter-Gebinde (0,25 kg) ist eine Annahme aus 10 zu 1, bitte mit dem Gebinde abgleichen. Den Verbrauch je Schicht trägst du aus dem Merkblatt oder vom Etikett ein.</div><div class="mt"><b>Versiegelung P4</b></div><div class="mg"><div><label>Verbrauch je Schicht (ml/m²)</label><input class="vi" id="v_4v" type="number" inputmode="decimal" step="5"></div><div><label>Wasser (% vom Produkt)</label><input class="vi" id="v_4w" type="number" inputmode="decimal" step="1"></div><div><label>Teile A</label><input class="vi" id="v_4a" type="number" inputmode="decimal" step="1"></div><div><label>Teile B (Härter)</label><input class="vi" id="v_4b" type="number" inputmode="decimal" step="1"></div></div><div class="mt"><b>Versiegelung P2</b></div><div class="mg"><div><label>Verbrauch je Schicht (ml/m²)</label><input class="vi" id="v_2v" type="number" inputmode="decimal" step="5"></div><div><label>Wasser (% vom Produkt)</label><input class="vi" id="v_2w" type="number" inputmode="decimal" step="1"></div><div><label>Teile A</label><input class="vi" id="v_2a" type="number" inputmode="decimal" step="1"></div><div><label>Teile B (Härter)</label><input class="vi" id="v_2b" type="number" inputmode="decimal" step="1"></div></div>
+  <div class="src">Bei P4 und P2 ist „Verbrauch“ die fertig gemischte Menge je Schicht in ml/m². Das Verhältnis steht im Merkblatt der Versiegelung oder auf dem Etikett. Ohne Teile A/B zeigt die App nur die Gesamtmenge.</div>
   <button class="btn g" id="v_reset">Auf Kompendiumwerte zurücksetzen</button>
  </details>
 </section>
@@ -249,11 +251,13 @@ pre{background:#f4f6ff;border:1px solid var(--bd);border-radius:12px;padding:10p
  <div class="card" id="rtm" style="display:none"><h2>Gemeinsame Rezepte</h2><div class="tst" id="tst2"></div><div id="tm"></div></div>
 </section>
 <section id="p7" class="panel">
+ <div class="card reo" id="reo" style="display:none"></div>
  <div class="card"><div class="row"><input id="iq" placeholder="Artikel suchen …"><button class="btn sm" id="iadd" style="flex:none">+ Artikel</button></div><div class="tst" id="ist" style="margin:8px 0 0"></div></div>
  <div class="card" id="iform" style="display:none"><h2 id="iformh">Artikel</h2>
   <div class="mt"><label>Name</label><input id="in_n" placeholder="z. B. Fondo Pozzolanico"></div>
   <div class="mg"><div><label>Art.-Nr.</label><input id="in_a" placeholder="z. B. 129"></div><div><label>Einheit</label><select id="in_u"><option>Gebinde</option><option>kg</option><option>L</option><option>Stk</option><option>m²</option></select></div>
   <div><label>Bestand</label><input id="in_q" type="number" inputmode="decimal" step="1"></div><div><label>Mindestbestand</label><input id="in_m" type="number" inputmode="decimal" step="1"></div></div>
+  <div class="src">Mindestbestand: Bei dieser Menge soll nachbestellt werden. Reserviertes Material für geplante Projekte zählt dabei schon als „nicht mehr frei“.</div>
   <div class="row"><button class="btn" id="in_s">Speichern</button><button class="btn g" id="in_c">Abbrechen</button></div>
   <button class="btn dg" id="in_d" style="display:none">Artikel löschen</button>
  </div>
@@ -386,7 +390,7 @@ $("tcon").onclick=()=>{const t=$("fbcfg").value.trim();let cfg=FB_DEFAULT;
  localStorage.setItem("cs_fb",JSON.stringify({cfg,code,name}));location.reload()};
 $("tdis").onclick=()=>{if(confirm("Team trennen? Lokale Rezepte bleiben erhalten.")){localStorage.removeItem("cs_fb");location.reload()}};
 $("rcopy").onclick=()=>{const t=$("rules").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("rcopy").textContent="Kopiert ✓"}).catch(()=>{const r=document.createRange();r.selectNodeContents($("rules"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("rcopy").textContent="Markiert, bitte kopieren"})};
-function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2200)}
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2600)}
 window.del=i=>{const r=rec();r.splice(i,1);localStorage.setItem("cs_rec",JSON.stringify(r));book()};
 function save(n,p){const e={n:n+" · "+prod+" · Kat "+fac,p},r=rec();r.unshift(e);localStorage.setItem("cs_rec",JSON.stringify(r));book();if(localStorage.getItem("cs_auto")=="1"&&CL.push)CL.push(e).catch(x=>alert("Teilen fehlgeschlagen: "+x.message));alert("Gespeichert")}
 $("sv").onclick=()=>{const p=parse($("code").value);if(p.length)save("Calce "+$("code").value.toUpperCase(),p.map(x=>({n:`Base ${x.n} (${x.l})`,ml:x.e})))};
@@ -459,8 +463,8 @@ cv.onclick=e=>{const R=cv.getBoundingClientRect(),x=Math.max(4,Math.round((e.cli
 $("cu").onclick=()=>{pick(ch,"Kamera-Scan");go("p2");setTimeout(()=>$("rec").scrollIntoView({behavior:"smooth"}),80)};
 calc();
 
-const APP_VERSION="2026-12-03.1";
-const TITLES={ph:["Calce Studio","Arti Decorative · Loft &amp; Unico"],p5:["Aufbau","Projekt, Material und Verarbeitung Schritt für Schritt"],p2:["Farbe &amp; Mischen","Farbton wählen oder Formel eingeben"],p4:["Rezepte","Gespeicherte und geteilte Rezepte"],p6:["Einstellungen","Team, Sicherung und Base-Nummern"],p7:["Lager","Bestand und Lieferungen"]};
+const APP_VERSION="2026-12-03.3";
+const TITLES={ph:["Calce Studio","Arti Decorative · Loft &amp; Unico"],p5:["Aufbau","Projekt, Material und Verarbeitung Schritt für Schritt"],p2:["Farbe &amp; Mischen","Farbton wählen oder Formel eingeben"],p4:["Rezepte","Gespeicherte und geteilte Rezepte"],p6:["Einstellungen","Team, Sicherung und Base-Nummern"],p7:["Lager","Bestand, Reservierung und Nachbestellung"]};
 let DEPTH=0;
 function show(id){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("on"));$(id).classList.add("on");
  $("pt").innerHTML=TITLES[id][0];$("ps").innerHTML=TITLES[id][1];$("back").style.display=id=="ph"?"none":"";scrollTo(0,0);if(id=="ph")renderHome();if(id=="p5")renderAuf();if(id=="p7")renderInv()}
@@ -475,23 +479,27 @@ function setMode(m){localStorage.setItem("cs_mm",m);document.querySelectorAll("#
 seg("mmode",setMode);setMode(localStorage.getItem("cs_mm")||"color");
 seg("rtab",v=>{$("rme").style.display=v=="me"?"":"none";$("rtm").style.display=v=="tm"?"":"none"});
 
-const DEF={fk:1.5,w1:2.8,w2:3,sw1:2.5,sw2:2.7,pr:200,lg:.8,lf:.4,um:1,uf:.33,ue:.25};
+const DEF={fk:1.5,w1:2.8,w2:3,sw1:2.5,sw2:2.7,pr:200,lg:.8,lf:.4,um:1,uf:.33,ue:.25,"5a":10,"5b":1,"5g":2.5,"5h":.25};
 const VI=[...document.querySelectorAll(".vi")];
 const num=x=>{const v=parseFloat(String(x).replace(",","."));return isNaN(v)?null:v};
 function vals(){const o={};VI.forEach(e=>o[e.id.slice(2)]=num(e.value));return o}
 function vsave(){const o={};VI.forEach(e=>o[e.id]=e.value);localStorage.setItem("cs_vals2",JSON.stringify(o))}
 function vload(){let o=null;try{o=JSON.parse(localStorage.getItem("cs_vals2")||"null")}catch(e){}
  VI.forEach(e=>{const k=e.id.slice(2);e.value=o&&o[e.id]!==undefined?o[e.id]:(DEF[k]!==undefined?DEF[k]:"")})}
+const fL=l=>l<1?Math.round(l*1000)+" ml":f2(l)+" L";
+const fM=k=>k<1?Math.round(k*1000)+" g":f2(k)+" kg";
 const VARS={Loft:[["1","Grob + Fein"],["2","Grob + Grob"],["3","+ Porzellan"]],Unico:[["1","Fino ×3"],["2","Medio ×2"],["3","Medio + Extra"],["4","Fino + Extra"]]};
 let PR={list:[],cur:null};
 function plload(){try{PR=JSON.parse(localStorage.getItem("cs_proj")||"null")||PR}catch(e){}if(!PR.list.length)newProj("Projekt 1");if(!PR.list.some(p=>p.id==PR.cur))PR.cur=PR.list[0].id}
-function newProj(n){const p={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:n,sys:"Loft",var:"1",sub:"est",seal:"p42",area:20,res:10,sl:false,note:"",done:{},shared:false,color:null};PR.list.push(p);PR.cur=p.id;return p}
+function newProj(n){const p={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:n,sys:"Loft",var:"1",sub:"est",seal:"p42",area:20,res:10,sl:false,note:"",done:{},used:{},ukeys:{},shared:false,color:null};PR.list.push(p);PR.cur=p.id;return p}
 const P_=()=>PR.list.find(p=>p.id==PR.cur);
 let PUSHT=null,LASTP={};
 const myName=()=>{try{return JSON.parse(localStorage.getItem("cs_fb")||"{}").name||""}catch(e){return""}};
 const isMine=P=>!P.owner||P.owner==CL.uid;
 function colorClean(c){if(!c||typeof c!="object")return null;return {h:/^#[0-9a-fA-F]{6}$/.test(c.h||"")?c.h:"",t:String(c.t||"").slice(0,80),kat:+c.kat||3,prod:c.prod=="Unico"?"Unico":"Loft",p:(Array.isArray(c.p)?c.p:[]).slice(0,12).map(q=>({n:String(q.n||"").slice(0,60),ml:+q.ml||0}))}}
-function pjson(P){const d={};Object.keys(P.done||{}).forEach(k=>{d[k]=!!P.done[k]});return {name:String(P.name||"").slice(0,80),sys:P.sys,var:String(P.var),sub:P.sub,seal:P.seal||"p42",area:+P.area||0,res:+P.res||0,sl:!!P.sl,note:String(P.note||"").slice(0,2000),done:d,color:colorClean(P.color),owner:P.owner||CL.uid,ownerName:String(P.ownerName||"").slice(0,40)}}
+function usedClean(u){const o={};if(u&&typeof u=="object")Object.keys(u).slice(0,40).forEach(k=>{const a=u[k];o[k]=Array.isArray(a)?a.slice(0,12).map(x=>({i:String(x.i||"").slice(0,80),d:+x.d||0,k:String(x.k||"").slice(0,10),o:x.o?1:0})):[]});return o}
+function ukClean(u){const o={};if(u&&typeof u=="object")Object.keys(u).slice(0,20).forEach(k=>o[k]=!!u[k]);return o}
+function pjson(P){const d={};Object.keys(P.done||{}).forEach(k=>{d[k]=!!P.done[k]});return {name:String(P.name||"").slice(0,80),sys:P.sys,var:String(P.var),sub:P.sub,seal:P.seal||"p42",area:+P.area||0,res:+P.res||0,sl:!!P.sl,note:String(P.note||"").slice(0,2000),done:d,used:usedClean(P.used),ukeys:ukClean(P.ukeys),color:colorClean(P.color),owner:P.owner||CL.uid,ownerName:String(P.ownerName||"").slice(0,40)}}
 function sharePush(P){if(!P||!P.shared||!CL.pPush||!CL.uid)return;const j=pjson(P),s=JSON.stringify(j);if(LASTP[P.id]===s)return;LASTP[P.id]=s;
  CL.pPush(P.id,j).then(()=>{if(CL.perr){CL.perr="";renderShareUi()}}).catch(e=>{CL.perr=e.message;delete LASTP[P.id];renderShareUi()})}
 function psave(){localStorage.setItem("cs_proj",JSON.stringify(PR));const P=P_();if(P&&P.shared&&CL.pPush){clearTimeout(PUSHT);PUSHT=setTimeout(()=>sharePush(P),600)}}
@@ -501,10 +509,10 @@ function projRemote(list){let ch=false,hide=[];try{hide=JSON.parse(localStorage.
   if(hide.includes(c.id)||!d.owner)return;
   const sys=d.sys=="Unico"?"Unico":"Loft",vr=VARS[sys].some(v=>v[0]==String(d.var))?String(d.var):"1",dn={};Object.keys(d.done||{}).forEach(k=>{dn[k]=!!d.done[k]});
   if(!p){p={id:c.id};PR.list.push(p)}
-  Object.assign(p,{name:String(d.name||"Projekt"),sys,var:vr,sub:d.sub=="fl"?"fl":"est",seal:d.seal=="p5"?"p5":"p42",area:+d.area||0,res:+d.res||0,sl:!!d.sl,note:String(d.note||""),done:dn,color:colorClean(d.color),shared:true,owner:d.owner,ownerName:String(d.ownerName||"")});
+  Object.assign(p,{name:String(d.name||"Projekt"),sys,var:vr,sub:d.sub=="fl"?"fl":"est",seal:d.seal=="p5"?"p5":"p42",area:+d.area||0,res:+d.res||0,sl:!!d.sl,note:String(d.note||""),done:dn,used:usedClean(d.used),ukeys:ukClean(d.ukeys),color:colorClean(d.color),shared:true,owner:d.owner,ownerName:String(d.ownerName||"")});
   LASTP[c.id]=JSON.stringify(pjson(p));ch=true});
  if(ch){if(!PR.list.some(p=>p.id==PR.cur))PR.cur=PR.list[0].id;localStorage.setItem("cs_proj",JSON.stringify(PR));
-  if(window.__ready){const on=(document.querySelector(".panel.on")||{}).id;if(on=="ph")renderHome();else if(on=="p5")renderAuf()}}}
+  if(window.__ready){const on=(document.querySelector(".panel.on")||{}).id;if(on=="ph")renderHome();else if(on=="p5")renderAuf();else if(on=="p7")renderInv()}}}
 window.projRemote=projRemote;
 function renderShareUi(){if(!window.__ready)return;const P=P_();if(!P)return;const on=!!P.shared,mine=isMine(P);
  $("pshare").checked=on;$("pshare").disabled=!CL.pPush||(on&&!mine);
@@ -517,16 +525,24 @@ function renderShareUi(){if(!window.__ready)return;const P=P_();if(!P)return;con
 const plabel=p=>(p.shared?"⇄ ":"")+(p.name||"Ohne Name");
 function dur(m){if(m%60==0)return m/60+" h";if(m>=60)return Math.floor(m/60)+" h "+m%60+" min";return m+" min"}
 function sealMats(V,A,R,k,name,buy){const v=V[k+"v"];if(!v||!A){buy.push({k:"s"+k,n:name,txt:"Verbrauch eintragen"});return [{n:name,q:"–",sub:"Verbrauch und Mischung aus dem Datenblatt eintragen (Eigene Werte)"}]}
- const w=V[k+"w"]||0,a=V[k+"a"],b=V[k+"b"],tot=A*v*R,prod=tot/(1+w/100),wat=tot-prod;const m=[{n:name+" fertig gemischt",q:f1(tot/1000)+" L",sub:f1(v)+" ml/m²"}];
+ const w=V[k+"w"]||0,a=V[k+"a"],b=V[k+"b"],tot=A*v*R,prod=tot/(1+w/100),wat=tot-prod;const m=[{n:name+" fertig gemischt",q:fL(tot/1000),sub:f1(v)+" ml/m²"}];
  buy.push({k:"s"+k,n:name,v:tot/1000,u:"L"});
- if(w){m.push({n:"davon Produkt",q:f1(prod/1000)+" L"},{n:"davon Wasser",q:f1(wat/1000)+" L",sub:f1(w)+" % vom Produkt"})}
- if(a&&b)m.push({n:"Komponente A",q:f1(prod*a/(a+b)/1000)+" L",sub:"Teil "+f1(a)},{n:"Härter B",q:f1(prod*b/(a+b)/1000)+" L",sub:"Teil "+f1(b)});return m}
+ if(w){m.push({n:"davon Produkt",q:fL(prod/1000)},{n:"davon Wasser",q:fL(wat/1000),sub:f1(w)+" % vom Produkt"})}
+ if(a&&b)m.push({n:"Komponente A",q:fL(prod*a/(a+b)/1000),sub:"Teil "+f1(a)},{n:"Härter B",q:fL(prod*b/(a+b)/1000),sub:"Teil "+f1(b)});return m}
+function sealMatsKg(V,A,R,name,buy){const v=V["5v"],a=V["5a"],b=V["5b"];
+ if(!v||!A||!a||!b){buy.push({k:"s5",n:"P5 Base A (507-8)",txt:"Verbrauch eintragen"});return [{n:name,q:"–",sub:"Verbrauch (g/m²) und Mischverhältnis unter Eigene Werte eintragen"}]}
+ const w=V["5w"]||0,G=V["5g"],H=V["5h"],tot=A*v*R/1000,prod=tot/(1+w/100),wat=tot-prod,cA=prod*a/(a+b),cB=prod*b/(a+b);
+ const m=[{n:name+" fertig gemischt",q:fM(tot),sub:f1(v)+" g/m² · nach Gewicht "+f1(a)+" : "+f1(b)}];
+ if(w)m.push({n:"davon Produkt",q:fM(prod)},{n:"davon Wasser",q:fM(wat),sub:f1(w)+" % vom Produkt"});
+ m.push({n:"Base A",q:fM(cA),sub:"Teil "+f1(a)+(G?" · "+f2(cA/G)+" Gebinde à "+f2(G)+" kg":"")});
+ m.push({n:"Härter B",q:fM(cB),sub:"Teil "+f1(b)+(H?" · "+f2(cB/H)+" Gebinde à "+f2(H)+" kg":"")});
+ buy.push({k:"s5",n:"P5 Base A (507-8)",v:cA,u:"kg"},{k:"s5h",n:"P5 Härter B",v:cB,u:"kg"});return m}
 function mkSteps(P){const V=vals(),A=+P.area||0,R=1+(+P.res||0)/100,S=[],gb=kg=>V.geb?` · ${f1(kg/V.geb)} Gebinde à ${f1(V.geb)} kg`:"";
  S.push({id:"prep",t:"Untergrund prüfen",how:(P.sub=="est"?["Estrich mindestens 4 cm dick, glatt, ohne Risse, Mulden oder Beschädigungen.","Tragfähig, sauber und trocken. Frei von Öl, Schmutz, Staub und Farbresten.","Geeignet: Anhydrit-, Zement- oder Gussasphaltestrich, Fermacell, OSB (Trockenestrich)."]:["Fliesen auf festen Sitz und Sauberkeit prüfen."]).concat(["Bodenrestfeuchte höchstens 1,2 %.","Arbeitsschutz: Kalk- und Silikatprodukte sind stark alkalisch (pH über 11). Schutzbrille und Handschuhe tragen."])});
  if(P.sys=="Unico")S.push({id:"ffl",t:"Fondo Floor (Dampfsperre)",opt:true,how:["Im Systemaufbau Unico als Dampfsperre vorgesehen.","Verarbeitung, Menge und Trocknung stehen nicht in den Unterlagen. Bitte im Datenblatt Fondo Floor nachlesen."]});
  const gew={k:"gew",n:"Armierungsgewebe",v:A*R,u:"m²",once:true,sub:"1 Lage. Primer und Fondo sind jeweils „mit Gewebe“ angegeben, Lagen im Datenblatt prüfen"};
  const prb=V.pr&&A?{k:"pr",n:"Primer Unico (309 A/B)",v:A*V.pr*R/1000,u:"L"}:{k:"pr",n:"Primer Unico (309 A/B)",txt:"Verbrauch eintragen"};
- const prm=V.pr&&A?{n:"Primer Unico (Art.-Nr. 309 A oder B)",q:f1(A*V.pr*R/1000)+" L",sub:f1(V.pr)+" ml/m²"}:{n:"Primer Unico",q:"–",sub:"Verbrauch eintragen"};
+ const prm=V.pr&&A?{n:"Primer Unico (Art.-Nr. 309 A oder B)",q:fL(A*V.pr*R/1000),sub:f1(V.pr)+" ml/m²"}:{n:"Primer Unico",q:"–",sub:"Verbrauch eintragen"};
  if(P.sub=="est"){S.push({id:"primer",t:"Primer Unico mit Gewebe",mats:[prm,{n:"Gewebe",q:f1(A*R)+" m²"}],buy:[prb,gew],how:["Immer mit einer Schicht Primer Unico samt Gewebe beginnen. Das stärkt die Haftung und gehört zur Systemgarantie.","Vollständig trocknen lassen, bevor die nächste Schicht folgt."]})}
  else{S.push({id:"fugen",t:"Fugen füllen",mats:[{n:"Fondo Pozzolanico",q:"nach Bedarf",sub:"nur auf die Fugen"}],how:["Fondo Pozzolanico nur auf die Fugen auftragen.","Das Material in den Fliesen auf Null abziehen, damit die Fugen gefüllt sind."]});
   S.push({id:"gp",t:"Gewebe einlegen und Primer",mats:[{n:"Gewebe",q:f1(A*R)+" m²"},prm],buy:[prb,gew],how:["Gewebe anbringen.","Primer Unico direkt auf das Gewebe auftragen."],wait:{min:60,max:60,txt:"1 Stunde bis Fondo Pozzolanico mit Gewebe"}})}
@@ -555,8 +571,8 @@ function mkSteps(P){const V=vals(),A=+P.area||0,R=1+(+P.res||0)/100,S=[],gb=kg=>
  S.push({id:"sand",t:"Schleifen",how:P.sys=="Loft"?["Für ein glattes Finish mit Schleifpapier oder Diamant-Schleifpad in Körnung 100/120 schleifen.","Loft vor der Versiegelung insgesamt mindestens 12 Stunden durchtrocknen lassen."]:["Für ein glattes Finish mit Schleifpapier Körnung 100/120 und Exzenter bei niedriger Drehzahl schleifen."],wait:P.sys=="Loft"?{min:540,max:600,txt:"Insgesamt mindestens 12 Stunden durchtrocknen, bevor die Versiegelung folgt"}:null});
  const seal=P.sys=="Loft"?"p5":(P.seal||"p42");
  if(seal=="p5"){const N=P.sys=="Loft"?2:3;
-  for(let k=1;k<=N;k++){const opt=P.sys!="Loft"&&k==3,buy=[],m=sealMats(V,A,R,"5","P5 (Art.-Nr. 507-8)",buy);
-   const how=["Mischverhältnis (Komponente A : Härter B) laut Merkblatt der Versiegelung P5 oder Gebindeetikett.","Dünne Schichten auftragen, Schichten im Abstand von 2–3 Stunden."];
+  for(let k=1;k<=N;k++){const opt=P.sys!="Loft"&&k==3,buy=[],m=sealMatsKg(V,A,R,"P5 (Art.-Nr. 507-8)",buy);
+   const how=["Mischverhältnis nach Gewicht: Base A zu Härter B wie unter Eigene Werte eingetragen (Standard 10 : 1). Immer ganze Gebinde-Einheiten ansetzen und Gewicht mit der Waage abwiegen.","Dünne Schichten auftragen, Schichten im Abstand von 2–3 Stunden."];
    if(k==1)how.unshift(P.sys=="Loft"?"Zur Nachbehandlung von Loft ausschließlich Versiegelung P5 verwenden, in zwei Schichten.":"Bei Unico 2–3 Schichten P5 (alternativ P4 und P2).");
    S.push({id:"p5_"+k,t:`Versiegelung P5 · Schicht ${k} von ${N}`,opt,mats:m,buy:opt?[]:buy,how,wait:k<N?{min:120,max:180,txt:"Nach 2–3 Stunden folgt die nächste Schicht"}:(P.sys!="Loft"?{min:4320,max:4320,txt:"Endhärte nach 72 Stunden"}:null)})}}
  else{const buy4=[],buy2=[],m4=sealMats(V,A,R,"4","P4 (Art.-Nr. 318)",buy4);
@@ -567,6 +583,7 @@ function mkSteps(P){const V=vals(),A=+P.area||0,R=1+(+P.res||0)/100,S=[],gb=kg=>
 const MV=[
  {n:"Fondo Pozzolanico (129)",l:"Anzahl Gebinde",d:1,f:x=>[["Wasser",`${f1(x*2.8)}–${f1(x*3)} L`]],t:"1 Gebinde Pulver + 2,8–3,0 L Wasser. Mit Armierungsgewebe einbetten, ca. 1 mm. Optional Marble Chips White (320F)."},
  {n:"Super Level 50 (128)",l:"Anzahl Gebinde",d:1,f:x=>[["Wasser",`${f1(x*2.5)}–${f1(x*2.7)} L`]],t:"1 Gebinde Pulver + 2,5–2,7 L Wasser. Ausgleichsmasse für Böden ab 3 mm Schichtstärke."},
+ {n:"P5 Versiegelung (nach Gewicht)",l:"Base A (kg)",d:2.5,f:x=>{const V=vals(),a=V["5a"]||10,b=V["5b"]||1;return [["Härter B",fM(x*b/a)]]},t:"Mischverhältnis nach Gewicht, Standard 10 : 1. Ein Gebinde Base A (2,5 kg) braucht 250 g Härter B."},
  {n:"Pastellone 2.0 (Pulver-Kit)",l:"Pulver (kg)",d:20,f:x=>[["P1 Milch-Kalk",`${f1(x*9/20)} kg`],["P1-Eimer à 4,5 kg",f1(x/10)]],t:"20 kg Pulver : 9,0 kg P1 Milch-Kalk (2 Eimer à 4,5 kg). Mit elektrischem Doppelquirl homogen anmischen."},
  {n:"Terrazzo 2.0",l:"Terrazzo-Pulver (kg)",d:10,f:x=>[["P1 Milch-Kalk",`${f1(x)} kg`]],t:"Pulver und P1 im Verhältnis 1:1, dazu Marble Chips White (Art.-Nr. 320F, Menge laut Datenblatt). Nur mit P1 mischen."},
  {n:"New Super Sil (709)",l:"Farbe (L)",d:10,f:x=>[["Wasser, höchstens",`${f1(x*.1)} L`]],t:"Bis max. 10 % mit Wasser verdünnbar. Nach 6 Stunden überstreichbar (20 °C / 65 % r. F.)."},
@@ -580,7 +597,8 @@ function mvRender(){const i=+$("mv_sel").value,m=MV[i],x=num($("mv_n").value);$(
 $("mv_sel").innerHTML=MV.map((m,i)=>`<option value="${i}">${esc(m.n)}</option>`).join("");
 $("mv_sel").onchange=()=>{$("mv_n").value=MV[+$("mv_sel").value].d;mvRender()};$("mv_n").oninput=mvRender;mvRender();
 function aggBuy(S){const agg={};S.forEach(s=>(s.buy||[]).forEach(b=>{if(b.once&&agg[b.k])return;const a=agg[b.k]||(agg[b.k]={k:b.k,n:b.n,v:0,vmax:null,u:b.u,txt:null,n_:0,sub:b.sub});if(b.txt){a.txt=b.txt;return}a.v+=b.v;if(b.vmax!=null)a.vmax=(a.vmax||0)+b.vmax;a.n_++}));return Object.values(agg)}
-function fq(b){if(b.txt)return b.txt;return f1(b.v)+(b.vmax!=null?"–"+f1(b.vmax):"")+" "+b.u}
+function fq(b){if(b.txt)return b.txt;if(b.vmax==null){if(b.u=="kg"&&b.v<1)return Math.round(b.v*1000)+" g";if(b.u=="L"&&b.v<1)return Math.round(b.v*1000)+" ml";return f2(b.v)+" "+b.u}return f1(b.v)+"–"+f1(b.vmax)+" "+b.u}
+function gebNote(a,V){if(a.txt||!a.n_)return"";if(a.k=="s5"&&V["5g"])return `<small>≈ ${f2(a.v/V["5g"])} Gebinde à ${f2(V["5g"])} kg</small>`;if(a.k=="s5h"&&V["5h"])return `<small>≈ ${f2(a.v/V["5h"])} Gebinde à ${f2(V["5h"])} kg</small>`;return""}
 let TM={};try{TM=JSON.parse(localStorage.getItem("cs_tmr")||"{}")}catch(e){}
 const tsave=()=>localStorage.setItem("cs_tmr",JSON.stringify(TM));
 const A_=P=>+P.area>0;
@@ -590,8 +608,8 @@ const isave=()=>localStorage.setItem("cs_inv",JSON.stringify(INV));
 const norm=s=>String(s==null?"":s).toLowerCase().replace(/[^a-z0-9äöüß]+/g," ").trim();
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60);
 const dstr=t=>{const d=new Date(t);return String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."};
+const f2=x=>String(Math.round((+x||0)*100)/100).replace(".",",");
 function unitN(u){const x=String(u||"").trim().toLowerCase();if(["l","liter","ltr"].includes(x))return"L";if(["kg","kilo","kilogramm"].includes(x))return"kg";if(["stk","stück","stueck","st","pcs"].includes(x))return"Stk";if(["geb","gebinde","eimer","sack","kanister","dose"].includes(x))return"Gebinde";if(["m2","m²","qm"].includes(x))return"m²";return x?x[0].toUpperCase()+x.slice(1):"Stk"}
-const iLow=it=>(+it.min||0)>0&&(+it.qty||0)<=(+it.min||0);
 function iPayload(it){return {name:it.name,art:it.art||"",unit:it.unit||"Stk",min:+it.min||0,note:it.note||"",log:(it.log||[]).slice(0,10)}}
 function invLog(it,d,note){it.log=[{d,t:Date.now(),by:myName(),n:note||""}].concat(it.log||[]).slice(0,10)}
 function invAdjust(it,d,note){it.qty=Math.round(((+it.qty||0)+d)*1000)/1000;invLog(it,d,note);isave();if(CL.iInc)CL.iInc(it.id,d,iPayload(it)).catch(e=>{CL.ierr=e.message;renderInv()});renderInv()}
@@ -603,19 +621,36 @@ function invRemote(list,first,ids){let ch=false;list.forEach(c=>{const d=c.data|
  if(first&&CL.iSet)INV.filter(it=>!(ids||[]).includes(it.id)).forEach(it=>CL.iSet(it.id,{...iPayload(it),qty:+it.qty||0}).catch(()=>{}));
  if(ch){isave();renderInv()}}
 window.invRemote=invRemote;
-const INVMAP={pr:["309","primer unico"],fp:["129","fondo pozzolanico"],sl:["128","super level"],lg:["loft grob"],lf:["loft fein"],lp:["loft porzellan"],um:["unico medio"],uf:["unico fino"],ue:["unico extrafino","unico extra fino"],s5:["507 8","versiegelung p5","p5"],s4:["318","versiegelung p4","p4"],s2:["507 1","507 2","507 3","507 4","versiegelung p2","p2"],gew:["armierungsgewebe","gewebe"]};
-function invStock(a){const keys=(INVMAP[a.k]||[]).map(norm);if(!keys.length)return null;
- const its=INV.filter(it=>{const n=" "+norm(it.name)+" ",r=" "+norm(it.art)+" ";return keys.some(k=>n.includes(" "+k+" ")||r.includes(" "+k+" "))});if(!its.length)return null;
+const INVMAP={pr:["309","primer unico"],fp:["129","fondo pozzolanico"],sl:["128","super level"],lg:["loft grob"],lf:["loft fein"],lp:["loft porzellan"],um:["unico medio"],uf:["unico fino"],ue:["unico extrafino","unico extra fino"],s5:["507 8","versiegelung p5","p5 klarlack","p5 base a","p5"],s5h:["p5 härter","p5 haerter","härter p5","haerter p5","p5 b"],s4:["318","versiegelung p4","p4"],s2:["507 1","507 2","507 3","507 4","versiegelung p2","p2"],gew:["armierungsgewebe","gewebe"]};
+const isHard=n=>/h(ä|ae)rter/.test(n);
+function matchItem(it,k){const keys=(INVMAP[k]||[]).map(norm);if(!keys.length)return false;const nn=norm(it.name),n=" "+nn+" ",r=" "+norm(it.art)+" ";
+ if(k=="s5"&&isHard(nn))return false;return keys.some(x=>n.includes(" "+x+" ")||r.includes(" "+x+" "))}
+function invStock(a){const its=INV.filter(it=>matchItem(it,a.k));if(!its.length)return null;
  const same=its.filter(it=>String(it.unit).toLowerCase()==String(a.u).toLowerCase());
  return {same:same.length>0,qty:same.reduce((s,i)=>s+(+i.qty||0),0),other:its.reduce((s,i)=>s+(+i.qty||0),0),ou:its[0].unit}}
 function stockLine(a){if(a.txt||!a.n_)return"";const st=invStock(a);if(!st)return"";
- if(st.same){const miss=(a.vmax!=null?a.vmax:a.v)-st.qty;return `<small class="lg ${miss>0.0001?"bad":""}">Lager: ${f1(st.qty)} ${esc(a.u)} · ${miss>0.0001?"bestellen "+f1(miss)+" "+esc(a.u):"reicht"}</small>`}
- return `<small class="lg">Lager: ${f1(st.other)} ${esc(st.ou)} (andere Einheit)</small>`}
-function renderInv(){const q=norm($("iq").value),low=INV.filter(iLow).length;
- $("hli").textContent=INV.length;$("hlg").textContent=INV.length?(low?low+" unter Mindestbestand":"Artikel, alles im grünen Bereich"):"Noch keine Artikel";
+ if(st.same){const miss=(a.vmax!=null?a.vmax:a.v)-st.qty;return `<small class="lg ${miss>0.0001?"bad":""}">Lager: ${f2(st.qty)} ${esc(a.u)} · ${miss>0.0001?"bestellen "+f2(miss)+" "+esc(a.u):"reicht"}</small>`}
+ return `<small class="lg">Lager: ${f2(st.other)} ${esc(st.ou)} (andere Einheit)</small>`}
+function gebKg(k){const V=vals();return ({fp:V.fa,sl:V.sa,lg:V.geb,lf:V.geb,lp:V.geb,um:V.geb,uf:V.geb,ue:V.geb,s5:V["5g"],s5h:V["5h"]})[k]||null}
+function unitF(it,b){const iu=String(it.unit).toLowerCase(),bu=String(b.u).toLowerCase();if(iu==bu)return 1;if(iu=="gebinde"&&bu=="kg")return gebKg(b.k)||null;return null}
+function invFind(b){for(const it of INV){if(matchItem(it,b.k)){const f=unitF(it,b);if(f)return {it,f}}}return null}
+const usedOf=(P,s)=>((P.used||{})[s.id]||[]).length>0;
+function reservedMap(excl){const R={};PR.list.forEach(P=>{if(P.id==excl||!(+P.area>0))return;const uk=Object.assign({},P.ukeys||{});
+ mkSteps(P).forEach(s=>{if(usedOf(P,s))return;(s.buy||[]).forEach(b=>{if(b.txt||!(b.v>0))return;if(b.once){if(uk[b.k])return;uk[b.k]=true}const m=invFind(b);if(m)R[m.it.id]=(R[m.it.id]||0)+b.v/m.f})})});return R}
+function usePlan(P,s){const uk=Object.assign({},P.ukeys||{}),plan=[];(s.buy||[]).forEach(b=>{if(b.txt||!(b.v>0))return;if(b.once&&uk[b.k])return;const m=invFind(b);if(!m)return;plan.push({it:m.it,amt:b.v/m.f,b});if(b.once)uk[b.k]=true});return plan}
+function needOf(it,R){const free=(+it.qty||0)-((R||{})[it.id]||0);return Math.max(0,(+it.min||0)-free)}
+const whole=it=>["gebinde","stk"].includes(String(it.unit).toLowerCase());
+function reorderList(R){return INV.map(it=>{const nd=needOf(it,R);return nd>1e-9?{it,r:R[it.id]||0,n:whole(it)?Math.ceil(nd-1e-9):Math.round(nd*100)/100}:null}).filter(Boolean).sort((a,b)=>a.it.name.localeCompare(b.it.name,"de"))}
+function renderInv(){const R=reservedMap(null),q=norm($("iq").value),ro=reorderList(R);
+ $("hli").textContent=INV.length;$("hlg").textContent=INV.length?(ro.length?ro.length+" zum Nachbestellen":"Artikel, alles ausreichend"):"Noch keine Artikel";
+ const rb=$("reo");
+ if(ro.length){rb.style.display="";rb.innerHTML=`<h2>Jetzt nachbestellen <small>· ${ro.length} Artikel</small></h2>`+ro.map(x=>`<div class="part"><div class="ph"><span class="chip">${esc(x.it.name)}</span><span class="pv">${f2(x.n)} ${esc(x.it.unit)}</span></div><div class="pm"><span>Bestand ${f2(x.it.qty)}${x.r>0?" · reserviert "+f2(x.r):""} · Mindest ${f2(x.it.min)}</span></div></div>`).join("")+'<button class="btn" id="reoshare">Bestellliste teilen</button><div class="src">Bestellmenge = Mindestbestand minus freier Bestand (Bestand abzüglich Reservierung für geplante Projekte). Gebinde werden aufgerundet.</div>';
+  $("reoshare").onclick=()=>{const t="Bestellung Calce Studio, "+new Date().toLocaleDateString("de-DE")+"\n"+ro.map(x=>"- "+x.it.name+(x.it.art?" (Art.-Nr. "+x.it.art+")":"")+": "+f2(x.n)+" "+x.it.unit).join("\n");
+   if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast("Liste kopiert")).catch(()=>toast("Kopieren nicht möglich"));else toast("Teilen nicht möglich")}}
+ else{rb.style.display="none";rb.innerHTML=""}
  const st=$("ist");st.className="tst"+(CL.ierr?" er":CL.iInc?" ok":"");st.textContent=CL.ierr?"Fehler: "+CL.ierr+". Veröffentliche unter Einstellungen die neuen Firebase-Regeln.":CL.iInc?"Mit dem Team geteilt. Jede Änderung ist sofort für alle sichtbar.":"Nur auf diesem Handy. Mit Team verbinden, um das Lager gemeinsam zu führen.";
- const items=INV.filter(it=>!q||norm(it.name+" "+it.art).includes(q)).sort((a,b)=>(iLow(b)-iLow(a))||a.name.localeCompare(b.name,"de"));
- $("il").innerHTML=items.length?items.map(it=>{const lg=(it.log||[])[0];return `<div class="inv ${iLow(it)?"low":""}"><div class="ih"><div style="min-width:0"><div class="nm">${esc(it.name)}${iLow(it)?' <span class="badge er">nachbestellen</span>':""}</div><div class="src" style="margin:2px 0 0">${it.art?"Art.-Nr. "+esc(it.art)+" · ":""}${(+it.min)>0?"Mindestbestand "+f1(it.min)+" "+esc(it.unit):"kein Mindestbestand"}</div></div><div class="iq"><button data-ia="${esc(it.id)}" data-d="-1" aria-label="Eins weniger">−</button><button class="qv" data-iq="${esc(it.id)}"><b>${f1(+it.qty||0)}</b>${esc(it.unit)}</button><button data-ia="${esc(it.id)}" data-d="1" aria-label="Eins mehr">+</button></div></div>${lg?`<div class="lgl">${lg.d>0?"+":""}${f1(lg.d)} · ${dstr(lg.t)}${lg.by?" · "+esc(lg.by):""}${lg.n?" · "+esc(lg.n):""}</div>`:""}<div style="margin-top:8px"><button class="x" data-ie="${esc(it.id)}">Bearbeiten</button></div></div>`}).join(""):`<div class="empty">${INV.length?"Nichts gefunden.":"Noch keine Artikel. Lege einen Artikel an oder buche eine Lieferung ein."}</div>`}
+ const items=INV.filter(it=>!q||norm(it.name+" "+it.art).includes(q)).sort((a,b)=>((needOf(b,R)>1e-9)-(needOf(a,R)>1e-9))||a.name.localeCompare(b.name,"de"));
+ $("il").innerHTML=items.length?items.map(it=>{const lg=(it.log||[])[0],r=R[it.id]||0,low=needOf(it,R)>1e-9;return `<div class="inv ${low?"low":""}"><div class="ih"><div style="min-width:0"><div class="nm">${esc(it.name)}${low?' <span class="badge er">nachbestellen</span>':""}</div><div class="src" style="margin:2px 0 0">${it.art?"Art.-Nr. "+esc(it.art)+" · ":""}${(+it.min)>0?"Mindestbestand "+f2(it.min)+" "+esc(it.unit):"kein Mindestbestand"}</div></div><div class="iq"><button data-ia="${esc(it.id)}" data-d="-1" aria-label="Eins weniger">−</button><button class="qv" data-iq="${esc(it.id)}"><b>${f2(+it.qty||0)}</b>${esc(it.unit)}</button><button data-ia="${esc(it.id)}" data-d="1" aria-label="Eins mehr">+</button></div></div>${r>0?`<div class="rs">Reserviert für Projekte: ${f2(r)} ${esc(it.unit)} · frei: ${f2((+it.qty||0)-r)} ${esc(it.unit)}</div>`:""}${lg?`<div class="lgl">${lg.d>0?"+":""}${f2(lg.d)} · ${dstr(lg.t)}${lg.by?" · "+esc(lg.by):""}${lg.n?" · "+esc(lg.n):""}</div>`:""}<div style="margin-top:8px"><button class="x" data-ie="${esc(it.id)}">Bearbeiten</button></div></div>`}).join(""):`<div class="empty">${INV.length?"Nichts gefunden.":"Noch keine Artikel. Lege einen Artikel an oder buche eine Lieferung ein."}</div>`}
 let IED=null;
 function iform(it){IED=it?it.id:null;$("iform").style.display="";$("iformh").textContent=it?"Artikel bearbeiten":"Neuer Artikel";$("in_n").value=it?it.name:"";$("in_a").value=it?it.art:"";$("in_u").value=it?it.unit:"Gebinde";if(![...$("in_u").options].some(o=>o.value==$("in_u").value)){const o=document.createElement("option");o.textContent=it.unit;$("in_u").appendChild(o);$("in_u").value=it.unit}$("in_q").value=it?it.qty:"";$("in_m").value=it?it.min:"";$("in_d").style.display=it?"":"none";$("iform").scrollIntoView({behavior:"smooth",block:"start"})}
 $("iadd").onclick=()=>iform(null);$("in_c").onclick=()=>{$("iform").style.display="none"};
@@ -634,7 +669,7 @@ let IMP=[];
 function impParse(t){return t.split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&l[0]!="#").map(l=>{const p=l.split(/\s*[|;\t]\s*/);if(p.length<3)return null;const q=num(p[2]);if(!p[0]||!q||q<=0)return null;return {name:p[0],art:(p[1]||"").trim(),qty:q,unit:unitN(p[3])}}).filter(Boolean)}
 function impFind(r){return (r.art&&INV.find(i=>i.art&&norm(i.art)==norm(r.art)))||INV.find(i=>norm(i.name)==norm(r.name))}
 function impBuild(){IMP=impParse($("imp").value);
- $("impo").innerHTML=IMP.length?IMP.map(r=>{const it=impFind(r);return `<div class="part"><div class="ph"><span class="chip">${esc(r.name)}</span><span class="pv">+${f1(r.qty)} ${esc(r.unit)}</span></div><div class="pm"><span>${r.art?"Art.-Nr. "+esc(r.art)+" · ":""}${it?"vorhanden: "+f1(it.qty)+" "+esc(it.unit)+" → "+f1((+it.qty||0)+r.qty)+(String(it.unit).toLowerCase()!=r.unit.toLowerCase()?" (Einheit weicht ab!)":""):"neuer Artikel"}</span></div></div>`}).join(""):'<div class="empty">Keine gültigen Zeilen. Format: Name | Art.-Nr. | Menge | Einheit</div>';
+ $("impo").innerHTML=IMP.length?IMP.map(r=>{const it=impFind(r);return `<div class="part"><div class="ph"><span class="chip">${esc(r.name)}</span><span class="pv">+${f1(r.qty)} ${esc(r.unit)}</span></div><div class="pm"><span>${r.art?"Art.-Nr. "+esc(r.art)+" · ":""}${it?"vorhanden: "+f2(it.qty)+" "+esc(it.unit)+" → "+f2((+it.qty||0)+r.qty)+(String(it.unit).toLowerCase()!=r.unit.toLowerCase()?" (Einheit weicht ab!)":""):"neuer Artikel"}</span></div></div>`}).join(""):'<div class="empty">Keine gültigen Zeilen. Format: Name | Art.-Nr. | Menge | Einheit</div>';
  $("impb").style.display=IMP.length?"":"none"}
 $("impv").onclick=impBuild;$("imp").oninput=()=>{$("impb").style.display="none";$("impo").innerHTML=""};
 $("impc").onclick=()=>{if(!navigator.clipboard||!navigator.clipboard.readText){toast("Bitte lange tippen und Einfügen wählen");return}navigator.clipboard.readText().then(t=>{$("imp").value=t;impBuild()}).catch(()=>toast("Zugriff verweigert. Bitte im Feld einfügen."))};
@@ -674,12 +709,14 @@ function renderAuf(){const P=P_(),S=mkSteps(P),V=vals();
  renderShareUi();renderColor(P);
  const cnt=S.filter(s=>!s.opt),dn=cnt.filter(s=>P.done[s.id]).length;$("pgt").textContent=`${dn} von ${cnt.length} Schritten erledigt`;$("pgp").textContent=cnt.length?Math.round(dn/cnt.length*100)+" %":"";$("pgb").style.width=(cnt.length?dn/cnt.length*100:0)+"%";
  const rows=aggBuy(S);
- $("shop").innerHTML=`<h2>Einkaufsliste <small>· ${f1(+P.area||0)} m² inkl. ${f1(+P.res||0)} % Reserve</small></h2>`+(A_(P)?(rows.length?`<table class="shop">${rows.map(a=>`<tr><td>${esc(a.n)}${a.n_>1&&a.u=="kg"&&V.geb?`<small>≈ ${f1(a.v/V.geb)} Gebinde à ${f1(V.geb)} kg</small>`:""}${a.sub?`<small>${esc(a.sub)}</small>`:""}${stockLine(a)}</td><td>${a.txt&&!a.n_?esc(a.txt):fq(a)}</td></tr>`).join("")}</table>`:'<div class="empty">Keine Mengen berechenbar.</div>'):'<div class="empty">Fläche eintragen, dann erscheinen die Mengen.</div>')+`<div class="src">Richtwerte aus dem Technischen Kompendium und den Merkblättern. Genaue Mengen per Probeauftrag am Objekt ermitteln. Fehlende Werte trägst du unter „Eigene Werte“ ein. Der Lagerabgleich vergleicht gleiche Einheiten.</div>`;
+ $("shop").innerHTML=`<h2>Einkaufsliste <small>· ${f1(+P.area||0)} m² inkl. ${f1(+P.res||0)} % Reserve</small></h2>`+(A_(P)?(rows.length?`<table class="shop">${rows.map(a=>`<tr><td>${esc(a.n)}${a.n_>1&&a.u=="kg"&&V.geb&&!/^s5/.test(a.k)?`<small>≈ ${f1(a.v/V.geb)} Gebinde à ${f1(V.geb)} kg</small>`:""}${gebNote(a,V)}${a.sub?`<small>${esc(a.sub)}</small>`:""}${stockLine(a)}</td><td>${a.txt&&!a.n_?esc(a.txt):fq(a)}</td></tr>`).join("")}</table>`:'<div class="empty">Keine Mengen berechenbar.</div>'):'<div class="empty">Fläche eintragen, dann erscheinen die Mengen.</div>')+`<div class="src">Richtwerte aus dem Technischen Kompendium und den Merkblättern. Genaue Mengen per Probeauftrag am Objekt ermitteln. Fehlende Werte trägst du unter „Eigene Werte“ ein. Der Lagerabgleich vergleicht gleiche Einheiten.</div>`;
  $("psteps").innerHTML=S.map((s,i)=>{const d=!!P.done[s.id],k=PR.cur+":"+s.id,t=TM[k];
   const mats=(s.mats||[]).map(m=>`<div class="mat"><span>${esc(m.n)}${m.sub?`<span class="q">${esc(m.sub)}</span>`:""}</span><b>${esc(m.q)}</b></div>`).join("");
   let wt="";if(s.wait){const w=s.wait;let tb="";if(t)tb=`<span class="cd ${t.fired?"fin":""}" data-k="${esc(k)}"></span><button class="btn g sm" data-ct="${esc(k)}">Stopp</button>`;else{tb=`<button class="btn g sm" data-tm="${esc(s.id)}" data-m="${w.min}">Timer ${dur(w.min)}</button>`;if(w.max!=w.min)tb+=`<button class="btn g sm" data-tm="${esc(s.id)}" data-m="${w.max}">Timer ${dur(w.max)}</button>`}
    wt=`<div class="wt"><span>⏱ ${esc(w.txt)}</span><span class="tm">${tb}</span></div>`}
-  return `<div class="stp ${d?"dn":""}" id="stp_${esc(s.id)}"><div class="sh"><button class="ck" data-ck="${esc(s.id)}" aria-label="Erledigt">${d?"✓":""}</button><div><div class="sn">Schritt ${i+1}${s.opt?'<span class="badge">optional</span>':""}</div><div class="st">${esc(s.t)}</div></div></div><div class="sb">${mats}${s.how?`<ul class="how">${s.how.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}${wt}${s.act?`<button class="btn sm" style="margin-top:10px" data-act="${s.act.id}">${esc(s.act.label)}</button>`:""}</div></div>`}).join("");
+  const canUse=(s.buy||[]).some(x=>!x.txt&&x.v>0&&INVMAP[x.k]);
+  const ub=canUse?(usedOf(P,s)?`<button class="btn g sm" style="margin-top:10px" data-unuse="${esc(s.id)}">✓ Vom Lager abgebucht · Rückgängig</button>`:`<button class="btn g sm" style="margin-top:10px" data-use="${esc(s.id)}">Material verbraucht</button>`):"";
+  return `<div class="stp ${d?"dn":""}" id="stp_${esc(s.id)}"><div class="sh"><button class="ck" data-ck="${esc(s.id)}" aria-label="Erledigt">${d?"✓":""}</button><div><div class="sn">Schritt ${i+1}${s.opt?'<span class="badge">optional</span>':""}</div><div class="st">${esc(s.t)}</div></div></div><div class="sb">${mats}${s.how?`<ul class="how">${s.how.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}${wt}${ub}${s.act?`<button class="btn sm" style="margin-top:10px" data-act="${s.act.id}">${esc(s.act.label)}</button>`:""}</div></div>`}).join("");
  tick(true);phWatchSwitch();renderPhotos()}
 function renderHome(){const P=P_();if(!P)return;const S=mkSteps(P),cnt=S.filter(s=>!s.opt),dn=cnt.filter(s=>P.done[s.id]).length,pc=cnt.length?dn/cnt.length*100:0;
  $("hpj").innerHTML=PR.list.map(p=>`<option value="${esc(p.id)}" ${p.id==PR.cur?"selected":""}>${esc(plabel(p))}</option>`).join("");
@@ -705,6 +742,14 @@ $("psteps").addEventListener("click",e=>{const P=P_(),b=e.target.closest("button
  if(b.dataset.ck){P.done[b.dataset.ck]=!P.done[b.dataset.ck];psave();renderAuf()}
  else if(b.dataset.tm){const S=mkSteps(P),s=S.find(x=>x.id==b.dataset.tm),m=+b.dataset.m;TM[PR.cur+":"+s.id]={end:Date.now()+m*60000,label:s.t,fired:false};tsave();try{if(window.Notification&&Notification.permission=="default")Notification.requestPermission()}catch(x){}renderAuf()}
  else if(b.dataset.ct){delete TM[b.dataset.ct];tsave();renderAuf()}
+ else if(b.dataset.use){const s=mkSteps(P).find(x=>x.id==b.dataset.use);if(!s)return;const plan=usePlan(P,s);
+  if(!plan.length){toast("Kein passender Lagerartikel gefunden. Prüfe Name oder Art.-Nr. im Lager und die Einheit (kg oder Gebinde mit eingetragener Gebindegröße).");return}
+  const txt=plan.map(x=>"• "+x.it.name+": −"+f2(x.amt)+" "+x.it.unit+(x.amt>(+x.it.qty||0)+1e-9?" (Bestand "+f2(x.it.qty)+" reicht nicht)":"")).join("\n");
+  if(!confirm("Material für „"+s.t+"“ vom Lager abbuchen?\n\n"+txt))return;
+  P.used=P.used||{};P.ukeys=P.ukeys||{};plan.forEach(x=>{invAdjust(x.it,-x.amt,P.name+" · "+s.t);if(x.b.once)P.ukeys[x.b.k]=true});
+  P.used[s.id]=plan.map(x=>({i:x.it.id,d:x.amt,k:x.b.k,o:x.b.once?1:0}));psave();renderAuf();toast("Vom Lager abgebucht")}
+ else if(b.dataset.unuse){const sid=b.dataset.unuse,rl=(P.used||{})[sid]||[];if(!confirm("Abbuchung rückgängig machen? Die Mengen kommen zurück ins Lager."))return;
+  P.ukeys=P.ukeys||{};rl.forEach(x=>{const it=INV.find(y=>y.id==x.i);if(it)invAdjust(it,+x.d,"Rückgängig: "+P.name);if(x.o)P.ukeys[x.k]=false});P.used[sid]=[];psave();renderAuf();toast("Zurückgebucht")}
  else if(b.dataset.act=="gomix"){const q=document.querySelector('#prod button[data-v="'+P.sys+'"]');if(q)q.click();setMode("formula");go("p2")}});
 $("pj").onchange=e=>{PR.cur=e.target.value;psave();renderAuf()};
 $("pjn").onclick=()=>{const n=prompt("Name des neuen Projekts","Projekt "+(PR.list.length+1));if(n===null)return;newProj(n.trim()||"Projekt "+PR.list.length);psave();renderAuf()};
@@ -728,7 +773,7 @@ $("pprint").onclick=()=>{const P=P_(),S=mkSteps(P),rows=aggBuy(S),vl=(VARS[P.sys
  let h=`<h1>${esc(P.name)}</h1><div>${esc(P.sys)} · ${esc(vl)} · ${P.sub=="est"?"Estrich / Platten":"Fliesen"} · ${f1(+P.area||0)} m² (+${f1(+P.res||0)} % Reserve) · Stand ${new Date().toLocaleDateString("de-DE")}</div>`;
  if(P.note)h+=`<div style="margin-top:6px">${esc(P.note)}</div>`;
  if(P.color)h+=`<h2>Farbe</h2><div><b>${esc(P.color.t||"Formel")}</b> · Kat ${P.color.kat} · ${esc(P.color.prod)} (Mengen je Eimer)</div><table>${(P.color.p||[]).map(q=>`<tr><td>${esc(q.n)}</td><td style="text-align:right">${f1(q.ml)} ml</td></tr>`).join("")}</table>`;
- h+=`<h2>Einkaufsliste</h2><table>${rows.map(a=>{const st=a.txt?null:invStock(a);return `<tr><td>${esc(a.n)}${st&&st.same?` <i>(Lager ${f1(st.qty)} ${esc(a.u)})</i>`:""}</td><td style="text-align:right">${a.txt&&!a.n_?esc(a.txt):esc(fq(a))}</td></tr>`}).join("")}</table>`;
+ h+=`<h2>Einkaufsliste</h2><table>${rows.map(a=>{const st=a.txt?null:invStock(a);return `<tr><td>${esc(a.n)}${st&&st.same?` <i>(Lager ${f2(st.qty)} ${esc(a.u)})</i>`:""}</td><td style="text-align:right">${a.txt&&!a.n_?esc(a.txt):esc(fq(a))}</td></tr>`}).join("")}</table>`;
  h+=`<h2>Schritte</h2>`+S.map((s,i)=>`<div class="st2"><b>${i+1}. ${esc(s.t)}</b>${P.done[s.id]?" (erledigt)":""}${s.opt?" (optional)":""}<ul>${(s.mats||[]).map(m=>`<li>${esc(m.n)}: <b>${esc(m.q)}</b>${m.sub?" – "+esc(m.sub):""}</li>`).join("")}${(s.how||[]).map(x=>`<li>${esc(x)}</li>`).join("")}${s.wait?`<li>Wartezeit: ${esc(s.wait.txt)}</li>`:""}</ul></div>`).join("");
  h+=`<div style="margin-top:12px;font-size:10px">Richtwerte aus dem Technischen Kompendium und den Merkblättern von Arti Decorative. Genaue Mengen per Probeauftrag ermitteln.</div>`;
  $("prt").innerHTML=h;setTimeout(()=>window.print(),50)};
@@ -737,7 +782,6 @@ $("bimp").onclick=()=>$("bimpf").click();
 $("bimpf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!="calce-studio")throw new Error("Das ist keine Calce-Studio-Sicherung.");if(!confirm("Sicherung einlesen? Projekte, Rezepte, Lager und Eigene Werte auf diesem Handy werden ersetzt."))return;
  if(o.proj)localStorage.setItem("cs_proj",JSON.stringify(o.proj));if(o.rec)localStorage.setItem("cs_rec",JSON.stringify(o.rec));if(o.vals)localStorage.setItem("cs_vals2",o.vals);if(o.cu)localStorage.setItem("cs_cu2",JSON.stringify(o.cu));if(o.inv)localStorage.setItem("cs_inv",JSON.stringify(o.inv));
  for(const p of o.photos||[])await phPut(p);toast("Eingelesen");setTimeout(()=>location.reload(),600)}catch(x){alert("Fehler: "+x.message)}e.target.value=""};
-/* ---------- App installieren und Updates ---------- */
 $("ver").textContent=APP_VERSION;
 if(/^https?:$/.test(location.protocol)){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.appendChild(l);const i=document.createElement("link");i.rel="apple-touch-icon";i.href="icon-192.png";document.head.appendChild(i);if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}
 async function chkUpd(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch("index.html?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text(),m=t.match(/APP_VERSION\s*=\s*"(\d[^"]*)"/);if(m&&m[1]!=APP_VERSION)$("upd").style.display="flex"}catch(e){}}
