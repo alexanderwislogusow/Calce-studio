@@ -1,21 +1,20 @@
 (function(){
-var V="2026-12-04.7";
-var NEWS={"2026-12-04.7":["Fondo Pozzolanico für Loft: 1 kg/m² und 2,8–3,0 l Wasser je 10-kg-Eimer.","P5: Wasserzugabe 20 % nach Merkblatt, Mischung 10 : 1 nach Gewicht.","Der Hinweis „Was ist neu?“ erscheint nach jedem Update einmal."]};
+var V="2026-12-04.8",VV="2026-12-04.7";
+var NEWS={"2026-12-04.8":["Mischrechner: Produktnamen nach den Merkblättern korrigiert (Pastellone, Universal Grund T1, Silikat Fixativ 702, Aurea Metall 2.0).","Die Rechenwerte dahinter sind unverändert.","Der Hinweis „Was ist neu?“ erscheint nach jedem Update einmal."]};
 var MB=[["Unico .pdf","Unico","e"],["Primer Unico -1.pdf","Primer Unico","e"],["P5 .2026_compressed-1.pdf","P5 Versiegelung","e"],["Fondo Unico .pdf","Fondo Unico","e"],["Pozzolanico .pdf","Pozzolanico","e"],["Super Level 50  .pdf","Super Level 50","e"],["Loft .pdf","Loft","e"],["Silikat Fixativ .pdf","Silikat Fixativ","a"],["Quarzgrund  .pdf","Quarzgrund","a"],["Universal T1 .pdf","Universal T1","a"],["Oxidation .pdf","Oxidation","a"],["Polvere Media  2026_compressed.pdf","Polvere Media 2026","a"],["Marmoree .pdf","Marmoree","a"],["Stuccolustro .pdf","Stuccolustro","a"],["Pastellone .pdf","Pastellone","a"],["Carrara  .pdf","Carrara","a"],["Limewash .pdf","Limewash","a"],["New Super .pdf","New Super Sil","a"],["Aurea.2.0 .pdf","Aurea 2.0","a"]];
 var VALS={v_fk:1,v_fa:10,v_w1:2.8,v_w2:3,v_sk:1.7,v_sa:20,v_sw1:3.8,v_sw2:4.2,v_prg:100,v_lg:0.8,v_lf:0.4,v_lp:0.25,v_um:0.9,v_uf:0.33,v_ue:0.2,v_5wet:20,v_5a:10,v_5b:1,v_5g:2.5,v_5h:0.25};
+var REN=[["Pastellone 2.0 (Pulver-Kit)","Pastellone (gebrauchsfertig)"],["Universal Fondo T1","Universal Grund T1 (708)"],["Fissativo (138)","Silikat Fixativ (702)"],["Aurea Metall 2.0 (Spritzen/Rollen)","Aurea Metall 2.0 (Spachteln/Spritzen)"]];
 var KEY="calce_seen_version",VK="calce_vals_applied";
 function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function list(g){var o="<ul>";MB.forEach(function(m){if(m[2]===g)o+='<li><a href="Merkbl%C3%A4tter/'+encodeURIComponent(m[0])+'" target="_blank" rel="noopener">'+esc(m[1])+' (PDF)</a></li>'});return o+"</ul>"}
 function lib(){var d=document.querySelector("details.card");if(!d)return;var s=d.querySelector("summary");if(!s||s.textContent.indexOf("Merkbl")<0)return;
  d.innerHTML="<summary>Technische Merkblätter</summary><h2>Im Einsatz</h2>"+list("e")+"<h2>Archiv · für später</h2>"+list("a")}
+function ren(){try{var s=document.getElementById("mv_sel");if(!s)return;for(var i=0;i<s.options.length;i++){var o=s.options[i],t=o.text.trim();for(var j=0;j<REN.length;j++){if(t===REN[j][0]&&o.text!==REN[j][1])o.text=REN[j][1]}}}catch(e){}}
 function vals(){try{
  var done=null;try{done=localStorage.getItem(VK)}catch(e){}
- if(done===V)return;
+ if(done===VV||done===V)return;
  var n=0;Object.keys(VALS).forEach(function(id){var e=document.getElementById(id);if(!e)return;e.value=VALS[id];["input","change"].forEach(function(t){e.dispatchEvent(new Event(t,{bubbles:true}))});n++});
- document.querySelectorAll(".src").forEach(function(s){var t=s.textContent;
-  if(t.indexOf("Laut Kompendium: Fondo")>=0||t.indexOf("Herstellermerkblätter: Fondo")>=0)s.textContent="Herstellermerkblätter: Fondo Pozzolanico für Loft 10 kg mit 2,8–3,0 l Wasser (plus 3 kg Marble Chips White), ca. 1 kg/m² bei 1 mm. Im Nassbereich (Unico) 2,5–2,8 l und bis 2 mm. Super Level 50 20 kg mit 3,8–4,2 l (Fließspachtel) bzw. 2,8–3,2 l (Gefälle), ca. 1,7 kg/m² je mm.";
-  if(t.indexOf("Loft grob 0,8")>=0||t.indexOf("Loft laut Merkblatt")>=0)s.textContent="Loft laut Merkblatt: grob 0,8, fein 0,4, Porzellan 0,25 kg/m² je Schicht (Gebinde 12 / 6 / 2,5 kg). Unico: Medio 0,9 kg/m² (12,5 kg), Fino 0,33 (10 kg), Extrafino 0,20 (5 kg). Gebinde Loft/Unico je Produkt prüfen."});
- if(n>=10){try{localStorage.setItem(VK,V)}catch(e){}}
+ if(n>=10){try{localStorage.setItem(VK,VV)}catch(e){}}
 }catch(e){}}
 function show(){
  var l=NEWS[V]||[];if(!l.length)return;
@@ -32,6 +31,8 @@ function show(){
  b.appendChild(h);b.appendChild(u);b.appendChild(k);d.appendChild(b);document.body.appendChild(d)}
 function init(){
  lib();
+ ren();setTimeout(ren,800);
+ try{var ms=document.getElementById("mv_sel");if(ms&&window.MutationObserver)new MutationObserver(ren).observe(ms,{childList:true})}catch(e){}
  setTimeout(vals,500);
  var seen=null;try{seen=localStorage.getItem(KEY)}catch(e){}
  var v=document.getElementById("ver");
