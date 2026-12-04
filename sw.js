@@ -1,8 +1,8 @@
-const V="2026-12-04.9";
-const C="calce-studio-v14";
+const V="2026-12-04.10";
+const C="calce-studio-v15";
 const ASSETS=["./","./index.html","./patches.js","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 const HOME=/(^|\/)(index\.html)?$/;
-function fix(t){return t.replace(/const APP_VERSION="[^"]*"/,'const APP_VERSION="'+V+'"').replace("</body>",'<script src="patches.js"></script></body>')}
+function fix(t){return t.replace(/const APP_VERSION="[^"]*"/,'const APP_VERSION="'+V+'"').replace("</body>",'<script src="patches.js?v='+V+'"></script></body>')}
 async function page(r){let res;try{res=await fetch(r);if(res&&res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}}catch(x){res=await caches.match(r,{ignoreSearch:true})}
  if(!res)return fetch(r);const t=await res.text();return new Response(fix(t),{status:res.status,headers:{"Content-Type":"text/html;charset=utf-8"}})}
 async function fresh(r){const res=await fetch(r);if(!res.ok)return res;const t=await res.text();return new Response(fix(t),{status:res.status,headers:{"Content-Type":"text/html;charset=utf-8"}})}
@@ -10,6 +10,7 @@ self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);
  if(r.method!=="GET")return;
+ if(u.origin===location.origin&&/patches\.js$/.test(u.pathname)){const key=u.origin+u.pathname;e.respondWith(fetch(new Request(key,{cache:"reload"})).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(key,cp))}return res}).catch(()=>caches.match(key)));return}
  if(u.origin===location.origin&&u.searchParams.has("nc")&&HOME.test(u.pathname)){e.respondWith(fresh(r));return}
  if(u.searchParams.has("nc"))return;
  if(u.origin===location.origin&&/\.pdf$/i.test(u.pathname))return;
