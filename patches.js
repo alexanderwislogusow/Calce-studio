@@ -1,7 +1,12 @@
 (function(){
-var V="2026-12-04.3";
-var NEWS={"2026-12-04.3":["Technische Merkblätter: Die PDF-Links öffnen wieder (Ordner Merkblaetter).","Neu: Dieser Hinweis „Was ist neu?“ erscheint nach jedem Update einmal."]};
+var V="2026-12-04.4";
+var NEWS={"2026-12-04.4":["Technische Merkblätter: 18 Merkblätter sind jetzt in der Liste, unter „Im Einsatz“ und „Archiv · für später“.","Neu dabei: Fondo Unico, Pozzolanico, Super Level 50, Loft, Universal T1, Carrara, Limewash, New Super Sil und Aurea 2.0.","Der Hinweis „Was ist neu?“ erscheint nach jedem Update einmal."]};
+var MB=[["Unico .pdf", "Unico", "e"], ["Primer Unico -1.pdf", "Primer Unico", "e"], ["Fondo Unico .pdf", "Fondo Unico", "e"], ["Pozzolanico .pdf", "Pozzolanico", "e"], ["Super Level 50  .pdf", "Super Level 50", "e"], ["Loft .pdf", "Loft", "e"], ["Silikat Fixativ .pdf", "Silikat Fixativ", "a"], ["Quarzgrund  .pdf", "Quarzgrund", "a"], ["Universal T1 .pdf", "Universal T1", "a"], ["Oxidation .pdf", "Oxidation", "a"], ["Polvere Media  2026_compressed.pdf", "Polvere Media 2026", "a"], ["Marmoree .pdf", "Marmoree", "a"], ["Stuccolustro .pdf", "Stuccolustro", "a"], ["Pastellone .pdf", "Pastellone", "a"], ["Carrara  .pdf", "Carrara", "a"], ["Limewash .pdf", "Limewash", "a"], ["New Super .pdf", "New Super Sil", "a"], ["Aurea.2.0 .pdf", "Aurea 2.0", "a"]];
 var KEY="calce_seen_version";
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function list(g){var o="<ul>";MB.forEach(function(m){if(m[2]===g)o+='<li><a href="'+encodeURIComponent(m[0])+'" target="_blank" rel="noopener">'+esc(m[1])+' (PDF)</a></li>'});return o+"</ul>"}
+function lib(){var d=document.querySelector("details.card");if(!d)return;var s=d.querySelector("summary");if(!s||s.textContent.indexOf("Merkbl")<0)return;
+ d.innerHTML="<summary>Technische Merkblätter</summary><h2>Im Einsatz</h2>"+list("e")+"<h2>Archiv · für später</h2>"+list("a")}
 function show(){
  var l=NEWS[V]||[];if(!l.length)return;
  var d=document.createElement("div");
@@ -16,6 +21,7 @@ function show(){
  k.onclick=function(){try{localStorage.setItem(KEY,V)}catch(e){}d.remove()};
  b.appendChild(h);b.appendChild(u);b.appendChild(k);d.appendChild(b);document.body.appendChild(d)}
 function init(){
+ lib();
  var seen=null;try{seen=localStorage.getItem(KEY)}catch(e){}
  var v=document.getElementById("ver");
  if(v&&!document.getElementById("newsb")){var a=document.createElement("button");a.id="newsb";a.textContent=" · Was ist neu?";a.style.cssText="border:0;background:none;color:#3546b8;font:inherit;text-decoration:underline;padding:0";a.onclick=show;v.parentNode.appendChild(a)}
