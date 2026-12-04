@@ -1,5 +1,5 @@
-const V="2026-12-04.6";
-const C="calce-studio-v11";
+const V="2026-12-04.7";
+const C="calce-studio-v12";
 const ASSETS=["./","./index.html","./patches.js","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 const HOME=/(^|\/)(index\.html)?$/;
 function fix(t){return t.replace(/const APP_VERSION="[^"]*"/,'const APP_VERSION="'+V+'"').replace("</body>",'<script src="patches.js"></script></body>')}
