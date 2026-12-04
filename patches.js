@@ -70,3 +70,40 @@ function init(){
  if(seen!==V)show()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+
+(function(){
+var on=false;
+try{var q=location.search;if(/[?&]neu=1/.test(q))localStorage.setItem("calce_neu","1");if(/[?&]neu=0/.test(q))localStorage.removeItem("calce_neu");on=localStorage.getItem("calce_neu")==="1"}catch(e){}
+if(!on)return;
+var ST=["1 Projekt","2 Aufbau","3 Rechnen","4 Einkauf","5 Baustelle","6 Abschluss"],cur=0,bar=null,nav=null;
+var css=document.createElement("style");
+css.textContent=".nz-h{display:none!important}#nzbar{position:sticky;top:0;z-index:17;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;background:var(--bg);scrollbar-width:none}#nzbar::-webkit-scrollbar{display:none}#nzbar button{flex:none;border:1px solid var(--bd);background:#fff;color:var(--m);border-radius:99px;padding:8px 13px;font-size:13px;font-weight:600;font-family:inherit}#nzbar button.on{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;border-color:transparent}#nzbar button.dn{color:var(--ok)}#nznav{display:flex;gap:10px;margin:6px 0 14px}#nznav button{flex:1;margin-top:0}";
+document.head.appendChild(css);
+function stageOf(el,prev){var id=el.id||"",tx=(el.textContent||"").trim().slice(0,40);
+ if(id==="shopH"||id==="shop")return 3;
+ if(id==="pprint")return 5;
+ if(el.classList.contains("sec")){if(tx.indexOf("Einkauf")===0)return 3;if(tx.indexOf("Schritt")===0)return 4;if(tx.indexOf("Mischverh")===0)return 2;return prev}
+ if(el.classList.contains("card")){var h=el.querySelector("h2"),ht=h?h.textContent.trim():"";
+  if(ht.indexOf("Projekt")===0)return 0;if(ht.indexOf("Farbe")===0)return 1;if(ht.indexOf("Fortschritt")===0)return 4;if(ht.indexOf("Fotos")===0)return 5;if(ht.indexOf("Mischrechner")===0)return 2}
+ return prev}
+function go(i){cur=Math.max(0,Math.min(5,i));apply();window.scrollTo(0,0)}
+function build(p){
+ bar=document.createElement("div");bar.id="nzbar";p.insertBefore(bar,p.firstChild);
+ nav=document.createElement("div");nav.id="nznav";p.appendChild(nav)}
+function apply(){try{
+ var p=document.getElementById("p5");if(!p)return;
+ if(!bar||bar.parentNode!==p)build(p);
+ var prev=0,k=p.children;
+ for(var i=0;i<k.length;i++){var el=k[i];if(el===bar||el===nav)continue;var s;
+  if(el.dataset.nz===undefined){s=stageOf(el,prev);el.dataset.nz=s}else s=+el.dataset.nz;
+  prev=s;el.classList.toggle("nz-h",s!==cur)}
+ if(bar.dataset.cur!==String(cur)){bar.dataset.cur=cur;bar.innerHTML="";
+  ST.forEach(function(t,i){var b=document.createElement("button");b.textContent=t;b.className=i===cur?"on":(i<cur?"dn":"");b.onclick=function(){go(i)};bar.appendChild(b)});
+  nav.innerHTML="";
+  if(cur>0){var z=document.createElement("button");z.className="btn g";z.textContent="‹ Zurück";z.onclick=function(){go(cur-1)};nav.appendChild(z)}
+  if(cur===3){var l=document.createElement("button");l.className="btn g";l.textContent="Lager öffnen";l.onclick=function(){var t=document.querySelector('[data-go="p7"]');if(t)t.click()};nav.appendChild(l)}
+  if(cur<5){var w=document.createElement("button");w.className="btn";w.textContent="Weiter ›";w.onclick=function(){go(cur+1)};nav.appendChild(w)}}
+ if(p.lastElementChild!==nav)p.appendChild(nav);
+}catch(e){}}
+setInterval(apply,700);
+})();
