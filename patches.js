@@ -1,12 +1,22 @@
 (function(){
-var V="2026-12-04.5";
-var NEWS={"2026-12-04.5":["Technische Merkblätter: Alle 19 Merkblätter liegen jetzt im Ordner Merkblätter und sind in der Liste.","Neu dabei: P5 Versiegelung, Fondo Unico, Pozzolanico, Super Level 50, Loft, Universal T1, Carrara, Limewash, New Super Sil und Aurea 2.0.","Der Hinweis „Was ist neu?“ erscheint nach jedem Update einmal."]};
+var V="2026-12-04.6";
+var NEWS={"2026-12-04.6":["Rechner: Werte nach den Herstellermerkblättern gesetzt (Loft, Unico, Primer Unico, Fondo Pozzolanico, Super Level 50).","Fondo-Verbrauch (kg/m²) und das Gebinde Loft/Unico bitte selbst nach Schichtdicke bzw. Produkt prüfen.","Der Hinweis „Was ist neu?“ erscheint nach jedem Update einmal."]};
 var MB=[["Unico .pdf","Unico","e"],["Primer Unico -1.pdf","Primer Unico","e"],["P5 .2026_compressed-1.pdf","P5 Versiegelung","e"],["Fondo Unico .pdf","Fondo Unico","e"],["Pozzolanico .pdf","Pozzolanico","e"],["Super Level 50  .pdf","Super Level 50","e"],["Loft .pdf","Loft","e"],["Silikat Fixativ .pdf","Silikat Fixativ","a"],["Quarzgrund  .pdf","Quarzgrund","a"],["Universal T1 .pdf","Universal T1","a"],["Oxidation .pdf","Oxidation","a"],["Polvere Media  2026_compressed.pdf","Polvere Media 2026","a"],["Marmoree .pdf","Marmoree","a"],["Stuccolustro .pdf","Stuccolustro","a"],["Pastellone .pdf","Pastellone","a"],["Carrara  .pdf","Carrara","a"],["Limewash .pdf","Limewash","a"],["New Super .pdf","New Super Sil","a"],["Aurea.2.0 .pdf","Aurea 2.0","a"]];
-var KEY="calce_seen_version";
+var VALS={v_fa:10,v_w1:2.5,v_w2:3,v_sk:1.7,v_sa:20,v_sw1:3.8,v_sw2:4.2,v_prg:100,v_lg:0.8,v_lf:0.4,v_lp:0.25,v_um:0.9,v_uf:0.33,v_ue:0.2};
+var KEY="calce_seen_version",VK="calce_vals_applied";
 function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function list(g){var o="<ul>";MB.forEach(function(m){if(m[2]===g)o+='<li><a href="Merkbl%C3%A4tter/'+encodeURIComponent(m[0])+'" target="_blank" rel="noopener">'+esc(m[1])+' (PDF)</a></li>'});return o+"</ul>"}
 function lib(){var d=document.querySelector("details.card");if(!d)return;var s=d.querySelector("summary");if(!s||s.textContent.indexOf("Merkbl")<0)return;
  d.innerHTML="<summary>Technische Merkblätter</summary><h2>Im Einsatz</h2>"+list("e")+"<h2>Archiv · für später</h2>"+list("a")}
+function vals(){try{
+ var done=null;try{done=localStorage.getItem(VK)}catch(e){}
+ if(done===V)return;
+ var n=0;Object.keys(VALS).forEach(function(id){var e=document.getElementById(id);if(!e)return;e.value=VALS[id];["input","change"].forEach(function(t){e.dispatchEvent(new Event(t,{bubbles:true}))});n++});
+ document.querySelectorAll(".src").forEach(function(s){var t=s.textContent;
+  if(t.indexOf("Laut Kompendium: Fondo")>=0)s.textContent="Herstellermerkblätter: Fondo Pozzolanico 10 kg mit 2,5–2,8 l (Nassbereich) bzw. 2,8–3,0 l (Wohnbereich), ca. 1 kg/m² je mm Schichtdicke. Super Level 50 20 kg mit 3,8–4,2 l (Fließspachtel) bzw. 2,8–3,2 l (Gefälle), ca. 1,7 kg/m² je mm. Fondo-Verbrauch (kg/m²) nach Schichtdicke selbst eintragen.";
+  if(t.indexOf("Loft grob 0,8")>=0)s.textContent="Loft laut Merkblatt: grob 0,8, fein 0,4, Porzellan 0,25 kg/m² je Schicht (Gebinde 12 / 6 / 2,5 kg). Unico: Medio 0,9 kg/m² (12,5 kg), Fino 0,33 (10 kg), Extrafino 0,20 (5 kg). Gebinde Loft/Unico je Produkt prüfen."});
+ if(n>=10){try{localStorage.setItem(VK,V)}catch(e){}}
+}catch(e){}}
 function show(){
  var l=NEWS[V]||[];if(!l.length)return;
  var d=document.createElement("div");
@@ -22,6 +32,7 @@ function show(){
  b.appendChild(h);b.appendChild(u);b.appendChild(k);d.appendChild(b);document.body.appendChild(d)}
 function init(){
  lib();
+ setTimeout(vals,500);
  var seen=null;try{seen=localStorage.getItem(KEY)}catch(e){}
  var v=document.getElementById("ver");
  if(v&&!document.getElementById("newsb")){var a=document.createElement("button");a.id="newsb";a.textContent=" · Was ist neu?";a.style.cssText="border:0;background:none;color:#3546b8;font:inherit;text-decoration:underline;padding:0";a.onclick=show;v.parentNode.appendChild(a)}
