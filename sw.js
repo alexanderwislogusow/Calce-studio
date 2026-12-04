@@ -1,6 +1,7 @@
-const C="calce-studio-v4";
+const V="2026-12-04.3";
+const C="calce-studio-v5";
 const ASSETS=["./","./index.html","./patches.js","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
-function fix(t){return t.replace(/merkblaetter\//g,"Merkblaetter/").replace(/2026-12-04\.2/g,"2026-12-04.3").replace("</body>",'<script src="patches.js"></script></body>')}
+function fix(t){return t.replace(/merkblaetter\//g,"Merkblaetter/").replace(/const APP_VERSION="[^"]*"/,'const APP_VERSION="'+V+'"').replace("</body>",'<script src="patches.js"></script></body>')}
 async function page(r){let res;try{res=await fetch(r);if(res&&res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}}catch(x){res=await caches.match(r,{ignoreSearch:true})}
  if(!res)return fetch(r);const t=await res.text();return new Response(fix(t),{status:res.status,headers:{"Content-Type":"text/html;charset=utf-8"}})}
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
