@@ -1,9 +1,13 @@
-const C="calce-studio-v3";
-const ASSETS=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
+const C="calce-studio-v4";
+const ASSETS=["./","./index.html","./patches.js","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
+function fix(t){return t.replace(/merkblaetter\//g,"Merkblaetter/").replace(/2026-12-04\.2/g,"2026-12-04.3").replace("</body>",'<script src="patches.js"></script></body>')}
+async function page(r){let res;try{res=await fetch(r);if(res&&res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}}catch(x){res=await caches.match(r,{ignoreSearch:true})}
+ if(!res)return fetch(r);const t=await res.text();return new Response(fix(t),{status:res.status,headers:{"Content-Type":"text/html;charset=utf-8"}})}
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener("fetch",e=>{let r=e.request;const u=new URL(r.url);
+self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);
  if(r.method!=="GET"||u.searchParams.has("nc"))return;
  if(u.origin===location.origin&&/\/merkblaetter\//.test(u.pathname)){e.respondWith(fetch(u.pathname.replace("/merkblaetter/","/Merkblaetter/")));return}
+ if(u.origin===location.origin&&r.mode==="navigate"){e.respondWith(page(r));return}
  if(u.origin===location.origin||u.hostname==="www.gstatic.com"){
   e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>{const net=fetch(r).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res}).catch(()=>hit);return hit||net}))}});
