@@ -109,8 +109,8 @@ function post(S,P){
 window.mkSteps=function(P){var S=orig(P);try{post(S,P)}catch(e){}return S};
 function lab(id,txt){var l=document.createElement("label");l.className="mt";l.id=id+"w";l.style.cssText="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--t);font-weight:500";l.innerHTML='<input type="checkbox" id="'+id+'"> '+txt;return l}
 function sync(){try{var P=P_(),w1=document.getElementById("pchw"),w2=document.getElementById("padw");if(!w1||!w2)return;
- w2.hidden=P.sys!=="Unico";document.getElementById("pad").checked=!!P.abd;
- w1.hidden=!(P.sys==="Unico"&&!P.abd);document.getElementById("pch").checked=!!P.chips}catch(e){}}
+ w2.style.display=P.sys==="Unico"?"flex":"none";document.getElementById("pad").checked=!!P.abd;
+ w1.style.display=(P.sys==="Unico"&&!P.abd)?"flex":"none";document.getElementById("pch").checked=!!P.chips}catch(e){}}
 window.renderAuf=function(){ra.apply(this,arguments);sync()};
 function init(){
  var sl=document.getElementById("psl");if(!sl||document.getElementById("pch"))return;
