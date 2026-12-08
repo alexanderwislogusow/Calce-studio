@@ -1,6 +1,6 @@
 (function(){
-var V="2026-12-08.1",VV="2026-12-04.7";
-var NEWS={"2026-12-08.1":["Loft: Marble Chips fest im Fondo-Schritt, danach neuer Schritt Silikat Fixativ.","Unico: Abdichtung wählbar (2 Schichten Fondo Pozzolanico). Marble Chips nur ohne Abdichtung.","Fondo-Trocknung nach aktuellem Merkblatt.","Mischrechner nach den Merkblättern korrigiert (Pastellone, Silikat Fixativ, Aurea, New Super Sil, P5-Wasser)."]};
+var V="2026-12-08.2",VV="2026-12-04.7";
+var NEWS={"2026-12-08.2":["Base-Nummern nach der Calce-Farbkarte korrigiert: Schwarz 1, Gelb 6, Braun 23, Rot 4, Blau 9, Grün 14 (nur ohne eigene Eingaben).","Marble Chips und Abdichtung: Häkchen bei Loft ausgeblendet."]};
 var MB=[["Unico .pdf","Unico","e"],["Primer Unico -1.pdf","Primer Unico","e"],["P5 .2026_compressed-1.pdf","P5 Versiegelung","e"],["Fondo Unico .pdf","Fondo Unico","e"],["Pozzolanico .pdf","Pozzolanico","e"],["Super Level 50  .pdf","Super Level 50","e"],["Loft .pdf","Loft","e"],["Silikat Fixativ .pdf","Silikat Fixativ","a"],["Quarzgrund  .pdf","Quarzgrund","a"],["Universal T1 .pdf","Universal T1","a"],["Oxidation .pdf","Oxidation","a"],["Polvere Media  2026_compressed.pdf","Polvere Media 2026","a"],["Marmoree .pdf","Marmoree","a"],["Stuccolustro .pdf","Stuccolustro","a"],["Pastellone .pdf","Pastellone","a"],["Carrara  .pdf","Carrara","a"],["Limewash .pdf","Limewash","a"],["New Super .pdf","New Super Sil","a"],["Aurea.2.0 .pdf","Aurea 2.0","a"]];
 var VALS={v_fk:1,v_fa:10,v_w1:2.8,v_w2:3,v_sk:1.7,v_sa:20,v_sw1:3.8,v_sw2:4.2,v_prg:100,v_lg:0.8,v_lf:0.4,v_lp:0.25,v_um:0.9,v_uf:0.33,v_ue:0.2,v_5wet:20,v_5a:10,v_5b:1,v_5g:2.5,v_5h:0.25};
 var REN=[["Pastellone 2.0 (Pulver-Kit)","Pastellone (gebrauchsfertig)"],["Universal Fondo T1","Universal Grund T1 (708)"],["Fissativo (138)","Silikat Fixativ (702)"],["Aurea Metall 2.0 (Spritzen/Rollen)","Aurea Metall 2.0 (Spachteln/Spritzen)"]];
@@ -121,4 +121,21 @@ function init(){
  var n=document.getElementById("unico-doc-note");if(n)n.innerHTML='Unico: Aktuelles Merkblatt beachten. Es beschreibt zwei Aufträge Fondo Pozzolanico, danach Fondo Floor, und nennt P5 zur Nachbehandlung. <a href="Merkbl%C3%A4tter/Unico%20.pdf#page=6" target="_blank" rel="noopener">Original ab Seite 6 öffnen</a>.';
  renderAuf()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+
+(function(){
+if(typeof bmap==="undefined")return;
+var stored=null;try{stored=localStorage.getItem("cs_bm")}catch(e){}
+function apply(){
+ if(stored)return;
+ var N={k:"1",y:"6",u:"23",r:"4",b:"9",g:"14"};
+ bmap.forEach(function(x){if(N[x.id])x.n=N[x.id]});
+ document.querySelectorAll("#bmg input").forEach(function(e){var x=bmap[+e.dataset.i];if(x)e.value=x.n});
+ try{rals()}catch(e){}
+}
+function note(){var g=document.getElementById("bmg");if(!g||document.getElementById("bmnote"))return;
+ var d=document.createElement("div");d.id="bmnote";d.className="src";
+ d.textContent="Voreinstellung nach der Calce-Farbkarte: Schwarz 1 Pure Black, Gelb 6 Golden Yellow, Braun 23 Dark Brown, Rot 4 Antique Red, Blau 9 Cobalt Blue, Grün 14 Green English. Eigene Eingaben bleiben erhalten.";
+ g.parentNode.insertBefore(d,g.nextSibling)}
+apply();note();
 })();

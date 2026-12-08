@@ -1,4 +1,4 @@
-const V="2026-12-08.1";
+const V="2026-12-08.2";
 const C="calce-studio-v15";
 const ASSETS=["./","./index.html","./patches.js","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 const HOME=/(^|\/)(index\.html)?$/;
