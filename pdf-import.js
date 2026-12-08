@@ -1,14 +1,14 @@
 (function(){
 var UN={eimer:"Gebinde",sack:"Gebinde",set:"Gebinde",rolle:"Gebinde",kit:"Gebinde",karton:"Gebinde",paket:"Gebinde",pack:"Gebinde",palette:"Gebinde",beutel:"Gebinde",kanister:"Gebinde",dose:"Gebinde",flasche:"Gebinde",gebinde:"Gebinde",stk:"Stk","stück":"Stk",kg:"kg",l:"L",lt:"L",ltr:"L","m²":"m²",qm:"m²",m2:"m²"};
-var ART=/^\d{2,6}(?:-\d+)?(?:\s?[A-Za-z]{1,2})?$/,QTY=/^\d+(?:[.,]\d+)?$/,QU=/^(\d+(?:[.,]\d+)?)\s+(\S+)$/,SKIP=/abholung|versand|fracht|porto|rabatt|summe/i,UNSTART=/^(eimer|sack|rolle|set|kit|stk|stück|kg|lt|l|karton|paket|pack|palette|beutel|kanister|dose|flasche|gebinde)\b/i;
+var ART=/^\d{2,6}(?:-\d+)?(?:\s?[A-Za-z]{1,2})?$/,QTY=/^\d+(?:[.,]\d+)?$/,QU=/^(\d+(?:[.,]\d+)?)\s*([A-Za-zäöüÄÖÜ²]+)$/,SKIP=/abholung|versand|fracht|porto|rabatt|summe/i,UNSTART=/^(eimer|sack|rolle|set|kit|stk|stück|kg|lt|l|karton|paket|pack|palette|beutel|kanister|dose|flasche|gebinde)\b/i;
 var PACK=/^(?:eimer|sack|rolle|set|karton|paket|pack|palette|beutel|kanister|dose|flasche|kit|gebinde)\b[\s\/:]*(\d+(?:[.,]\d+)?)\s*(kg|ltr|lt|l|m²|m2|qm2|qm)\b/i,NAMEPACK=/(\d+(?:[.,]\d+)?)\s*(kg|ltr|lt|l)\b/i;
 function clean(t){return String(t).replace(/\s+/g," ").trim()}
 function pu(u){u=u.toLowerCase();return u==="kg"?"kg":(u==="l"||u==="lt"||u==="ltr")?"L":"m²"}
 function packOf(txt,re){var m=clean(txt).match(re);return m?{per:parseFloat(m[1].replace(",",".")),pu:pu(m[2])}:null}
 function docNos(strs){var d=[];strs.forEach(function(t){t=clean(t);if(/^(AB|LS|RE|AN)\d{5,}$/.test(t)&&d.indexOf(t)<0)d.push(t)});return d}
 function qtyAt(its,k){var s=clean(its[k].s),m=s.match(QU);
- if(m&&UN[m[2].toLowerCase()])return {q:m[1],u:UN[m[2].toLowerCase()],n:1,x:its[k].x};
- if(QTY.test(s)&&k+1<its.length&&UN[clean(its[k+1].s).toLowerCase()])return {q:s,u:UN[clean(its[k+1].s).toLowerCase()],n:2,x:its[k].x};
+ if(m&&UN[m[2].toLowerCase()])return {q:m[1],u:UN[m[2].toLowerCase()],x:its[k].x};
+ if(QTY.test(s)&&k+1<its.length&&UN[clean(its[k+1].s).toLowerCase()])return {q:s,u:UN[clean(its[k+1].s).toLowerCase()],x:its[k].x};
  return null}
 function lines(page){
  var it=page.filter(function(a){return clean(a.s)}).sort(function(a,b){return b.y-a.y||a.x-b.x}),L=[];
@@ -25,7 +25,7 @@ function parseGeo(pages){
   if(its.length>2&&/^[A-Z]{1,2}$/.test(clean(its[2].s))&&its[2].x-its[1].x<45){a+=" "+clean(its[2].s);k=3}
   if(!ART.test(a))continue;
   var q=null,qi=-1;
-  for(var j=k;j<its.length;j++){q=qtyAt(its,j);if(q){qi=j;break}}
+  for(var j=k;j<its.length;j++){var c=qtyAt(its,j);if(c){q=c;qi=j}}
   if(!q||qi<=k)continue;
   var name=its.slice(k,qi).map(function(x){return clean(x.s)}).join(" "),nx=its[k].x,pk=null;
   var nxt=all[i+1];
@@ -63,6 +63,8 @@ function parseDoc(d){var r=parseGeo(d.pages);if(!r.length)r=parse(d.tokens);
  return {items:r.filter(function(x){return x.qty>0&&!SKIP.test(x.name)}),docs:docNos(d.tokens)}}
 if(typeof module!=="undefined"){module.exports={parseDoc:parseDoc,parseGeo:parseGeo,parse:parse};return}
 function $(i){return document.getElementById(i)}
+function artKey(a){return String(a||"").replace(/\s+/g,"").toLowerCase()}
+function whole(u){u=String(u||"").toLowerCase();return u==="gebinde"||u==="stk"}
 function init(){
  var det=$("idet");if(!det||!$("imp")||$("pdfb"))return;
  var sm=det.querySelector("summary");if(sm)sm.textContent="Lieferung einbuchen (PDF oder Liste)";
@@ -88,12 +90,14 @@ function init(){
   st("PDF wird gelesen …");
   lib(function(){
    var all=[],chain=Promise.resolve();
-   files.forEach(function(f){chain=chain.then(function(){return readFile(f)}).then(function(t){all.push(parseDoc(t));all[all.length-1].n=t.tokens.length})});
+   files.forEach(function(f){chain=chain.then(function(){return readFile(f)}).then(function(t){var r=parseDoc(t);r.n=t.tokens.length;all.push(r)})});
    chain.then(function(){
     var items=[],dn=[],nt=0;all.forEach(function(a){nt+=a.n;items=items.concat(a.items);a.docs.forEach(function(x){if(dn.indexOf(x)<0)dn.push(x)})});
     if(!items.length){st(nt<5?"In der PDF steht kein lesbarer Text (vermutlich ein Scan oder Foto). Dafür funktioniert der Import nicht.":"Keine Positionen erkannt, obwohl Text vorhanden ist ("+nt+" Textteile). Das Layout passt nicht zu den bekannten PDFs. Schick die Datei an Perplexity, dann wird die Erkennung angepasst.");return}
     docs=dn.filter(function(x){return /^(AB|LS)/.test(x)});
-    var lines=items.map(function(r){return [r.name.replace(/[|;\t]/g," -"),r.art,String(r.qty).replace(".",","),r.unit,r.per?String(r.per).replace(".",",")+" "+r.pu:""].join(" | ")});
+    var lines=items.map(function(r){var u=r.unit;
+     if(u==="Gebinde"){var ex=INV.find(function(i){return artKey(i.art)===artKey(r.art)&&String(i.unit).toLowerCase()==="stk"});if(ex)u="Stk"}
+     return [r.name.replace(/[|;\t]/g," -"),r.art,String(r.qty).replace(".",","),u,r.per?String(r.per).replace(".",",")+" "+r.pu:""].join(" | ")});
     $("imp").value=lines.join("\n");
     var nn=$("impn");if(nn&&!nn.value)nn.value=docs.join(", ");
     det.open=true;
@@ -109,15 +113,13 @@ function init(){
    $("pdff").value=""})};
  var b=$("impb");if(b)b.addEventListener("click",function(){var seen=[];try{seen=JSON.parse(localStorage.getItem("cs_imp_docs")||"[]")}catch(x){}
   docs.forEach(function(x){if(seen.indexOf(x)<0)seen.push(x)});try{localStorage.setItem("cs_imp_docs",JSON.stringify(seen))}catch(x){};docs=[]},true);
- if(typeof impFind==="function"){var old=impFind;try{impFind=function(r){var a=r.art?String(r.art).replace(/\s+/g,"").toLowerCase():"";
-  return (a&&INV.find(function(i){return i.art&&String(i.art).replace(/\s+/g,"").toLowerCase()==a}))||old(r)}}catch(x){}}
 }
 function pack(){
  if(typeof INV==="undefined"||typeof iPayload!=="function"||typeof unitF!=="function")return;
  var G=function(i){return document.getElementById(i)},PEND=null;
  var oU=unitF;
  unitF=function(it,b){var iu=String(it.unit).toLowerCase(),bu=String(b.u).toLowerCase();
-  if(iu!==bu&&iu==="gebinde"&&+it.per>0&&String(it.pu||"").toLowerCase()===bu)return +it.per;return oU(it,b)};
+  if(iu!==bu&&whole(iu)&&+it.per>0&&String(it.pu||"").toLowerCase()===bu)return +it.per;return oU(it,b)};
  if(typeof invStock==="function"&&typeof matchItem==="function"){var oS=invStock;
   invStock=function(a){var its=INV.filter(function(it){return matchItem(it,a.k)});if(!its.length)return null;
    var tot=0,found=false;its.forEach(function(it){var f=unitF(it,a);if(f){tot+=(+it.qty||0)*f;found=true}});
@@ -130,23 +132,40 @@ function pack(){
   invSetAbs=function(it){if(PEND){var p=PEND.per>0?PEND.per:0;it.per=p;it.pu=p?(PEND.pu||"kg"):"";PEND=null}return oA(it)}}
  var form=G("iform");
  if(form&&!G("in_p")){var grid=form.querySelector(".mg"),w=document.createElement("div");
-  w.innerHTML='<div class="mg" style="margin-top:8px"><div><label>Inhalt je Gebinde</label><input id="in_p" type="number" inputmode="decimal" step="any" placeholder="z. B. 20"></div><div><label>Inhalt in</label><select id="in_pu"><option value="kg">kg</option><option value="L">L</option><option value="m²">m²</option></select></div></div><div class="src">Nur bei Einheit Gebinde: Wie viel steckt in einem Gebinde (zum Beispiel 20 kg Super Level oder 50 m² Armierungsgewebe)? Damit rechnet die App die Einkaufsliste in kg und das Lager zusammen.</div>';
+  w.innerHTML='<div class="mg" style="margin-top:8px"><div><label>Inhalt je Gebinde</label><input id="in_p" type="number" inputmode="decimal" step="any" placeholder="z. B. 20"></div><div><label>Inhalt in</label><select id="in_pu"><option value="kg">kg</option><option value="L">L</option><option value="m²">m²</option></select></div></div><div class="src">Bei Einheit Gebinde oder Stk: Wie viel steckt in einem Gebinde (zum Beispiel 20 kg Super Level oder 50 m² Armierungsgewebe)? Damit rechnet die App die Einkaufsliste in kg und das Lager zusammen.</div>';
   if(grid)grid.parentNode.insertBefore(w,grid.nextSibling);else form.appendChild(w)}
  if(typeof iform==="function"){var oF=iform;iform=function(it){oF(it);var p=G("in_p"),u=G("in_pu");if(p)p.value=it&&it.per?it.per:"";if(u)u.value=it&&it.pu?it.pu:"kg"}}
  var sb=G("in_s");if(sb&&sb.onclick){var oC=sb.onclick;sb.onclick=function(ev){var p=G("in_p"),u=G("in_pu");PEND={per:p?(num(p.value)||0):0,pu:u?u.value:"kg"};try{return oC.call(this,ev)}finally{PEND=null}}}
+ function sizeText(per,u){return f2(per)+" "+u}
  if(typeof impParse==="function"){impParse=function(t){return t.split(/\r?\n/).map(function(l){return l.trim()}).filter(function(l){return l&&l[0]!="#"}).map(function(l){
   var p=l.split(/\s*[|;\t]\s*/);if(p.length<3)return null;var q=num(p[2]);if(!p[0]||!q||q<=0)return null;
   var r={name:p[0],art:(p[1]||"").trim(),qty:q,unit:unitN(p[3])},m=(p[4]||"").match(/^(\d+(?:[.,]\d+)?)\s*(kg|l|m²)$/i);
-  if(m){r.per=num(m[1]);r.pu=pu(m[2])}return r}).filter(Boolean)}}
+  if(m){r.per=num(m[1]);r.pu=pu(m[2]);
+   var a=artKey(r.art);
+   if(a){var c=INV.filter(function(i){return artKey(i.art)===a&&+i.per>0});
+    if(c.length&&!c.some(function(i){return +i.per===r.per&&(i.pu||"")===r.pu})&&!INV.some(function(i){return artKey(i.art)===a&&!(+i.per>0)}))r.name=r.name+" ("+sizeText(r.per,r.pu)+")"}}
+  return r}).filter(Boolean)}}
+ if(typeof impFind==="function"){var oFind=impFind;
+  impFind=function(r){var a=artKey(r.art);
+   if(a){var c=INV.filter(function(i){return artKey(i.art)===a});
+    if(c.length){
+     if(r.per>0){var ex=c.find(function(i){return +i.per===r.per&&(i.pu||"")===r.pu});if(ex)return ex;
+      var np=c.find(function(i){return !(+i.per>0)});if(np)return np;return null}
+     return c[0]}}
+   return oFind(r)}}
  var ib=G("impb");if(ib)ib.addEventListener("click",function(){var snap=(typeof IMP!=="undefined"?IMP:[]).slice();
   setTimeout(function(){snap.forEach(function(r){if(!(r.per>0))return;var it=impFind(r);
-   if(it&&String(it.unit).toLowerCase()==="gebinde"&&(+it.per!==r.per||it.pu!==r.pu)){it.per=r.per;it.pu=r.pu;invSetAbs(it)}})},60)},true);
+   if(it&&whole(it.unit)&&(+it.per!==r.per||it.pu!==r.pu)){it.per=r.per;it.pu=r.pu;invSetAbs(it)}})},60)},true);
  function annot(){var list=G("il");if(!list)return;
   [].forEach.call(list.querySelectorAll("button[data-iq]"),function(btn){var card=btn.closest(".inv");if(!card||card.querySelector(".pk"))return;
-   var it=INV.find(function(x){return x.id==btn.dataset.iq});if(!it||String(it.unit).toLowerCase()!=="gebinde")return;
+   var it=INV.find(function(x){return x.id==btn.dataset.iq});if(!it||!whole(it.unit))return;
+   var has=+it.per>0;
+   if(!has&&String(it.unit).toLowerCase()!=="gebinde")return;
+   var tot=has?f2((+it.qty||0)*it.per)+" "+(it.pu||"kg"):"";
    var d=document.createElement("div");d.className="src pk";d.style.margin="4px 0 0";
-   d.textContent=+it.per>0?"Inhalt: "+f2((+it.qty||0)*it.per)+" "+(it.pu||"kg")+" gesamt ("+f2(+it.qty||0)+" × "+f2(it.per)+" "+(it.pu||"kg")+")":"Inhalt je Gebinde fehlt. Unter „Bearbeiten“ eintragen.";
-   var ih=card.querySelector(".ih");if(ih)ih.parentNode.insertBefore(d,ih.nextSibling);else card.appendChild(d)})}
+   d.textContent=has?"Inhalt: "+tot+" gesamt ("+f2(+it.qty||0)+" × "+f2(it.per)+" "+(it.pu||"kg")+")":"Inhalt je Gebinde fehlt. Unter „Bearbeiten“ eintragen.";
+   var ih=card.querySelector(".ih");if(ih)ih.parentNode.insertBefore(d,ih.nextSibling);else card.appendChild(d);
+   if(has&&!btn.querySelector(".tt")){var s=document.createElement("span");s.className="tt";s.style.cssText="display:block;font-size:12px;font-weight:700;color:#3546b8;margin-top:2px";s.textContent="= "+tot;btn.appendChild(s)}})}
  if(typeof renderInv==="function"){var oRI=renderInv;renderInv=function(){var r=oRI.apply(this,arguments);try{annot()}catch(e){}return r}}
  var il=G("il");if(il&&window.MutationObserver){var busy=false,mo=new MutationObserver(function(){if(busy)return;busy=true;try{annot()}catch(e){}busy=false});mo.observe(il,{childList:true})}
  try{annot()}catch(e){}
