@@ -70,3 +70,49 @@ function init(){
  if(seen!==V)show()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+
+(function(){
+if(typeof mkSteps!=="function"||typeof renderAuf!=="function")return;
+var orig=mkSteps,ra=renderAuf;
+function post(S,P){
+ var A=+P.area||0,R=1+(+P.res||0)/100,i=S.findIndex(function(q){return q.id==="fondo"});
+ if(i<0)return;var first=S[i];
+ first.how=first.how.filter(function(t){return t.indexOf("Optional Marble Chips")<0});
+ first.wait={min:480,max:720,txt:"Ca. 8–12 Stunden laut aktuellem Merkblatt Fondo Pozzolanico; vollständige Trocknung prüfen"};
+ if(P.sys==="Unico"&&P.abd){
+  var kg=A*R,amount=kg>0?f2(kg)+" kg":"–";
+  var gew={k:"gew",n:"Armierungsgewebe",v:A*R,u:"m²",once:true,sub:"1 Lage. Lagen im Datenblatt prüfen"};
+  var layer=function(n){var buy=[{k:"fp",n:"Fondo Pozzolanico (129)"}];
+   if(kg>0){buy[0].v=kg;buy[0].u="kg";buy.push({k:"wa",n:"Anmachwasser Fondo",v:kg*.25,vmax:kg*.28,u:"L"})}else buy[0].txt="Fläche eintragen";
+   if(n===1)buy.push(gew);
+   var mats=[{n:"Fondo Pozzolanico (Art.-Nr. 129)",q:amount},{n:"Anmachwasser",q:kg>0?f2(kg*.25)+"–"+f2(kg*.28)+" L":"–",sub:"2,5–2,8 L je 10 kg Pulver"}];
+   if(n===1)mats.push({n:"Armierungsgewebe (704)",q:f2(A*R)+" m²"});
+   return {id:"fondo-abd"+n,t:"Abdichtung · Fondo Pozzolanico "+n+" von 2",mats:mats,buy:buy,
+    how:n===1?["Nach vollständig getrocknetem Primer und ggf. Ausgleichsschicht Fondo aufziehen. Gewebe in die frische Schicht einbetten, Bahnen 10 cm überlappen.","Ecken, Durchdringungen und Anschlüsse nach dem für das Objekt freigegebenen Abdichtungsaufbau ausführen. Keine Marble Chips."]:["Zweite Schicht glatt und geschlossen auftragen. Ziel: ca. 2 mm Gesamtdicke. Erst nach vollständiger Trocknung mit Fondo Floor weiterarbeiten."],
+    wait:n===1?{min:120,max:240,txt:"Ca. 2–4 Stunden bis zum zweiten Auftrag"}:{min:480,max:720,txt:"Ca. 8–12 Stunden laut Verarbeitungsanleitung; vollständige Trocknung prüfen"}}};
+  S.splice(i,1,layer(1),layer(2));
+  var fl=S.findIndex(function(q){return q.id==="ffl"});
+  if(fl>=0){var st=S.splice(fl,1)[0];st.opt=false;st.how=["Nach vollständig getrocknetem Fondo Pozzolanico als Haftbrücke auftragen. Aktuelles Merkblatt Fondo Floor beachten."];S.splice(S.findIndex(function(q){return q.id==="fondo-abd2"})+1,0,st)}
+ }else if(P.chips){
+  var fp=(first.buy||[]).find(function(b){return b.k==="fp"}),c=fp&&fp.v?fp.v*.3:0;
+  first.how.push("Nur außerhalb der Nasszelle: 3 kg Marble Chips White (320F) je 10 kg Fondo Pozzolanico zugeben und 3 Minuten mischen. Eignung für den gewählten Aufbau prüfen.");
+  first.mats.push({n:"Marble Chips White (320F)",q:c?f2(c)+" kg":"–",sub:c?Math.ceil(c/3-1e-9)+" Beutel à 3 kg":"Fläche und Verbrauch eintragen"});
+  first.buy.push(c?{k:"chips",n:"Marble Chips White (320F)",v:c,u:"kg"}:{k:"chips",n:"Marble Chips White (320F)",txt:"Fläche und Verbrauch eintragen"});
+ }
+}
+window.mkSteps=function(P){var S=orig(P);try{post(S,P)}catch(e){}return S};
+function lab(id,txt){var l=document.createElement("label");l.className="mt";l.id=id+"w";l.style.cssText="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--t);font-weight:500";l.innerHTML='<input type="checkbox" id="'+id+'"> '+txt;return l}
+function sync(){try{var P=P_(),w1=document.getElementById("pchw"),w2=document.getElementById("padw");if(!w1||!w2)return;
+ w2.hidden=P.sys!=="Unico";document.getElementById("pad").checked=!!P.abd;
+ w1.hidden=P.sys==="Unico"&&!!P.abd;document.getElementById("pch").checked=!!P.chips}catch(e){}}
+window.renderAuf=function(){ra.apply(this,arguments);sync()};
+function init(){
+ var sl=document.getElementById("psl");if(!sl||document.getElementById("pch"))return;
+ var anchor=sl.parentNode,a=lab("pch","Marble Chips zu Fondo Pozzolanico (außerhalb der Nasszelle)"),b=lab("pad","Abdichtung nötig (Unico, 2 Schichten Fondo Pozzolanico)");
+ anchor.parentNode.insertBefore(a,anchor.nextSibling);anchor.parentNode.insertBefore(b,a.nextSibling);
+ document.getElementById("pch").onchange=function(e){P_().chips=e.target.checked;psave();renderAuf()};
+ document.getElementById("pad").onchange=function(e){var p=P_();p.abd=e.target.checked;if(e.target.checked)p.chips=false;psave();renderAuf()};
+ var n=document.getElementById("unico-doc-note");if(n)n.innerHTML='Unico: Aktuelles Merkblatt beachten. Es beschreibt zwei Aufträge Fondo Pozzolanico, danach Fondo Floor, und nennt P5 zur Nachbehandlung. <a href="Merkbl%C3%A4tter/Unico%20.pdf#page=6" target="_blank" rel="noopener">Original ab Seite 6 öffnen</a>.';
+ renderAuf()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
