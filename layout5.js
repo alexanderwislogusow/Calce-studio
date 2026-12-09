@@ -1,0 +1,1 @@
+(function(){try{if(localStorage.getItem("cs_lay5")!=="1"){localStorage.setItem("cs_lay5","1");localStorage.setItem("cs_lay_g","")}localStorage.setItem("cs_lay","5");var s=document.createElement("style");s.textContent="#lay_pick{display:none!important}";document.head.appendChild(s)}catch(e){}})();
