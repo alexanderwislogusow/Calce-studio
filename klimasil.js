@@ -1,9 +1,8 @@
 (function(){
-var KL=[["kl_normal","Klimasil 1908 · Putz / Beton"],["kl_stark","Klimasil 1908 · stark saugend"],["kl_gips","Klimasil 1908 · Gips / Gipskarton"]];
 function isKl(v){return /^kl_/.test(String(v||""))}
 function f(x){return (Math.round(x*10)/10).toString().replace(".",",")}
 function klSteps(P){
- var kind=String(P.var).slice(3),A=(+P.area||0)*(1+(+P.res||0)/100),kg1=A*0.8,tot=kg1*2,gb=Math.ceil(tot/25-1e-9);
+ var kind=String(P.var).slice(3),A=(+P.area||0)*(1+(+P.res||0)/100),kg1=A*0.8,tot=kg1*2;
  var gebTxt=A>0?"ca. 800 g/m² je Arbeitsgang, 2 Aufträge · ≈ "+f(tot/25)+" Gebinde à 25 kg":"Fläche eintragen";
  var S=[];
  S.push({id:"kprep",t:"Untergrund vorbereiten",mats:[],how:[
@@ -50,15 +49,8 @@ function cur(){try{return P_()}catch(e){return null}}
 function patch(){
  var P=cur();if(!P||!Array.isArray(P.rooms))return;
  P.rooms.forEach(function(r){(r.items||[]).forEach(function(it){
-  if(it.type!=="wall")return;
-  var b0=document.querySelector('#rm_card button[data-iid="'+it.id+'"][data-k="var"]');
-  if(b0){var box=b0.parentNode;
-   if(!box.querySelector('[data-v^="kl_"]'))KL.forEach(function(o){var b=document.createElement("button");b.type="button";b.dataset.rid=b0.dataset.rid;b.dataset.iid=it.id;b.dataset.k="var";b.dataset.v=o[0];b.textContent=o[1];box.appendChild(b)});
-   box.querySelectorAll("button").forEach(function(b){var on=String(b.dataset.v)===String(it.var);if(b.classList.contains("on")!==on)b.classList.toggle("on",on)})}
-  if(isKl(it.var)){
-   var sels=['#rm_card details[data-open="'+it.id+'"] > summary small','.rmH[data-fid="'+it.id+'"] > span:first-child'];
-   sels.forEach(function(s){document.querySelectorAll(s).forEach(function(e){var t=e.textContent;if(/ m² Unico$/.test(t))e.textContent=t.replace(/ m² Unico$/," m² Klimasil 1908")})})}
- })})}
+  if(it.type!=="wall"||it.coat!=="kl")return;
+  document.querySelectorAll('.rmH[data-fid="'+it.id+'"] > span:first-child').forEach(function(e){var t=e.textContent;if(/Wand [\d,]+ m² Unico$/.test(t))e.textContent=t.replace(/Wand ([\d,]+) m² Unico$/,"Klimasil $1 m²")})})})}
 var q=0;
 function sched(){if(q)return;q=1;requestAnimationFrame(function(){q=0;try{patch()}catch(e){}})}
 function init(){
