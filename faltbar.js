@@ -19,27 +19,29 @@ function stepList(){return Array.prototype.slice.call(document.querySelectorAll(
 function sid(el){return el.id.replace(/^stp_/,"")}
 function skey(el){return (PR.cur||"")+":"+sid(el)}
 function isCol(el){var o=F.steps[skey(el)];return o?o==="c":el.classList.contains("dn")}
-function sec(el){return /^stp_w_/.test(el.id)?"w":"b"}
-function wallOn(P){return !!(P&&P.wk&&P.wk.on&&+P.wk.area>0)}
+function secOf(el){var m=/^stp_w(\d*)_/.exec(el.id);return m?"w"+m[1]:"b"}
 function headTxt(P,s){
- if(s==="w"){var w=P.wk||{};return "WAND · "+fm(w.area)+" m² · Unico · "+(SUBW[w.sub]||SUBW.put)+(w.nass?" · Nasszelle mit Abdichtung":"")}
- var a=wallOn(P)||P.fon===false?P.area:P.area;
- return "BODEN · "+fm(a)+" m² · "+P.sys+" · "+(SUBF[P.sub]||"")}
+ if(s==="b")return "BODEN · "+fm(P.area)+" m² · "+P.sys+" · "+(SUBF[P.sub]||"");
+ var w,nm;
+ if(s==="w"){w=P.wk||{};nm=String(P.wkn||"").trim()||((P.wx||[]).some(function(q){return +q.area>0})?"Wand 1":"")}
+ else{var i=+s.slice(1)-2;w=(P.wx||[])[i]||{};nm=String(w.name||"").trim()||("Wand "+(i+2))}
+ return "WAND · "+(nm?nm+" · ":"")+fm(w.area)+" m² · Unico · "+(SUBW[w.sub]||SUBW.put)+(w.nass?" · Nasszelle mit Abdichtung":"")}
 function apply(){
  try{
   var P=P_();if(!P)return;
   var ps=document.getElementById("psteps");if(!ps)return;
   ps.querySelectorAll(".secH,.fbar").forEach(function(e){e.remove()});
-  var L=stepList(),first={},tot={b:0,w:0},dn={b:0,w:0};
+  var L=stepList(),first={},tot={},dn={},cnt={},order=[];
   L.forEach(function(el){
-   var s=sec(el);tot[s]++;if(el.classList.contains("dn"))dn[s]++;
-   if(!first[s])first[s]=el;
+   var s=secOf(el);
+   if(!first[s]){first[s]=el;tot[s]=0;dn[s]=0;cnt[s]=0;order.push(s)}
+   tot[s]++;cnt[s]++;if(el.classList.contains("dn"))dn[s]++;
+   var sn=el.querySelector(".sn");if(sn&&sn.firstChild&&sn.firstChild.nodeType===3)sn.firstChild.nodeValue="Schritt "+cnt[s];
    el.classList.toggle("sf",!!F.secs[s]);
    el.classList.toggle("sc",isCol(el));
    var sh=el.querySelector(".sh");if(sh&&!sh.querySelector(".chev")){var c=document.createElement("span");c.className="chev";c.textContent="▾";sh.appendChild(c)}
    var cv=el.querySelector(".chev");if(cv)cv.textContent=isCol(el)?"▸":"▾"});
-  ["b","w"].forEach(function(s){
-   if(!first[s])return;
+  order.forEach(function(s){
    var d=document.createElement("div");d.className="secH";d.dataset.sec=s;
    d.style.cssText="margin:18px 0 8px;padding:10px 12px;border-radius:10px;background:#3546b822;color:#161c40;font-weight:700;font-size:14px";
    var a=document.createElement("span");a.textContent=headTxt(P,s);
