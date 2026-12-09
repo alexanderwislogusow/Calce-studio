@@ -1,6 +1,7 @@
 (function(){
 function isKl(v){return /^kl_/.test(String(v||""))}
 function f(x){return (Math.round(x*10)/10).toString().replace(".",",")}
+function gb(a,b,s){var x=Math.max(1,Math.ceil(a/s-1e-9)),y=Math.max(1,Math.ceil(b/s-1e-9));return "Gebinde à "+s+" l: "+(x===y?x:x+"–"+y)}
 function klSteps(P){
  var kind=String(P.var).slice(3),A=(+P.area||0)*(1+(+P.res||0)/100),kg1=A*0.8,tot=kg1*2;
  var gebTxt=A>0?"ca. 800 g/m² je Arbeitsgang, 2 Aufträge · ≈ "+f(tot/25)+" Gebinde à 25 kg":"Fläche eintragen";
@@ -15,17 +16,20 @@ function klSteps(P){
   "Verarbeitung nur zwischen +8 und +25 °C Luft- und Objekttemperatur, nicht bei direkter Sonne. Umgebung, besonders Glas, abdecken."]});
  var g={id:"kgrund",t:"Grundanstrich",mats:[],buy:[],how:[]};
  if(kind==="gips"){
-  g.t="Wand-Primer auftragen";
-  g.mats=[{n:"Wand-Primer 3729 oder Wand-Primer grob 3728",q:"Menge laut Gebinde"}];
-  g.buy=[{k:"wprimer",n:"Wand-Primer 3729 (Brillux)",txt:"Verbrauch laut Gebinde"}];
-  g.how=["Wand-Primer 3729 oder Wand-Primer grob 3728 auftragen. Für Gipsputz, Gipskarton und intakte Dispersionsanstriche.","Weiche Gipsputze und Gips-Spachtelmassen zuvor mit Lacryl Tiefgrund 595 festigen.","Bei stark saugenden Gipsputzen den kompletten Aufbau mit einem Klebeband-Abrisstest prüfen.","Bei Gefahr von Verfärbungen auf unbehandeltem Gipskarton zusätzlich absperrend beschichten, zum Beispiel mit Aqualoma 202 oder Isogrund 924."]
+  var p1=0.15*A,p2=0.20*A;
+  g.t="Wand-Primer 3729 auftragen";
+  g.mats=[A>0?{n:"Wand-Primer 3729 (Brillux)",q:f(p1)+"–"+f(p2)+" L",sub:"ca. 150–200 ml/m² je Anstrich"}:{n:"Wand-Primer 3729 (Brillux)",q:"–",sub:"Fläche eintragen"}];
+  g.buy=[A>0?{k:"wprimer",n:"Wand-Primer 3729 (Brillux, 15 l)",v:p1,vmax:p2,u:"L",sub:"ca. 150–200 ml/m² je Anstrich · "+gb(p1,p2,15)}:{k:"wprimer",n:"Wand-Primer 3729 (Brillux, 15 l)",txt:"Fläche eintragen"}];
+  g.how=["Wand-Primer 3729 im Streich-, Roll- oder Airless-Verfahren auftragen. Verbrauch ca. 150–200 ml/m² je Anstrich auf glatten Untergründen, bei rauen Flächen mehr. Bei Bedarf geringfügig mit Wasser verdünnen.","Alternativ Wand-Primer grob 3728, quarzgefüllt, ca. 250–350 ml/m² je Schicht (15-l-Gebinde).","Weiche und stark saugende Spachtelzonen zuvor mit Lacryl Tiefgrund 595 grundieren. Bei Gipsputzen mit starker Saugfähigkeit den kompletten Aufbau mit einem Klebeband-Abrisstest prüfen.","Nicht verwenden, wenn danach mit gipshaltigen, hydraulisch abbindenden Spachtelmassen gespachtelt wird. Dafür Multigrund LF 3084 einsetzen.","Bei Gefahr von Verfärbungen auf unbehandeltem Gipskarton zusätzlich absperrend beschichten, zum Beispiel mit Aqualoma 202 oder Isogrund 924.","Verarbeitung nicht unter +5 °C. Werkzeug sofort mit Wasser reinigen."];
+  g.wait={min:720,max:720,txt:"Überarbeitbar nach ca. 12 Stunden (+20 °C, 65 % r. F.)"}
  }else{
-  var st=kind==="stark";
+  var st=kind==="stark",c1=0.1*A,c2=0.2*A;
   g.t=st?"Fondosil 1903 grundieren":"Fondosil 1903 grundieren (falls erforderlich)";
   g.opt=!st;
-  g.mats=[{n:"Fondosil 1903, 1:1 mit Wasser verdünnt",q:st?"1–2× nass in feucht":"bei Bedarf"}];
-  g.buy=[{k:"fondosil",n:"Fondosil 1903 (Brillux)",txt:"Verbrauch laut Gebinde"}];
-  g.how=[st?"Fondosil 1903 1:1 mit Wasser verdünnen und 1–2× nass in feucht auftragen. Für stark saugende, poröse oder sandende Untergründe.":"Falls erforderlich Fondosil 1903 1:1 mit Wasser verdünnen und 1–2× nass in feucht auftragen.","Bei Durchscheinen von Untergrundschattierungen nach dem ersten Auftrag eine zweite Schicht Klimasil auftragen."]}
+  g.mats=[A>0?{n:"Fondosil 1903, 1:1 mit Wasser verdünnt",q:f(c1)+"–"+f(c2)+" L Fondosil + gleiche Menge Wasser",sub:"ca. 100 ml/m² unverdünnt je Anstrich, 1–2 Anstriche"}:{n:"Fondosil 1903, 1:1 mit Wasser verdünnt",q:"–",sub:"Fläche eintragen"}];
+  g.buy=[A>0?{k:"fondosil",n:"Fondosil 1903 (Brillux, 5 l / 10 l)",v:c1,vmax:c2,u:"L",sub:"ca. 100 ml/m² unverdünnt je Anstrich"+(st?"":" · nur falls erforderlich")+" · "+gb(c1,c2,10)}:{k:"fondosil",n:"Fondosil 1903 (Brillux, 5 l / 10 l)",txt:"Fläche eintragen"}];
+  g.how=[st?"Fondosil 1903 im Verhältnis 1:1 mit kaltem, klarem Wasser mischen und im Streichverfahren 1–2× nass in feucht auftragen und einarbeiten. Für stark saugende, poröse oder sandende Untergründe.":"Falls erforderlich Fondosil 1903 im Verhältnis 1:1 mit kaltem, klarem Wasser mischen und im Streichverfahren 1–2× nass in feucht auftragen.","Verbrauch ca. 100 ml/m² unverdünnt, das sind ca. 200 ml/m² fertige Mischung je Anstrich.","Verarbeitung nicht unter +8 °C. Werkzeug sofort mit Wasser reinigen. Anbruchgebinde dicht verschließen.","Bei Durchscheinen von Untergrundschattierungen nach dem ersten Auftrag eine zweite Schicht Klimasil auftragen."];
+  g.wait={min:720,max:720,txt:"Überarbeitbar nach frühestens 12 Stunden (+20 °C, 65 % r. F.)"}}
  S.push(g);
  S.push({id:"kl1",t:"Klimasil 1908 · 1. Auftrag",
   mats:[{n:"Klimasil 1908 (Brillux)",q:A>0?f(kg1)+" kg":"–",sub:"ca. 800 g/m² je Arbeitsgang"}],
