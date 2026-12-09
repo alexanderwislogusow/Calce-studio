@@ -11,7 +11,9 @@ function save(){try{psave()}catch(e){}}
 function VR(sys){try{return (VARS[sys]||[])}catch(e){return []}}
 function wkOff(){return {on:false,area:0,sub:"put",var:"1",nass:false}}
 function floorDef(P){var v=VR(P.sys||"Loft");return {id:rid(),type:"floor",n:"Boden",sys:P.sys||"Loft",var:P.var||(v[0]?v[0][0]:"1"),seal:P.seal||"p5",sub:P.sub||"est",area:0,sl:!!P.sl,abd:!!P.abd}}
-function wallDef(){return {id:rid(),type:"wall",n:"Wand",var:"1",sub:"put",area:0,nass:false}}
+function wallDef(){return {id:rid(),type:"wall",n:"Wand",coat:"un",var:"1",sub:"put",area:0,nass:false}}
+function klDef(){var d=wallDef();d.n="Klimasil";d.coat="kl";d.kgr="normal";return d}
+function isKl(it){return it.type==="wall"&&it.coat==="kl"}
 function rooms(P){
  if(!P||!Array.isArray(P.rooms))return [];
  var seen={floor:false,wall:false};
@@ -27,14 +29,14 @@ function rooms(P){
    if(!it.id)it.id=rid();
    if(it.px===undefined){it.px=(ri===0&&!seen[it.type])?"":it.id+"_"}
    if(it.px==="")seen[it.type]=true;
-   if(!it.n)it.n=it.type==="wall"?"Wand":"Boden"});
+   if(!it.n)it.n=isKl(it)?"Klimasil":(it.type==="wall"?"Wand":"Boden")});
   if(r.px===undefined)r.px=""});
  return P.rooms}
 function areaOf(it){return +it.area||0}
 function floorSum(P){return rooms(P).reduce(function(s,r){return s+r.items.reduce(function(a,it){return a+(it.type==="floor"?areaOf(it):0)},0)},0)}
 function wallSum(P){return rooms(P).reduce(function(s,r){return s+r.items.reduce(function(a,it){return a+(it.type==="wall"?areaOf(it):0)},0)},0)}
 function sync(P){var rs=rooms(P);if(!rs.length)return;P.area=Math.round(floorSum(P)*100)/100;if(P.wk&&P.wk.on)P.wk=Object.assign({},P.wk,{on:false});P.fon=true}
-function isum(it){return it.type==="wall"?"Wand "+f1(it.area)+" m² Unico":"Boden "+f1(it.area)+" m² "+it.sys}
+function isum(it){return it.type==="wall"?(isKl(it)?"Klimasil "+f1(it.area)+" m²":"Wand "+f1(it.area)+" m² Unico"):"Boden "+f1(it.area)+" m² "+it.sys}
 function rsum(r){return r.items.length?r.items.map(function(it){return it.n+" "+f1(it.area)+" m²"}).join(" · "):"noch keine Fläche"}
 function seg(r,it,k,val,opts){return '<div class="seg">'+opts.map(function(o){return '<button type="button" data-rid="'+E(r.id)+'" data-iid="'+E(it.id)+'" data-k="'+k+'" data-v="'+E(o[0])+'" class="'+(String(val)===String(o[0])?"on":"")+'">'+E(o[1])+'</button>'}).join("")+'</div>'}
 function chk(r,it,k,val,label){return '<label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--t);font-weight:600;margin:10px 0 0"><input type="checkbox" data-rid="'+E(r.id)+'" data-iid="'+E(it.id)+'" data-k="'+k+'"'+(val?" checked":"")+'> '+label+'</label>'}
@@ -51,16 +53,21 @@ function itemBody(r,it){
   h+=chk(r,it,"sl",it.sl,"Ausgleichsmasse nötig");
   h+=chk(r,it,"abd",it.abd,"Abdichtung nötig (Nassbereich)")
  }else{
-  h+='<div class="mt"><label>Variante (nur Unico)</label>'+seg(r,it,"var",it.var,VR("Unico").map(function(v){return [v[0],v[1]]}))+'</div>';
-  h+='<div class="mt"><label>Untergrund</label>'+seg(r,it,"sub",it.sub,[["put","Verputzt / Bauplatte"],["fl","Geflieste Wand"]])+'</div>';
-  h+=num(r,it,it.area,"Fläche (m²)");
-  h+=chk(r,it,"nass",it.nass,"Abdichtung nötig (Nasszelle, 2 Schichten Fondo)")}
+  h+='<div class="mt"><label>Beschichtung</label>'+seg(r,it,"coat",isKl(it)?"kl":"un",[["un","Unico"],["kl","Klimasil"]])+'</div>';
+  if(isKl(it)){
+   h+='<div class="mt"><label>Untergrund</label>'+seg(r,it,"kgr",it.kgr||"normal",[["normal","Putz / Beton"],["stark","Stark saugend"],["gips","Gips / Gipskarton"]])+'</div>';
+   h+=num(r,it,it.area,"Fläche (m²)")
+  }else{
+   h+='<div class="mt"><label>Variante (Finish)</label>'+seg(r,it,"var",it.var,VR("Unico").map(function(v){return [v[0],v[1]]}))+'</div>';
+   h+='<div class="mt"><label>Untergrund</label>'+seg(r,it,"sub",it.sub,[["put","Verputzt / Bauplatte"],["fl","Geflieste Wand"]])+'</div>';
+   h+=num(r,it,it.area,"Fläche (m²)");
+   h+=chk(r,it,"nass",it.nass,"Abdichtung nötig (Nasszelle, 2 Schichten Fondo)")}}
  h+='<button type="button" class="btn dg sm" data-idel="'+E(it.id)+'" data-rid="'+E(r.id)+'" style="margin-top:12px">Fläche löschen</button>';
  return h}
 function roomBody(r){
  var h=txt(r,null,"@n",r.n,"Raumname","z. B. Küche");
  r.items.forEach(function(it){h+='<details class="rmd" data-open="'+E(it.id)+'"'+(OPEN[it.id]?" open":"")+' style="margin-top:10px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px"><summary>'+E(it.n)+' <small style="color:var(--m);font-weight:500">· '+E(isum(it))+'</small></summary>'+itemBody(r,it)+'</details>'});
- h+='<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button type="button" class="btn g sm" data-iadd="floor" data-rid="'+E(r.id)+'">+ Boden</button><button type="button" class="btn g sm" data-iadd="wall" data-rid="'+E(r.id)+'">+ Wand</button><button type="button" class="btn dg sm" data-rdel="'+E(r.id)+'">Raum löschen</button></div>';
+ h+='<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button type="button" class="btn g sm" data-iadd="floor" data-rid="'+E(r.id)+'">+ Boden</button><button type="button" class="btn g sm" data-iadd="wall" data-rid="'+E(r.id)+'">+ Wand</button><button type="button" class="btn g sm" data-iadd="klimasil" data-rid="'+E(r.id)+'">+ Klimasil</button><button type="button" class="btn dg sm" data-rdel="'+E(r.id)+'">Raum löschen</button></div>';
  return h}
 function card(){
  var p=cur(),bk=$("bk_boden");if(!p||!bk)return;
@@ -75,20 +82,6 @@ function card(){
  h+='<button type="button" class="btn g" id="rm_add" style="margin-top:12px">+ Raum hinzufügen</button>';
  c.innerHTML=h;
  ["bk_boden","bk_wand"].forEach(function(i){var e=$(i);if(e)e.style.display=rs.length?"none":""})}
-function hdr(txt,sub){var d=document.createElement("div");d.className="rmH";d.style.cssText=sub?"margin:12px 0 6px;padding:6px 12px;border-radius:10px;background:#3546b80f;color:#161c40;font-weight:600;font-size:13px":"margin:18px 0 8px;padding:8px 12px;border-radius:10px;background:#3546b822;color:#161c40;font-weight:700;font-size:14px";d.textContent=txt;return d}
-function headers(P,S){
- document.querySelectorAll("#psteps .rmH").forEach(function(e){e.remove()});
- var rs=rooms(P);if(!rs.length)return;
- var map={};S.forEach(function(s){map[s.id]=s});
- var cnt={},fi={},fr={};
- document.querySelectorAll("#psteps .stp").forEach(function(el){
-  var s=map[el.id.replace(/^stp_/,"")];if(!s)return;
-  cnt[s.item]=(cnt[s.item]||0)+1;
-  var sn=el.querySelector(".sn");if(sn&&sn.firstChild&&sn.firstChild.nodeType===3)sn.firstChild.nodeValue="Schritt "+cnt[s.item];
-  if(!fi[s.item])fi[s.item]=el;if(!fr[s.room])fr[s.room]=el});
- rs.forEach(function(r){
-  var el=fr[r.id];if(el)el.parentNode.insertBefore(hdr("RAUM · "+(r.n||"Raum")),el);
-  r.items.forEach(function(it){var e2=fi[it.id];if(e2)e2.parentNode.insertBefore(hdr(it.n+" · "+isum(it),true),e2)})})}
 function shopUI(P,S){
  var sh=$("shop");if(!sh)return;
  ["shop_seg","shop_rm"].forEach(function(i){var e=$(i);if(e)e.remove()});
@@ -130,10 +123,13 @@ function wire(){
    p.rooms=rs.concat(n);OPEN[n.id]=true;sync(p);save();again();return}
   if((t=e.target.closest("[data-iadd]"))){
    r=findR(p,t.dataset.rid);if(!r)return;
-   var all=rooms(p),last=null;all.forEach(function(x){x.items.forEach(function(i2){if(i2.type===t.dataset.iadd)last=i2})});
-   var ni=last?clone(last):(t.dataset.iadd==="wall"?wallDef():floorDef(p));
-   ni.id=rid();ni.px=ni.id+"_";ni.area=0;ni.n=t.dataset.iadd==="wall"?"Wand":"Boden";
-   if(ni.type==="wall"&&last&&last.nass)ni.nass=last.nass;
+   var kind=t.dataset.iadd,ni;
+   if(kind==="klimasil")ni=klDef();
+   else{
+    var all=rooms(p),last=null;all.forEach(function(x){x.items.forEach(function(i2){if(i2.type===kind&&!isKl(i2))last=i2})});
+    ni=last?clone(last):(kind==="wall"?wallDef():floorDef(p));
+    ni.n=kind==="wall"?"Wand":"Boden";ni.coat=kind==="wall"?"un":undefined}
+   ni.id=rid();ni.px=ni.id+"_";ni.area=0;
    r.items.push(ni);OPEN[r.id]=true;OPEN[ni.id]=true;sync(p);save();again();return}
   if((t=e.target.closest("[data-idel]"))){
    r=findR(p,t.dataset.rid);if(!r||!confirm("Fläche wirklich löschen?"))return;
@@ -142,7 +138,7 @@ function wire(){
    if(!confirm("Raum wirklich löschen?"))return;
    var gone=findR(p,t.dataset.rdel),left=rooms(p).filter(function(x){return x.id!==t.dataset.rdel});
    if(!left.length&&gone){
-    var fl=gone.items.find(function(x){return x.type==="floor"}),wl=gone.items.find(function(x){return x.type==="wall"});
+    var fl=gone.items.find(function(x){return x.type==="floor"}),wl=gone.items.find(function(x){return x.type==="wall"&&!isKl(x)});
     p.rooms=[];
     if(fl){FK.forEach(function(k){if(fl[k]!==undefined)p[k]=fl[k]});p.fon=true}else{p.fon=false;p.area=0}
     p.wk=wl?{on:true,area:+wl.area||0,sub:wl.sub,var:wl.var,nass:!!wl.nass}:wkOff()
@@ -150,7 +146,11 @@ function wire(){
    save();again();return}
   if((t=e.target.closest("#rm_card button[data-k]"))){
    r=findR(p,t.dataset.rid);it=findI(r,t.dataset.iid);if(!it)return;
-   it[t.dataset.k]=t.dataset.v;if(t.dataset.k==="sys")fixSys(it);
+   var k=t.dataset.k,v=t.dataset.v;
+   if(k==="coat"){
+    var wasKl=isKl(it),dn=it.n===(wasKl?"Klimasil":"Wand");
+    it.coat=v;if(v==="kl"){it.kgr=it.kgr||"normal";if(dn)it.n="Klimasil"}else{if(dn)it.n="Wand"}
+   }else{it[k]=v;if(k==="sys")fixSys(it)}
    sync(p);save();again();return}
   if((t=e.target.closest("[data-sm]"))){try{localStorage.setItem("cs_shopmode",t.dataset.sm)}catch(x){}try{renderAuf()}catch(x){}}});
  document.addEventListener("change",function(e){
@@ -174,7 +174,7 @@ function wrapSteps(){
   rs.forEach(function(r){r.items.forEach(function(it){
    if(!(+it.area>0))return;
    var RP;
-   if(it.type==="wall")RP=Object.assign({},P,{rooms:null,fon:false,sl:false,area:+it.area,wk:{on:true,area:+it.area,sub:it.sub==="fl"?"fl":"put",var:it.var||"1",nass:!!it.nass}});
+   if(it.type==="wall"){var kl=isKl(it);RP=Object.assign({},P,{rooms:null,fon:false,sl:false,area:+it.area,wk:{on:true,area:+it.area,sub:kl||it.sub!=="fl"?"put":"fl",var:kl?"kl_"+(it.kgr||"normal"):(it.var||"1"),nass:kl?false:!!it.nass}})}
    else{RP=Object.assign({},P,{rooms:null,fon:true,wk:wkOff()});FK.forEach(function(k){if(it[k]!==undefined)RP[k]=it[k]})}
    var S=prev.call(self,RP);
    S.forEach(function(s){s.id=it.px+s.id;s.room=r.id;s.item=it.id});
@@ -186,7 +186,7 @@ function init(){
  var ra=window.renderAuf;
  window.renderAuf=function(){
   var r=ra.apply(this,arguments);
-  try{var P=cur();if(P){var S=mkSteps(P);card();headers(P,S);shopUI(P,S)}}catch(e){}
+  try{var P=cur();if(P){var S=mkSteps(P);card();shopUI(P,S)}}catch(e){}
   return r};
  try{renderAuf()}catch(e){}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
