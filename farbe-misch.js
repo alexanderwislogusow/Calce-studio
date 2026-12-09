@@ -1,50 +1,32 @@
 (function(){
-function $(i){return document.getElementById(i)}
-function fm(x){return (Math.round(x*10)/10).toString().replace(".",",")}
-function addM2(P){
- try{
-  var pc=$("pcolc"),c=pc&&pc.closest(".card");
-  if(!c)return;
-  var d=$("matm2");
-  if(!d){d=document.createElement("div");d.className="card";d.id="matm2";c.parentNode.insertBefore(d,c.nextSibling)}
-  if(!P||typeof mkSteps!=="function"){d.style.display="none";return}
-  var A=+P.area||0,R=1+(+P.res||0)/100,F=A*R,S=mkSteps(P),rows="";
-  S.forEach(function(s){
-   (s.buy||[]).forEach(function(b){
-    var menge=b.txt?b.txt:(b.v!=null?fm(b.v)+" "+(b.u||""):"");
-    rows+="<tr><td>"+(b.n||"")+"</td><td>"+menge+"</td><td>"+(s.t||"")+"</td><td><b>"+(F>0?fm(F)+" m²":"–")+"</b></td></tr>";
-   });
-  });
-  if(!rows){d.style.display="none";return}
-  d.style.display="";
-  d.innerHTML="<h2>Material im Projekt</h2><div class='hint'>Aus der Einkaufsliste des Projekts. Fläche = "+fm(A)+" m² + Reserve ("+fm(F)+" m²).</div><div class='scrollx'><table><thead><tr><th>Material</th><th>Menge</th><th>Schritt</th><th>Fläche</th></tr></thead><tbody>"+rows+"</tbody></table></div>";
- }catch(e){}
+function update(){
+ var p=document.getElementById('pcolc'), card=p&&p.closest('.card'), tab=document.getElementById('p2');
+ if(!card||!tab||!tab.contains(card))return;
+ var d=document.getElementById('matm2');
+ if(!d){d=document.createElement('section');d.id='matm2';d.className='card';card.after(d)}
+ var P=typeof P_==='function'?P_():null;
+ d.replaceChildren();d.hidden=true;
+ if(!P||typeof mkSteps!=='function')return;
+ var A=Number(P.area), F=A*(1+(Number(P.res)||0)/100), nf=new Intl.NumberFormat('de-DE',{maximumFractionDigits:2});
+ var title=document.createElement('h2');title.textContent='Einfärbbares Material im Projekt';d.append(title);
+ mkSteps(P).forEach(function(s){(s.buy||[]).forEach(function(b){
+  var n=String(b.n||'').trim();
+  if(/primer|grundierung|haftgrund|fondo/i.test(n)||! /^(?:loft|(?:marmorino\s+)?unico)(?:\s|$|\()/i.test(n))return;
+  var row=document.createElement('p');row.textContent=n+' · '+(F>0?nf.format(F)+' m² inkl. Reserve':'Fläche nicht eingetragen')+(b.txt?' · '+b.txt:b.v!=null?' · '+nf.format(b.v)+' '+(b.u||''):'');d.append(row);d.hidden=false;
+ })});
 }
-function moveOnce(){
- try{
-  var p5=$("p5"),p2=$("p2");if(!p5||!p2||p2.getAttribute("data-fm"))return;
-  var pc=$("pcolc"),fc=pc&&pc.closest(".card");
-  var misch=null;
-  Array.prototype.forEach.call(p5.children,function(c){if(c.classList&&c.classList.contains("sec")&&c.textContent.trim()==="Mischverhältnisse")misch=c});
-  if(!fc||!misch)return;
-  var h=fc.querySelector(":scope > h2");if(h)h.textContent="Farbe im Projekt";
-  fc.classList.remove("fold");
-  var btn=$("pcolgo");if(btn)btn.style.display="none";
-  p2.insertBefore(fc,p2.firstChild);
-  var rest=[],n=misch;
-  while(n){var nx=n.nextElementSibling;rest.push(n);n=nx}
-  rest.forEach(function(e){if(!e.classList.contains("lay-ui"))p2.appendChild(e)});
-  p2.setAttribute("data-fm","1");
- }catch(e){}
-}
-function refresh(){try{var P=P_();addM2(P);if(P&&typeof renderColor==="function")renderColor(P)}catch(e){}}
 function init(){
- moveOnce();
- var os=window.show;
- if(typeof os==="function")window.show=function(id){var r=os.apply(this,arguments);if(id==="p2"){moveOnce();refresh()}return r};
- var p2=$("p2");
- if(p2)p2.addEventListener("click",function(){setTimeout(refresh,80)});
- refresh();
+ var p5=document.getElementById('p5'), p2=document.getElementById('p2'), pc=document.getElementById('pcolc'), fc=pc&&pc.closest('.card');
+ if(!p5||!p2||!fc)return;
+ var m=Array.from(p5.children).find(function(e){return e.classList.contains('sec')&&e.textContent.trim()==='Mischverhältnisse'});
+ if(m&&!p2.getAttribute('data-fm')){
+  var h=fc.querySelector(':scope > h2');if(h)h.textContent='Farbe im Projekt';
+  fc.classList.remove('fold');var b=document.getElementById('pcolgo');if(b)b.style.display='none';
+  p2.prepend(fc);while(m){var next=m.nextElementSibling;if(!m.classList.contains('lay-ui'))p2.append(m);m=next}p2.setAttribute('data-fm','1');
+ }
+ function refresh(){var P=typeof P_==='function'?P_():null;if(P&&typeof renderColor==='function')renderColor(P);update()}
+ var show=window.show;if(typeof show==='function')window.show=function(id){var r=show.apply(this,arguments);if(id==='p2')refresh();return r};
+ p2.addEventListener('click',function(){setTimeout(refresh,80)});refresh();
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
