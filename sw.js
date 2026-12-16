@@ -1,4 +1,4 @@
-const C="calce-studio-v25";
+const C="calce-studio-v26";
 const ASSETS=["./","./index.html","./klimasil.js","./patches.js","./pdf-import.js","./einheiten.js","./aufbau.js","./erledigt.js","./bereiche.js","./abdichtung.js","./waende.js","./faltbar.js","./farbe-misch.js","./raeume.js","./redesign.js","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

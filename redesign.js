@@ -326,7 +326,7 @@ function organizeFarbeLager(){
   var mh=document.createElement("h2");mh.className="rd-sec";mh.textContent="Farbe mischen";
   head.after(mh);
   /* Base-Nummern gehören zur Farbe */
-  var base=cardByH2($("p6"),"Deine Base-Nummern");
+  var base=cardByH2($("p6"),"Mischfarben · alle 17 Pigmente")||cardByH2($("p6"),"Deine Base-Nummern");
   if(base)p2.appendChild(base);
  }
  if(p7&&!p7.dataset.rd){

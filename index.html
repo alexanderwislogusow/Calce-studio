@@ -85,6 +85,9 @@ canvas{width:100%;display:none;border-radius:16px;margin-top:12px;border:1px sol
 .rc .l{color:var(--m);font-size:12.5px;line-height:1.7;margin-top:6px}
 .x{border:0;background:var(--s2);color:var(--m);border-radius:9px;padding:5px 10px;font-size:12px}
 .bm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mixcmp{display:flex;gap:10px;margin:4px 0 12px}.mixcmp>div{flex:1}.mixcmp .swf{height:54px;border-radius:13px;border:1px solid #0003}.mixcmp .cap{font-size:13px;color:var(--m);margin-top:5px;line-height:1.35}
+.piglib{display:grid;grid-template-columns:1fr;gap:8px}.pigrow{display:grid;grid-template-columns:52px 1fr 86px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}.pigrow:first-child{border-top:0}
+.pigrow input[type=color]{width:52px;height:44px;padding:2px}.pigrow input[type=number]{height:44px}.pigrow .pn{font-weight:700;font-size:14.5px}.pigrow .ps{font-size:12.5px;color:var(--m)}
 .empty{text-align:center;color:var(--m);padding:16px;font-size:13px}
 details{margin-top:12px}summary{cursor:pointer;font-weight:700;color:var(--a);padding:6px 0;font-size:14px}
 .tst{font-size:13px;color:var(--m);margin-bottom:8px}.tst.ok{color:var(--ok)}.tst.er{color:var(--er)}
@@ -327,7 +330,7 @@ service cloud.firestore {
 }</pre>
   <button class="btn g" id="rcopy">Regeln kopieren</button>
  </div>
- <div class="card"><h2>Deine Base-Nummern</h2><div class="bm" id="bmg"></div></div>
+ <div class="card"><h2>Mischfarben · alle 17 Pigmente</h2><div class="src" style="margin-top:0">Schätzwerte aus der Farbkarte. Farbe und Färbekraft kannst du nach einem Probeauftrag anpassen – der Rechner nutzt dann deine Werte.</div><div class="piglib" id="bmg"></div><button class="btn g" id="pigreset">Schätzwerte zurücksetzen</button></div>
  <div class="src" style="text-align:center;margin-bottom:12px">Calce Studio · Version <span id="ver"></span></div>
 </section>
 </main>
@@ -354,7 +357,7 @@ const f1=v=>(Math.round(v*10)/10).toString().replace(".",",");
 function btl(ml){const f=Math.floor(ml/20),r=Math.round((ml-f*20)*10)/10;if(!f)return f1(r)+" ml Spritze";if(r<.1)return f+" × 20 ml";return f+" × 20 ml + "+f1(r)+" ml"}
 function parse(s){const o=[],re=/(\d+)\s*(BASE|[A-Z])/g;let m;s=s.toUpperCase().replace(/MIX/g,"");while(m=re.exec(s))if(m[2]=="BASE"||L.includes(m[2]))o.push({n:m[1],l:m[2],e:lm(m[2])});return o}
 function calc(){const b=bk(),p=parse($("code").value);$("bl").textContent=b;let t=0;const mx=lm("Z");
- $("out").innerHTML=p.length?p.map((x,i)=>{const ml=x.e*b;t+=ml;return `<div class="part"><div class="ph"><span class="chip"><i style="background:${COL[i%7]}"></i>Base ${x.n}</span><span class="pv">${f1(ml)} ml</span></div><div class="pm"><span>Stufe ${x.l} · ${f1(x.e)} ml / Eimer</span><span>${btl(ml)}</span></div><div class="bar"><b style="width:${Math.min(100,x.e/mx*100)}%"></b></div></div>`}).join(""):'<div class="empty">Formel eingeben, z. B. 1Z + 29Z</div>';
+ $("out").innerHTML=p.length?p.map((x,i)=>{const ml=x.e*b;t+=ml;return `<div class="part"><div class="ph"><span class="chip"><i style="background:${(typeof PIGS!=="undefined"&&(PIGS.find(q=>q.n==x.n)||{}).h)||COL[i%7]}"></i>Base ${x.n}</span><span class="pv">${f1(ml)} ml</span></div><div class="pm"><span>Stufe ${x.l} · ${f1(x.e)} ml / Eimer</span><span>${btl(ml)}</span></div><div class="bar"><b style="width:${Math.min(100,x.e/mx*100)}%"></b></div></div>`}).join(""):'<div class="empty">Formel eingeben, z. B. 1Z + 29Z</div>';
  $("tot").innerHTML=f1(t)+"<small>ml</small>";$("tsub").textContent=p.length?`Gesamt für ${b} Eimer ${prod} · ${btl(t)}`:"";
  const L2=["BASE"].concat(L);
  $("az").innerHTML=L2.map(c=>`<div class="cell ${cu[fac+c]!==undefined?"cu":""} ${WARN[fac+c]&&cu[fac+c]===undefined?"wn":""}" data-c="${c}"><b>${c=="BASE"?"Base":c}</b>${f1(lm(c))}${WARN[fac+c]&&cu[fac+c]===undefined?"*":""}</div>`).join("");
@@ -428,15 +431,124 @@ const NCSGRID=(()=>{const g=[],S=[5,10,15,20,30,40,50,60,70,80],C=[5,10,20,30,40
 const near=h=>RAL.reduce((m,r)=>{const d=dE(h,r.h);return d<m.d?{r,d}:m},{r:RAL[0],d:1e9});
 const nearN=h=>NCSV.map(([c,x])=>({code:c,h:x})).reduce((m,r)=>{const d=dE(h,r.h);return d<m.d?{r,d}:m},{r:null,d:1e9});
 
-/* ---------- Mischlogik ---------- */
-function raw(h,s){const[r,g,b]=h2r(h).map(v=>v/255),k=1-Math.max(r,g,b);let c=0,m=0,y=0;if(k<.999){c=(1-r-k)/(1-k);m=(1-g-k)/(1-k);y=(1-b-k)/(1-k)}
- const d=Math.pow(1-(.299*r+.587*g+.114*b),1.35),w=Math.min(k,m*.7,y*.9),kr=Math.max(0,k-w*.7),mr=Math.max(0,m-w*.5),yr=Math.max(0,y-w*.6),gp=Math.min(c,yr),cr=Math.max(0,c-gp),yf=Math.max(0,yr-gp*.85),sc=(.35+1.65*d)*(s/100)*STEP[fac]*.75;
- return{k:kr*28*sc,u:w*32*sc,y:yf*34*sc,r:mr*30*sc,b:cr*34*sc,g:gp*32*sc}}
+/* ---------- Mischrechner mit allen 17 Pigmenten ----------
+   Modell: Kubelka-Munk-Naeherung (ein Koeffizient) in heller Base.
+   Pigmentfarben sind Schaetzwerte aus der Farbkarte (Foto) + Namensabgleich,
+   in der Pigment-Bibliothek editierbar (Kalibrierung per Probeauftrag). */
+const PIG_DEFAULT=[
+ {n:1,name:"Pure Black",h:"#191B1C",s:1.35},{n:2,name:"Darkness",h:"#4A4433",s:.9},
+ {n:3,name:"Earth",h:"#4A3319",s:.9},{n:4,name:"Antique Red",h:"#6B2A24",s:1.05},
+ {n:5,name:"Dark Yellow",h:"#9A7B24",s:.85},{n:6,name:"Golden Yellow",h:"#C08A1E",s:.9},
+ {n:9,name:"Cobalt Blue",h:"#243B8F",s:1.25},{n:11,name:"Violett",h:"#4A2596",s:1.25},
+ {n:14,name:"Green English",h:"#245C2E",s:1.15},{n:19,name:"Light Brown",h:"#9A682E",s:.8},
+ {n:20,name:"Chestnut",h:"#74401F",s:.9},{n:21,name:"Earthenware",h:"#5A4020",s:.85},
+ {n:22,name:"Dark Tobacco",h:"#3B2A20",s:.95},{n:23,name:"Dark Brown",h:"#211712",s:1.05},
+ {n:24,name:"Lavastone",h:"#565A5C",s:.65},{n:27,name:"Purple Red",h:"#7E1B2E",s:1.2},
+ {n:29,name:"Anthracite Grey",h:"#343A3E",s:1.1}];
+let PIGS=PIG_DEFAULT.map(x=>({...x})),pigRev=0;
+try{const o=JSON.parse(localStorage.getItem("cs_pigments_v1")||"{}");
+ PIGS.forEach(x=>{const v=o[x.n];if(v){if(/^#[0-9a-f]{6}$/i.test(v.h||""))x.h=v.h.toUpperCase();if(+v.s>0)x.s=Math.min(2.5,Math.max(.3,+v.s))}})}catch(e){}
+const MIX_BASE="#F5F2EC",MIX_ALPHA=.009;
+const linRGB=h=>h2r(h).map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});
+const ksOf=R=>(1-R)*(1-R)/(2*Math.max(R,1e-5));
+let PIG_KS=[],BASE_KS=[];
+function pigCache(){PIG_KS=PIGS.map(x=>linRGB(x.h).map(ksOf));BASE_KS=linRGB(MIX_BASE).map(ksOf)}
+pigCache();
+function labLin(r,g,b){let x=(r*.4124+g*.3576+b*.1805)/.95047,y=r*.2126+g*.7152+b*.0722,z=(r*.0193+g*.1192+b*.9505)/1.08883;
+ const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;x=f(x);y=f(y);z=f(z);return[116*y-16,500*(x-y),200*(y-z)]}
+function dE00(A,B){const[L1,a1,b1]=A,[L2,a2,b2]=B,C1=Math.hypot(a1,b1),C2=Math.hypot(a2,b2),Cb=(C1+C2)/2,
+ G=.5*(1-Math.sqrt(Math.pow(Cb,7)/(Math.pow(Cb,7)+Math.pow(25,7)))),a1p=a1*(1+G),a2p=a2*(1+G),
+ C1p=Math.hypot(a1p,b1),C2p=Math.hypot(a2p,b2),
+ hp=(ap,b)=>(ap===0&&b===0)?0:((Math.atan2(b,ap)*180/Math.PI)+360)%360,
+ h1=hp(a1p,b1),h2=hp(a2p,b2),dL=L2-L1,dC=C2p-C1p;
+ let dh=0;if(C1p*C2p!==0){dh=h2-h1;if(dh>180)dh-=360;else if(dh<-180)dh+=360}
+ const dH=2*Math.sqrt(C1p*C2p)*Math.sin(dh*Math.PI/360),Lb=(L1+L2)/2,Cbp=(C1p+C2p)/2;
+ let hb;if(C1p*C2p===0)hb=h1+h2;else if(Math.abs(h1-h2)<=180)hb=(h1+h2)/2;else hb=(h1+h2+(h1+h2<360?360:-360))/2;
+ const T=1-.17*Math.cos((hb-30)*Math.PI/180)+.24*Math.cos(2*hb*Math.PI/180)+.32*Math.cos((3*hb+6)*Math.PI/180)-.20*Math.cos((4*hb-63)*Math.PI/180),
+ dth=30*Math.exp(-Math.pow((hb-275)/25,2)),Rc=2*Math.sqrt(Math.pow(Cbp,7)/(Math.pow(Cbp,7)+Math.pow(25,7))),
+ Sl=1+.015*Math.pow(Lb-50,2)/Math.sqrt(20+Math.pow(Lb-50,2)),Sc=1+.045*Cbp,Sh=1+.015*Cbp*T,
+ Rt=-Math.sin(2*dth*Math.PI/180)*Rc;
+ return Math.sqrt(Math.pow(dL/Sl,2)+Math.pow(dC/Sc,2)+Math.pow(dH/Sh,2)+Rt*(dC/Sc)*(dH/Sh))}
+const lin2hex=rgb=>"#"+rgb.map(v=>{const s=v<=.0031308?12.92*v:1.055*Math.pow(Math.max(v,0),1/2.4)-.055;
+ return Math.max(0,Math.min(255,Math.round(s*255))).toString(16).padStart(2,"0")}).join("").toUpperCase();
+/* amounts: {Pigment-Index: ml je Eimer bei Kat 3 / 100 % Farbstärke} */
+function predictMix(amounts){let tot=0;for(const i in amounts)tot+=amounts[i]*MIX_ALPHA*PIGS[i].s;
+ return[0,1,2].map(ch=>{let ks=BASE_KS[ch];
+  for(const i in amounts)ks+=amounts[i]*MIX_ALPHA*PIGS[i].s*PIG_KS[i][ch];
+  ks/=(1+tot);return 1+ks-Math.sqrt(ks*ks+2*ks)})}
+function mixObjective(amounts,targetLab){let n=0,tot=0;for(const i in amounts)if(amounts[i]>0){n++;tot+=amounts[i]}
+ return dE00(labLin(...predictMix(amounts)),targetLab)+.25*n+tot*.008+Math.max(0,tot-140)*.08}
+function optimizeAmounts(idxs,targetLab,init){const amounts={};idxs.forEach(i=>amounts[i]=(init&&init[i])||5);
+ let best=mixObjective(amounts,targetLab);
+ for(const step of[40,20,10,5,2.5,1.2,.6,.3,.15]){let improved=true,guard=0;
+  while(improved&&guard++<30){improved=false;
+   for(const i of idxs)for(const rawCand of[amounts[i]+step,amounts[i]-step,amounts[i]*1.5,amounts[i]/1.5,0]){
+    let cand=Math.max(0,Math.min(63,rawCand));if(cand>0&&cand<.5)cand=.5;
+    const trial={...amounts};trial[i]=cand;const v=mixObjective(trial,targetLab);
+    if(v<best-1e-4){amounts[i]=cand;best=v;improved=true}}}}
+ const out={};for(const i in amounts)if(amounts[i]>=.5)out[i]=amounts[i];
+ return{amounts:out,value:best}}
+let mixCache={};
+function optimizeMix(hex){const key=hex+"|"+pigRev;
+ if(mixCache[key])return mixCache[key];
+ const targetLab=labLin(...linRGB(hex));
+ let cur={},curVal=mixObjective({},targetLab);
+ for(let k=0;k<5;k++){let bestTrial=null;
+  for(let i=0;i<PIGS.length;i++){if(i in cur)continue;
+   const t=optimizeAmounts([...Object.keys(cur).map(Number),i],targetLab,{...cur,[i]:8});
+   if(!bestTrial||t.value<bestTrial.value)bestTrial=t}
+  if(bestTrial&&bestTrial.value<curVal-.25){cur=bestTrial.amounts;curVal=bestTrial.value}else break}
+ for(let round=0;round<2;round++){let improved=false;
+  for(const out of Object.keys(cur).map(Number))for(let inn=0;inn<PIGS.length;inn++){
+   if(inn in cur)continue;
+   const idx=Object.keys(cur).map(Number).filter(i=>i!==out).concat(inn);
+   const init={};idx.forEach(i=>init[i]=cur[i]||8);
+   const t=optimizeAmounts(idx,targetLab,init);
+   if(t.value<curVal-.1){cur=t.amounts;curVal=t.value;improved=true}}
+  if(!improved)break}
+ mixCache[key]=cur;return cur}
+/* Aktuelles Rezept inkl. Kategorie/Farbstärke, Rundung und Mindestmenge 0,5 ml/Eimer */
+function currentMix(){if(!cur)return null;
+ const strength=(+$("st").value||100)/100,catScale=STEP[fac]/3,scale=catScale*strength;
+ const opt=optimizeMix(cur),items=[],actual={};
+ Object.keys(opt).map(Number).forEach(i=>{
+  const ml=Math.max(.5,Math.round(opt[i]*scale*10)/10);
+  items.push({pig:PIGS[i],ml});actual[i]=ml/catScale});
+ items.sort((a,b)=>b.ml-a.ml);
+ const pred=lin2hex(predictMix(actual));
+ const d=dE00(labLin(...linRGB(pred)),labLin(...linRGB(cur)));
+ return{items,pred,dE:d,total:items.reduce((t,x)=>t+x.ml,0)}}
+function recipeParts(){const m=currentMix();if(!m)return[];
+ return m.items.map(x=>({n:`${x.pig.n} ${x.pig.name} (≈ Stufe ${close(x.ml)})`,ml:x.ml}))}
 function close(ml){let best="A",bd=1e9;for(const c of L){const d=Math.abs(lm(c)-ml);if(d<bd){bd=d;best=c}}return best}
-function rals(){if(!cur){$("recw").style.display="none";return}$("recw").style.display="";const s=+$("st").value,b=bk();$("sv2").textContent=s+" %";const R=raw(cur,s);
- const it=bmap.map(x=>({...x,e:Math.round(R[x.id]*10)/10})).filter(x=>x.e*b>=.5).sort((a,b)=>b.e-a.e);let t=0;const mx=Math.max(1,...it.map(x=>x.e));
- $("ro").innerHTML=it.length?it.map(x=>{const ml=x.e*b;t+=x.e;return `<div class="part"><div class="ph"><span class="chip"><i style="background:${x.h}"></i>Base ${x.n}</span><span class="pv">${f1(ml)} ml</span></div><div class="pm"><span>${x.l} · ≈ Stufe ${close(x.e)} · ${f1(x.e)} ml / Eimer</span><span>${btl(ml)}</span></div><div class="bar"><b style="width:${x.e/mx*100}%"></b></div></div>`}).join(""):'<div class="empty">Fast reines Weiß – kein Konzentrat nötig.</div>';
- $("rn").innerHTML=it.length?`<div class="note ${t<=130?"ok":""}">Näherungswert (${f1(t)} ml / Eimer), kein Herstellerrezept. Immer erst 0,1 Eimer als Probe anmischen, trocknen lassen und mit der Farbkarte vergleichen.</div>`:""}
+function rals(){if(!cur){$("recw").style.display="none";return}$("recw").style.display="";
+ const s=+$("st").value,b=bk();$("sv2").textContent=s+" %";
+ const m=currentMix(),it=m.items,mx=Math.max(1,...it.map(x=>x.ml));
+ const label=m.dE<=2?"sehr nah":m.dE<=4?"nah":m.dE<=7?"Annäherung":"nur Annäherung – mit diesen Pigmenten schwer erreichbar";
+ const cmp=`<div class="mixcmp"><div><div class="swf" style="background:${cur}"></div><div class="cap">Zielfarbton<br>${cur}</div></div>`+
+  `<div><div class="swf" style="background:${m.pred}"></div><div class="cap">Vorhersage<br>${m.pred} · ΔE ${f1(m.dE)} (${label})</div></div></div>`;
+ $("ro").innerHTML=cmp+(it.length?it.map(x=>{const ml=x.ml*b;
+  return `<div class="part"><div class="ph"><span class="chip"><i style="background:${x.pig.h}"></i>${x.pig.n} ${x.pig.name}</span><span class="pv">${f1(ml)} ml</span></div>`+
+  `<div class="pm"><span>≈ Stufe ${close(x.ml)} · ${f1(x.ml)} ml / Eimer</span><span>${btl(ml)}</span></div>`+
+  `<div class="bar"><b style="width:${x.ml/mx*100}%"></b></div></div>`}).join("")
+  :'<div class="empty">Fast reines Weiß – kein Pigment nötig.</div>');
+ const small=it.some(x=>x.ml*b<.5);
+ $("rn").innerHTML=`<div class="note ${m.dE<=4?"ok":""}">Rechner mit allen 17 Mischfarben, Näherungswert (${f1(m.total)} ml / Eimer), kein Herstellerrezept. `+
+  `Immer erst 0,1 Eimer als Probe anmischen, trocknen lassen und mit der Farbkarte vergleichen – Probeauftrag bleibt Pflicht.`+
+  (small?` Achtung: Bei ${f1(b)} Eimer liegt eine Menge unter 0,5 ml und ist mit der Spritze schwer dosierbar – größere Probe anmischen.`:"")+`</div>`}
+function renderPigLib(){const g=$("bmg");if(!g)return;
+ g.innerHTML=PIGS.map((x,i)=>`<div class="pigrow"><input type="color" value="${x.h}" data-pig="${i}" aria-label="Farbe ${x.n} ${x.name}">`+
+  `<div><div class="pn">${x.n} · ${x.name}</div><div class="ps">${x.h} · Schätzwert</div></div>`+
+  `<div><label>Färbekraft</label><input type="number" min="0.3" max="2.5" step="0.05" value="${x.s}" data-pigs="${i}"></div></div>`).join("");
+ const savePigs=()=>{const o={};PIGS.forEach((x,i)=>{const d=PIG_DEFAULT[i];
+   if(x.h!==d.h||x.s!==d.s)o[x.n]={h:x.h,s:x.s}});
+  localStorage.setItem("cs_pigments_v1",JSON.stringify(o));pigCache();pigRev++;mixCache={};rals()};
+ g.querySelectorAll("[data-pig]").forEach(e=>e.oninput=()=>{PIGS[+e.dataset.pig].h=e.value.toUpperCase();savePigs();renderPigLib()});
+ g.querySelectorAll("[data-pigs]").forEach(e=>e.onchange=()=>{const v=parseFloat(e.value);
+  if(v>0){PIGS[+e.dataset.pigs].s=Math.min(2.5,Math.max(.3,v));savePigs();renderPigLib()}});
+ const rb=$("pigreset");if(rb)rb.onclick=()=>{PIGS=PIG_DEFAULT.map(x=>({...x}));
+  localStorage.removeItem("cs_pigments_v1");pigCache();pigRev++;mixCache={};renderPigLib();rals();toast("Pigment-Schätzwerte zurückgesetzt")}}
+window.__mix={PIGS:()=>PIGS,optimizeMix,currentMix,predictMix,dE00,linRGB,labLin,lin2hex};
 function pick(h,t,sub){cur=h.toUpperCase();curT=t;$("cp").value=cur;$("liq").setAttribute("fill",cur);$("rt").textContent=t;$("rh").textContent=cur;
  const hn=$("hint");if(sub){hn.style.display="block";hn.className="note";hn.textContent=sub}else hn.style.display="none";rals()}
 
@@ -458,9 +570,8 @@ $("rs").onkeydown=e=>{if(e.key=="Enter"){const it=items();if(it.length)choose(it
 document.addEventListener("click",e=>{if(!e.target.closest(".sw"))$("dd").classList.remove("show")});
 seg("sys",v=>{sys=v;$("rs").value="";$("rs").placeholder=v=="ral"?"RAL-Nummer oder Name":"NCS-Code, z. B. S 1002-Y";$("rs").focus();showDD()});
 $("cp").oninput=e=>{const n=near(e.target.value);pick(e.target.value,"Eigene Wahl · ≈ "+n.r.c)};$("st").oninput=rals;
-$("sr").onclick=()=>{const R=raw(cur,+$("st").value),p=bmap.map(x=>({n:`Base ${x.n} (${close(R[x.id])})`,ml:Math.round(R[x.id]*10)/10})).filter(x=>x.ml>=.5);if(p.length)save(curT,p)};
-$("bmg").innerHTML=bmap.map((x,i)=>`<div><label>${x.l}</label><input value="${x.n}" data-i="${i}" inputmode="numeric"></div>`).join("");
-document.querySelectorAll("#bmg input").forEach(e=>e.oninput=()=>{bmap[+e.dataset.i].n=e.value;localStorage.setItem("cs_bm",JSON.stringify(bmap));rals()});
+$("sr").onclick=()=>{const p=recipeParts();if(p.length)save(curT,p);else toast("Kein Pigment nötig – fast reines Weiß")};
+renderPigLib();
 
 /* ---------- Kamera ---------- */
 const cv=$("cv"),cx=cv.getContext("2d",{willReadFrequently:true});
@@ -473,7 +584,7 @@ cv.onclick=e=>{const R=cv.getBoundingClientRect(),x=Math.max(4,Math.round((e.cli
 $("cu").onclick=()=>{pick(ch,"Kamera-Scan");go("p2");setTimeout(()=>$("rec").scrollIntoView({behavior:"smooth"}),80)};
 calc();
 
-const APP_VERSION="2026-12-16.4";
+const APP_VERSION="2026-12-16.5";
 const TITLES={ph:["Heute"],pp:["Projekte"],p5:["Projekt"],p2:["Farbe"],p6:["Mehr"],p7:["Lager"]};
 let DEPTH=0;
 function show(id){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("on"));$(id).classList.add("on");
@@ -703,7 +814,7 @@ function phRemote(list){let w=[];list.forEach(c=>{const d=c.data||{};if(!PH.pid)
 function phWatchSwitch(){const P=P_(),key=P?P.id+"|"+(P.shared?1:0)+"|"+(CL.phWatch?1:0):"";if(key==PH.key)return;PH.key=key;if(PH.unsub){try{PH.unsub()}catch(e){}PH.unsub=null}PH.pid=null;if(P&&P.shared&&CL.phWatch){PH.pid=P.id;PH.unsub=CL.phWatch(P.id,phRemote)}}
 function renderColor(P){const c=P.color;$("pcolc").innerHTML=c?`<div class="pcol"><div class="sw3" style="background:${c.h||"#eef0fb"}"></div><div style="min-width:0"><b>${esc(c.t||"Formel")}</b><div class="src" style="margin:2px 0 0">Kat ${c.kat} · ${esc(c.prod)} · Mengen je Eimer</div></div></div>${(c.p||[]).map(q=>`<div class="part"><div class="ph"><span class="chip">${esc(q.n)}</span><span class="pv">${f1(q.ml)} ml</span></div></div>`).join("")}`:'<div class="empty" style="padding:6px 0">Noch keine Farbe im Projekt gespeichert.</div>'}
 $("pcolgo").onclick=()=>go("p2");
-$("spj").onclick=()=>{if(!cur)return;const P=P_(),R=raw(cur,+$("st").value),p=bmap.map(x=>({n:`Base ${x.n} (${close(R[x.id])})`,ml:Math.round(R[x.id]*10)/10})).filter(x=>x.ml>=.5);P.color={h:cur,t:curT,kat:fac,prod,p};psave();toast("Farbe im Projekt „"+P.name+"“ gespeichert")};
+$("spj").onclick=()=>{if(!cur)return;const P=P_(),p=recipeParts();P.color={h:cur,t:curT,kat:fac,prod,p};psave();toast("Farbe im Projekt „"+P.name+"“ gespeichert")};
 $("sfj").onclick=()=>{const p=parse($("code").value);if(!p.length){toast("Erst eine Formel eingeben");return}const P=P_();P.color={h:"",t:"Formel "+$("code").value.trim().toUpperCase(),kat:fac,prod,p:p.map(x=>({n:`Base ${x.n} (${x.l})`,ml:x.e}))};psave();toast("Formel im Projekt „"+P.name+"“ gespeichert")};
 
 function renderAuf(){const P=P_(),S=mkSteps(P),V=vals();
@@ -836,4 +947,4 @@ if(c){try{
  renderShareUi();renderInv();
 }catch(e){CL.on=false;CL.err=e.message;teamRender()}}
 </script>
-<script src="klimasil.js?v=2026-12-16.4"></script><script src="patches.js?v=2026-12-16.4"></script><script src="pdf-import.js?v=2026-12-16.4"></script><script src="einheiten.js?v=2026-12-16.4"></script><script src="aufbau.js?v=2026-12-16.4"></script><script src="erledigt.js?v=2026-12-16.4"></script><script src="bereiche.js?v=2026-12-16.4"></script><script src="abdichtung.js?v=2026-12-16.4"></script><script src="waende.js?v=2026-12-16.4"></script><script src="faltbar.js?v=2026-12-16.4"></script><script src="farbe-misch.js?v=2026-12-16.4"></script><script src="raeume.js?v=2026-12-16.4"></script><script src="redesign.js?v=2026-12-16.4"></script><script>(function(){function g(){document.documentElement.classList.add("rdy")}document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){requestAnimationFrame(g)},60)});setTimeout(g,2500)})()</script></body></html>
+<script src="klimasil.js?v=2026-12-16.5"></script><script src="patches.js?v=2026-12-16.5"></script><script src="pdf-import.js?v=2026-12-16.5"></script><script src="einheiten.js?v=2026-12-16.5"></script><script src="aufbau.js?v=2026-12-16.5"></script><script src="erledigt.js?v=2026-12-16.5"></script><script src="bereiche.js?v=2026-12-16.5"></script><script src="abdichtung.js?v=2026-12-16.5"></script><script src="waende.js?v=2026-12-16.5"></script><script src="faltbar.js?v=2026-12-16.5"></script><script src="farbe-misch.js?v=2026-12-16.5"></script><script src="raeume.js?v=2026-12-16.5"></script><script src="redesign.js?v=2026-12-16.5"></script><script>(function(){function g(){document.documentElement.classList.add("rdy")}document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){requestAnimationFrame(g)},60)});setTimeout(g,2500)})()</script></body></html>
