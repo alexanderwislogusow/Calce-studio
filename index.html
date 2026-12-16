@@ -136,7 +136,19 @@ pre{background:#f4f6ff;border:1px solid var(--bd);border-radius:12px;padding:10p
 .reo{border-color:#f0b4ad;background:#fff7f6}
 #prt{display:none}
 @media print{body{background:#fff;padding:0}body>*:not(#prt){display:none!important}#prt{display:block;padding:8mm;font-size:12px;color:#000}#prt h1{font-size:20px;margin:0 0 4px}#prt h2{font-size:14px;margin:14px 0 4px;border-bottom:1px solid #000}#prt table{width:100%;border-collapse:collapse}#prt td{padding:3px 4px;border-bottom:1px solid #ccc;vertical-align:top}#prt .st2{margin:6px 0;page-break-inside:avoid}#prt ul{margin:2px 0 0 16px;padding:0}}
-</style></head><body>
+
+/* Baustellen-Feinschliff 2026-12-16 */
+:root{--m:#3d4767;--warn:#6b3d05;--ok:#0f5132}
+.src,label,.sec,.card h2 small{font-size:13px}
+.brand{font-size:12px}
+.btn,.btn.sm,.ib,.seg button,.pill,button{min-height:48px}
+.ib{min-width:48px;height:48px}
+input,select{min-height:52px}
+#upd button{min-height:48px}
+body.upd-on{padding-bottom:190px}
+@media(min-width:900px){.top,main{max-width:1100px}.panel.on{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.panel.on>.card{margin-bottom:0}}
+</style><style id="bootcss">html:not(.rdy) body{opacity:0}html.rdy body{transition:opacity .15s}</style>
+</head><body>
 <div class="top"><div class="hd"><div class="row1"><div style="display:flex;align-items:center;gap:8px"><button class="ib" id="back" style="display:none">‹ Start</button><span class="brand">Calce Studio · Arti Decorative</span></div><button class="ib" id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><h1 id="pt">Calce Studio</h1><p id="ps"></p></div></div>
 <main>
 <div class="tbn" id="tbn"></div>
@@ -156,7 +168,7 @@ pre{background:#f4f6ff;border:1px solid var(--bd);border-radius:12px;padding:10p
  <div class="card"><h2>Projekt</h2>
   <label>Aktives Projekt</label>
   <div class="row"><select id="pj"></select><button class="btn g sm" id="pjn" style="flex:none">Neu</button></div>
-  <div class="mt"><label>Name</label><input id="pname" placeholder="z. B. Bad Müller"></div>
+  <div class="mt"><label>Name</label><input id="pname" placeholder="Bad Müller, Loft grau" required></div>
   <div class="mt"><label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--t);font-weight:600;margin:0"><input type="checkbox" id="pshare"> Mit Team teilen</label><div class="src" id="pshst"></div></div>
   <div class="mt"><label>System</label><div class="seg" id="psys"><button data-v="Loft">Loft</button><button data-v="Unico">Unico</button></div></div>
   <div class="mt"><label>Variante (Finish)</label><div class="seg" id="pvar"></div></div>
@@ -274,7 +286,7 @@ pre{background:#f4f6ff;border:1px solid var(--bd);border-radius:12px;padding:10p
 <section id="p6" class="panel">
  <div class="card"><h2>Team verbinden</h2>
   <div class="tst" id="tst">Nicht verbunden. Rezepte bleiben nur auf diesem Handy.</div>
-  <div class="row"><div><label>Teamcode (mind. 8 Zeichen)</label><input id="tcode" autocapitalize="none" autocomplete="off"></div><div><label>Dein Name</label><input id="tname"></div></div>
+  <div class="row"><div><label>E-Mail</label><input id="temail" type="email" autocomplete="username" placeholder="name@firma.de"></div><div><label>Passwort</label><input id="tpass" type="password" autocomplete="current-password"></div></div><button class="btn g" id="treset">Passwort vergessen?</button><div class="row"><div><label>Teamcode (mind. 8 Zeichen)</label><input id="tcode" autocapitalize="none" autocomplete="off"></div><div><label>Dein Name</label><input id="tname"></div></div>
   <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:var(--t);font-weight:500"><input type="checkbox" id="tauto"> Neue Rezepte automatisch teilen</label>
   <button class="btn" id="tcon">Verbinden</button><button class="btn g" id="tdis">Trennen</button>
   <details><summary>Anderes Firebase-Projekt verwenden</summary>
@@ -285,7 +297,7 @@ pre{background:#f4f6ff;border:1px solid var(--bd);border-radius:12px;padding:10p
  </div>
  <div class="card"><h2>Daten sichern</h2>
   <div class="src" style="margin-top:0">Projekte, Rezepte, Lager, Eigene Werte und Fotos als Datei sichern oder wieder einlesen. Die Team-Verbindung ist nicht enthalten.</div>
-  <button class="btn" id="bexp">Backup speichern</button>
+  <div class="src" id="bkstat"></div><button class="btn" id="bexp">Backup speichern</button><button class="btn g" id="bauto" style="display:none">Automatische Sicherung wiederherstellen</button>
   <input type="file" id="bimpf" accept="application/json,.json" style="display:none"><button class="btn g" id="bimp">Backup einlesen</button>
  </div>
  <div class="card"><h2>Firebase-Regeln</h2>
@@ -293,31 +305,39 @@ pre{background:#f4f6ff;border:1px solid var(--bd);border-radius:12px;padding:10p
   <pre id="rules">rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'password'; }
+    function member(team) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/teams/$(team))
+        && get(/databases/$(database)/documents/teams/$(team)).data.members[request.auth.uid] == true;
+    }
+    match /teams/{team} {
+      allow get: if signedIn();
+      allow create: if signedIn() && request.resource.data.members[request.auth.uid] == true;
+      // Beitritt: nur die eigene UID zur Mitgliederliste hinzufuegen (Teamcode = Einladung)
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+        && request.resource.data.members.diff(resource.data.members).affectedKeys().hasOnly([request.auth.uid]);
+      allow delete: if false;
+    }
     match /teams/{team}/recipes/{id} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null
-        && request.resource.data.uid == request.auth.uid;
-      allow update, delete: if request.auth != null
-        && resource.data.uid == request.auth.uid;
+      allow read: if member(team);
+      allow create: if member(team) && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if member(team) && resource.data.uid == request.auth.uid;
     }
     match /teams/{team}/projects/{id} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null
-        && request.resource.data.owner == request.auth.uid;
-      allow update: if request.auth != null
-        && request.resource.data.owner == resource.data.owner;
-      allow delete: if request.auth != null
-        && resource.data.owner == request.auth.uid;
+      allow read: if member(team);
+      allow create: if member(team) && request.resource.data.owner == request.auth.uid;
+      allow update: if member(team) && request.resource.data.owner == resource.data.owner;
+      allow delete: if member(team) && resource.data.owner == request.auth.uid;
     }
     match /teams/{team}/projects/{id}/photos/{pid} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null
-        && request.resource.data.uid == request.auth.uid;
-      allow delete: if request.auth != null
-        && resource.data.uid == request.auth.uid;
+      allow read: if member(team);
+      allow create: if member(team) && request.resource.data.uid == request.auth.uid;
+      allow delete: if member(team) && resource.data.uid == request.auth.uid;
     }
     match /teams/{team}/inventory/{id} {
-      allow read, write: if request.auth != null;
+      allow read, write: if member(team);
     }
   }
 }</pre>
@@ -329,7 +349,7 @@ service cloud.firestore {
 </main>
 <div id="lb"><img id="lbi" alt=""><div class="row"><button class="btn g" id="lbx" style="margin:0">Schließen</button><button class="btn dg" id="lbd" style="margin:0">Löschen</button></div></div>
 <div id="toast"></div>
-<div id="upd"><span>Neue Version verfügbar.</span><button id="updb">Aktualisieren</button></div>
+<div id="upd"><span>Neue Version verfügbar.</span><button id="updb">Aktualisieren</button><button id="updx" aria-label="Hinweis schließen">✕</button></div>
 <div id="prt"></div>
 
 <script>
@@ -379,7 +399,7 @@ function teamRender(){const st=$("tst"),b=bk();if(!st)return;const t2=()=>{const
  if(window.__ready){renderHome();renderShareUi();renderInv()}}
 window.teamRender=teamRender;window.trm=id=>{if(CL.rm&&confirm("Geteiltes Rezept löschen?"))CL.rm(id)};
 window.shr=i=>{const x=rec()[i];if(!x)return;if(!CL.push){alert("Erst unter Einstellungen das Team verbinden.");return}CL.push(x).then(()=>alert("Mit Team geteilt")).catch(e=>alert("Fehler: "+e.message))};
-(function(){let c=null;try{c=JSON.parse(localStorage.getItem("cs_fb")||"null")}catch(e){}if(c){if(c.cfg&&c.cfg.apiKey&&c.cfg.apiKey!=FB_DEFAULT.apiKey)$("fbcfg").value=JSON.stringify(c.cfg);$("tcode").value=c.code||"";$("tname").value=c.name||""}$("tauto").checked=localStorage.getItem("cs_auto")=="1"})();
+(function(){let c=null;try{c=JSON.parse(localStorage.getItem("cs_fb")||"null")}catch(e){}if(c){if(c.cfg&&c.cfg.apiKey&&c.cfg.apiKey!=FB_DEFAULT.apiKey)$("fbcfg").value=JSON.stringify(c.cfg);$("tcode").value=c.code||"";if($("temail"))$("temail").value=c.email||"";$("tname").value=c.name||""}$("tauto").checked=localStorage.getItem("cs_auto")=="1"})();
 $("tauto").onchange=e=>localStorage.setItem("cs_auto",e.target.checked?"1":"0");
 $("tcon").onclick=()=>{const t=$("fbcfg").value.trim();let cfg=FB_DEFAULT;
  if(t){cfg={};let m;const re=/["']?(apiKey|authDomain|projectId|storageBucket|messagingSenderId|appId)["']?\s*:\s*["']([^"']+)["']/g;while(m=re.exec(t))cfg[m[1]]=m[2];
@@ -387,8 +407,14 @@ $("tcon").onclick=()=>{const t=$("fbcfg").value.trim();let cfg=FB_DEFAULT;
  const code=$("tcode").value.trim(),name=$("tname").value.trim();
  if(!/^[A-Za-z0-9_-]{8,40}$/.test(code)){alert("Teamcode: 8–40 Zeichen, nur Buchstaben, Zahlen, - und _.");return}
  if(!name){alert("Bitte deinen Namen eintragen.");return}
- localStorage.setItem("cs_fb",JSON.stringify({cfg,code,name}));location.reload()};
-$("tdis").onclick=()=>{if(confirm("Team trennen? Lokale Rezepte bleiben erhalten.")){localStorage.removeItem("cs_fb");location.reload()}};
+ const email=$("temail").value.trim(),pw=$("tpass").value;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){alert("Bitte deine E-Mail eintragen.");return}if(!pw){alert("Bitte dein Passwort eintragen.");return}sessionStorage.setItem("cs_fb_pw",pw);localStorage.setItem("cs_fb",JSON.stringify({cfg,code,name,email}));location.reload()};
+$("treset").onclick=async()=>{const email=$("temail").value.trim();if(!email){alert("Bitte zuerst deine E-Mail eintragen.");return}
+  try{const V2="10.14.1",B2="https://www.gstatic.com/firebasejs/"+V2+"/";
+   const [{initializeApp:getApp2},{getAuth:getAuth2,sendPasswordResetEmail:reset2}]=await Promise.all([import(B2+"firebase-app.js"),import(B2+"firebase-auth.js")]);
+   let cfg2=FB_DEFAULT;try{const cc=JSON.parse(localStorage.getItem("cs_fb")||"null");if(cc&&cc.cfg)cfg2=cc.cfg}catch(e){}
+   await reset2(getAuth2(getApp2(cfg2,"reset")),email);alert("E-Mail zum Zurücksetzen wurde gesendet an "+email);
+  }catch(e){alert("Zurücksetzen fehlgeschlagen: "+e.message)}};
+ $("tdis").onclick=()=>{if(confirm("Team trennen? Lokale Rezepte bleiben erhalten.")){localStorage.removeItem("cs_fb");location.reload()}};
 $("rcopy").onclick=()=>{const t=$("rules").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("rcopy").textContent="Kopiert ✓"}).catch(()=>{const r=document.createRange();r.selectNodeContents($("rules"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("rcopy").textContent="Markiert, bitte kopieren"})};
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2600)}
 window.del=i=>{const r=rec();r.splice(i,1);localStorage.setItem("cs_rec",JSON.stringify(r));book()};
@@ -463,7 +489,7 @@ cv.onclick=e=>{const R=cv.getBoundingClientRect(),x=Math.max(4,Math.round((e.cli
 $("cu").onclick=()=>{pick(ch,"Kamera-Scan");go("p2");setTimeout(()=>$("rec").scrollIntoView({behavior:"smooth"}),80)};
 calc();
 
-const APP_VERSION="2026-12-04.2";
+const APP_VERSION="2026-12-16.1";
 const TITLES={ph:["Calce Studio","Arti Decorative · Loft &amp; Unico"],p5:["Aufbau","Projekt, Material und Verarbeitung Schritt für Schritt"],p2:["Farbe &amp; Mischen","Farbton wählen oder Formel eingeben"],p4:["Rezepte","Gespeicherte und geteilte Rezepte"],p6:["Einstellungen","Team, Sicherung und Base-Nummern"],p7:["Lager","Bestand, Reservierung und Nachbestellung"]};
 let DEPTH=0;
 function show(id){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("on"));$(id).classList.add("on");
@@ -490,7 +516,7 @@ const fL=l=>l<1?Math.round(l*1000)+" ml":f2(l)+" L";
 const fM=k=>k<1?Math.round(k*1000)+" g":f2(k)+" kg";
 const VARS={Loft:[["1","Grob + Fein"],["2","Grob + Grob"],["3","+ Porzellan"]],Unico:[["1","Fino ×3"],["2","Medio ×2"],["3","Medio + Extra"],["4","Fino + Extra"],["5","Medio + Fino"]]};
 let PR={list:[],cur:null};
-function plload(){try{PR=JSON.parse(localStorage.getItem("cs_proj")||"null")||PR}catch(e){}if(!PR.list.length)newProj("Projekt 1");if(!PR.list.some(p=>p.id==PR.cur))PR.cur=PR.list[0].id}
+function plload(){try{PR=JSON.parse(localStorage.getItem("cs_proj")||"null")||PR}catch(e){}if(!PR.list.length)newProj("");if(!PR.list.some(p=>p.id==PR.cur))PR.cur=PR.list[0].id}
 function newProj(n){const p={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:n,sys:"Loft",var:"1",sub:"est",seal:"p5",area:20,res:10,sl:false,note:"",done:{},used:{},ukeys:{},shared:false,color:null};PR.list.push(p);PR.cur=p.id;return p}
 const P_=()=>PR.list.find(p=>p.id==PR.cur);
 let PUSHT=null,LASTP={};
@@ -752,7 +778,7 @@ $("psteps").addEventListener("click",e=>{const P=P_(),b=e.target.closest("button
   P.ukeys=P.ukeys||{};rl.forEach(x=>{const it=INV.find(y=>y.id==x.i);if(it)invAdjust(it,+x.d,"Rückgängig: "+P.name);if(x.o)P.ukeys[x.k]=false});P.used[sid]=[];psave();renderAuf();toast("Zurückgebucht")}
  else if(b.dataset.act=="gomix"){const q=document.querySelector('#prod button[data-v="'+P.sys+'"]');if(q)q.click();setMode("formula");go("p2")}});
 $("pj").onchange=e=>{PR.cur=e.target.value;psave();renderAuf()};
-$("pjn").onclick=()=>{const n=prompt("Name des neuen Projekts","Projekt "+(PR.list.length+1));if(n===null)return;newProj(n.trim()||"Projekt "+PR.list.length);psave();renderAuf()};
+$("pjn").onclick=()=>{let n=prompt("Name des neuen Projekts (z. B. Bad Müller, Loft grau)","");if(n===null)return;while(!n.trim()){n=prompt("Bitte einen Projektnamen eintragen, z. B. Bad Müller, Loft grau","");if(n===null)return}newProj(n.trim());psave();renderAuf()};
 $("pjd").onclick=()=>{const P=P_();if(PR.list.length<2){alert("Das letzte Projekt kann nicht gelöscht werden.");return}
  const mine=isMine(P),sh=!!P.shared;
  if(sh&&!mine){if(!confirm("Projekt aus deiner Liste entfernen? Für die anderen bleibt es bestehen."))return;let h=[];try{h=JSON.parse(localStorage.getItem("cs_pjhide")||"[]")}catch(e){}h.push(P.id);localStorage.setItem("cs_pjhide",JSON.stringify(h))}
@@ -763,7 +789,7 @@ $("pshare").onchange=e=>{const P=P_();
  else{if(!isMine(P)){e.target.checked=true;return}if(!confirm("Freigabe beenden? Das Projekt verschwindet für das Team. Bei dir bleibt es erhalten.")){e.target.checked=true;return}
   if(CL.pDel)CL.pDel(P.id).catch(x=>{CL.perr=x.message;renderShareUi()});P.shared=false;delete P.owner;delete P.ownerName;delete LASTP[P.id];psave()}
  renderAuf()};
-$("pname").oninput=e=>{P_().name=e.target.value;psave();const o=$("pj").selectedOptions[0];if(o)o.textContent=plabel(P_())};
+$("pname").oninput=e=>{P_().name=e.target.value;e.target.setCustomValidity(e.target.value.trim()?"":"Bitte einen Projektnamen eintragen, z. B. Bad Müller, Loft grau");psave();const o=$("pj").selectedOptions[0];if(o)o.textContent=plabel(P_())};
 $("pa").oninput=e=>{P_().area=num(e.target.value)||0;psave();renderAuf()};$("pres").oninput=e=>{P_().res=num(e.target.value)||0;psave();renderAuf()};
 $("psl").onchange=e=>{P_().sl=e.target.checked;psave();renderAuf()};$("pnote").oninput=e=>{P_().note=e.target.value;psave()};
 seg("psys",v=>{const P=P_();P.sys=v;P.var="1";psave();renderAuf()});seg("psub",v=>{P_().sub=v;psave();renderAuf()});seg("pseal",v=>{P_().seal=v;psave();renderAuf()});
@@ -777,15 +803,35 @@ $("pprint").onclick=()=>{const P=P_(),S=mkSteps(P),rows=aggBuy(S),vl=(VARS[P.sys
  h+=`<h2>Schritte</h2>`+S.map((s,i)=>`<div class="st2"><b>${i+1}. ${esc(s.t)}</b>${P.done[s.id]?" (erledigt)":""}${s.opt?" (optional)":""}<ul>${(s.mats||[]).map(m=>`<li>${esc(m.n)}: <b>${esc(m.q)}</b>${m.sub?" – "+esc(m.sub):""}</li>`).join("")}${(s.how||[]).map(x=>`<li>${esc(x)}</li>`).join("")}${s.wait?`<li>Wartezeit: ${esc(s.wait.txt)}</li>`:""}</ul></div>`).join("");
  h+=`<div style="margin-top:12px;font-size:10px">Richtwerte aus dem Technischen Kompendium und den Merkblättern von Arti Decorative. Genaue Mengen per Probeauftrag ermitteln.</div>`;
  $("prt").innerHTML=h;setTimeout(()=>window.print(),50)};
-$("bexp").onclick=async()=>{const ph=await phAll();const o={app:"calce-studio",v:1,t:Date.now(),proj:PR,rec:rec(),vals:localStorage.getItem("cs_vals2"),cu:cu,inv:INV,photos:ph};const b=new Blob([JSON.stringify(o)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="calce-studio-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();toast("Backup gespeichert")};
+
+function bkStat(){const el=$("bkstat");if(!el)return;const last=+localStorage.getItem("cs_backup_last")||0;
+ const days=last?Math.floor((Date.now()-last)/864e5):null;
+ el.textContent=last?("Letztes Backup vor "+days+(days==1?" Tag":" Tagen")+"."):"Noch kein Backup gespeichert – bitte einmal sichern.";
+ el.style.color=(!last||days>=7)?"var(--er)":"var(--m)";el.style.fontWeight=(!last||days>=7)?"700":"500";
+ const ab=$("bauto");if(ab)ab.style.display=localStorage.getItem("cs_backup_auto")?"":"none"}
+let bkT=null;
+function bkAuto(){clearTimeout(bkT);bkT=setTimeout(()=>{try{
+ const o={app:"calce-studio",v:1,t:Date.now(),auto:true,proj:JSON.parse(localStorage.getItem("cs_proj")||"null"),
+ rec:JSON.parse(localStorage.getItem("cs_rec")||"[]"),vals:localStorage.getItem("cs_vals2"),
+ cu:JSON.parse(localStorage.getItem("cs_cu2")||"{}"),inv:JSON.parse(localStorage.getItem("cs_inv")||"null")};
+ localStorage.setItem("cs_backup_auto",JSON.stringify(o));bkStat()}catch(e){}},1500)}
+(function(){const orig=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){orig.call(this,k,v);
+ if(["cs_proj","cs_rec","cs_inv","cs_vals2","cs_cu2"].includes(k))bkAuto()}})();
+bkStat();$("bauto").onclick=()=>{try{const o=JSON.parse(localStorage.getItem("cs_backup_auto")||"null");
+ if(!o||o.app!="calce-studio"){alert("Keine automatische Sicherung vorhanden.");return}
+ if(!confirm("Automatische Sicherung vom "+new Date(o.t).toLocaleString("de-DE")+" wiederherstellen? Aktuelle Daten werden ersetzt."))return;
+ if(o.proj)localStorage.setItem("cs_proj",JSON.stringify(o.proj));if(o.rec)localStorage.setItem("cs_rec",JSON.stringify(o.rec));
+ if(o.vals)localStorage.setItem("cs_vals2",o.vals);if(o.cu)localStorage.setItem("cs_cu2",JSON.stringify(o.cu));
+ if(o.inv)localStorage.setItem("cs_inv",JSON.stringify(o.inv));location.reload()}catch(e){alert("Wiederherstellen fehlgeschlagen: "+e.message)}};
+$("bexp").onclick=async()=>{const ph=await phAll();const o={app:"calce-studio",v:1,t:Date.now(),proj:PR,rec:rec(),vals:localStorage.getItem("cs_vals2"),cu:cu,inv:INV,photos:ph};const b=new Blob([JSON.stringify(o)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="calce-studio-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();localStorage.setItem("cs_backup_last",String(Date.now()));bkStat();toast("Backup gespeichert")};
 $("bimp").onclick=()=>$("bimpf").click();
 $("bimpf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!="calce-studio")throw new Error("Das ist keine Calce-Studio-Sicherung.");if(!confirm("Sicherung einlesen? Projekte, Rezepte, Lager und Eigene Werte auf diesem Handy werden ersetzt."))return;
  if(o.proj)localStorage.setItem("cs_proj",JSON.stringify(o.proj));if(o.rec)localStorage.setItem("cs_rec",JSON.stringify(o.rec));if(o.vals)localStorage.setItem("cs_vals2",o.vals);if(o.cu)localStorage.setItem("cs_cu2",JSON.stringify(o.cu));if(o.inv)localStorage.setItem("cs_inv",JSON.stringify(o.inv));
  for(const p of o.photos||[])await phPut(p);toast("Eingelesen");setTimeout(()=>location.reload(),600)}catch(x){alert("Fehler: "+x.message)}e.target.value=""};
 $("ver").textContent=APP_VERSION;
 if(/^https?:$/.test(location.protocol)){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.appendChild(l);const i=document.createElement("link");i.rel="apple-touch-icon";i.href="icon-192.png";document.head.appendChild(i);if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}
-async function chkUpd(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch("index.html?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text(),m=t.match(/APP_VERSION\s*=\s*"(\d[^"]*)"/);if(m&&m[1]!=APP_VERSION)$("upd").style.display="flex"}catch(e){}}
-$("updb").onclick=async()=>{try{const r=await fetch("index.html?nc="+Date.now(),{cache:"no-store"});if(r.ok){const c=await caches.open("calce-studio-v2"),a=r.clone(),b=r.clone();await c.put(new Request("index.html"),a);await c.put(new Request(location.pathname),b)}}catch(e){}location.reload()};
+async function chkUpd(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch("index.html?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text(),m=t.match(/APP_VERSION\s*=\s*"(\d[^"]*)"/);if(m&&m[1]!=APP_VERSION&&localStorage.getItem("cs_upd_seen")!=m[1]){localStorage.setItem("cs_upd_seen",m[1]);$("upd").style.display="flex";document.body.classList.add("upd-on")}}catch(e){}}
+$("updx").onclick=()=>{$("upd").style.display="none";document.body.classList.remove("upd-on")};$("updb").onclick=async()=>{try{const r=await fetch("index.html?nc="+Date.now(),{cache:"no-store"});if(r.ok){const c=await caches.open("calce-studio-v2"),a=r.clone(),b=r.clone();await c.put(new Request("index.html"),a);await c.put(new Request(location.pathname),b)}}catch(e){}location.reload()};
 setTimeout(chkUpd,3000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chkUpd()});
 vload();plload();renderAuf();window.__ready=true;renderShareUi();renderInv();go("ph");
 
@@ -794,10 +840,18 @@ vload();plload();renderAuf();window.__ready=true;renderShareUi();renderInv();go(
 const V="10.14.1",B="https://www.gstatic.com/firebasejs/"+V+"/";
 let c=null;try{c=JSON.parse(localStorage.getItem("cs_fb")||"null")}catch(e){}
 if(c){try{
- const [{initializeApp},{getAuth,signInAnonymously},fs]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
+ const [{initializeApp},{getAuth,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged},fs]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
  const app=initializeApp(c.cfg),auth=getAuth(app);let db;
  try{db=fs.initializeFirestore(app,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})})}catch(e){db=fs.getFirestore(app)}
- const u=(await signInAnonymously(auth)).user,T=["teams",c.code],col=fs.collection(db,...T,"recipes"),pcol=fs.collection(db,...T,"projects"),icol=fs.collection(db,...T,"inventory");
+ let u=auth.currentUser;const pw=sessionStorage.getItem("cs_fb_pw");sessionStorage.removeItem("cs_fb_pw");
+  if(pw&&c.email){u=(await signInWithEmailAndPassword(auth,c.email,pw)).user}
+  else if(!u||u.isAnonymous){u=await new Promise(r=>{const un=onAuthStateChanged(auth,x=>{un();r(x&&!x.isAnonymous?x:null)})})}
+  if(!u){const e=document.getElementById("tst");if(e)e.textContent="Bitte mit E-Mail und Passwort anmelden (Team-Bereich), damit der Sync startet. Lokal funktioniert alles weiter.";throw new Error("login-required")}
+  T=["teams",c.code],col=fs.collection(db,...T,"recipes"),pcol=fs.collection(db,...T,"projects"),icol=fs.collection(db,...T,"inventory");
+ try{const td=fs.doc(db,"teams",c.code),snap=await fs.getDoc(td);
+  if(!snap.exists())await fs.setDoc(td,{members:{[u.uid]:true},created:fs.serverTimestamp()});
+  else if(!(snap.data().members||{})[u.uid])await fs.updateDoc(td,{["members."+u.uid]:true});
+ }catch(e){console.warn("Team-Mitgliedschaft",e)}
  CL.uid=u.uid;
  CL.push=r=>fs.addDoc(col,{n:String(r.n).slice(0,120),p:(r.p||[]).slice(0,12).map(q=>({n:String(q.n).slice(0,60),ml:+q.ml||0})),by:String(c.name).slice(0,40),uid:u.uid,t:fs.serverTimestamp()});
  CL.rm=id=>fs.deleteDoc(fs.doc(db,...T,"recipes",id)).catch(e=>alert("Fehler: "+e.message));
@@ -816,4 +870,4 @@ if(c){try{
  renderShareUi();renderInv();
 }catch(e){CL.on=false;CL.err=e.message;teamRender()}}
 </script>
-</body></html>
+<script src="klimasil.js?v=2026-12-16.1"></script><script src="patches.js?v=2026-12-16.1"></script><script src="pdf-import.js?v=2026-12-16.1"></script><script src="einheiten.js?v=2026-12-16.1"></script><script src="aufbau.js?v=2026-12-16.1"></script><script src="erledigt.js?v=2026-12-16.1"></script><script src="bereiche.js?v=2026-12-16.1"></script><script src="abdichtung.js?v=2026-12-16.1"></script><script src="waende.js?v=2026-12-16.1"></script><script src="faltbar.js?v=2026-12-16.1"></script><script src="farbe-misch.js?v=2026-12-16.1"></script><script src="layout5.js?v=2026-12-16.1"></script><script src="layouts.js?v=2026-12-16.1"></script><script src="kleinkram.js?v=2026-12-16.1"></script><script src="raeume.js?v=2026-12-16.1"></script><script src="einklappen.js?v=2026-12-16.1"></script><script>(function(){function g(){document.documentElement.classList.add("rdy")}document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){requestAnimationFrame(g)},60)});setTimeout(g,2500)})()</script></body></html>
