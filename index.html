@@ -489,7 +489,7 @@ cv.onclick=e=>{const R=cv.getBoundingClientRect(),x=Math.max(4,Math.round((e.cli
 $("cu").onclick=()=>{pick(ch,"Kamera-Scan");go("p2");setTimeout(()=>$("rec").scrollIntoView({behavior:"smooth"}),80)};
 calc();
 
-const APP_VERSION="2026-12-16.2";
+const APP_VERSION="2026-12-16.3";
 const TITLES={ph:["Calce Studio","Arti Decorative · Loft &amp; Unico"],p5:["Aufbau","Projekt, Material und Verarbeitung Schritt für Schritt"],p2:["Farbe &amp; Mischen","Farbton wählen oder Formel eingeben"],p4:["Rezepte","Gespeicherte und geteilte Rezepte"],p6:["Einstellungen","Team, Sicherung und Base-Nummern"],p7:["Lager","Bestand, Reservierung und Nachbestellung"]};
 let DEPTH=0;
 function show(id){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("on"));$(id).classList.add("on");
@@ -847,7 +847,7 @@ if(c){try{
   if(pw&&c.email){u=(await signInWithEmailAndPassword(auth,c.email,pw)).user}
   else if(!u||u.isAnonymous){u=await new Promise(r=>{const un=onAuthStateChanged(auth,x=>{un();r(x&&!x.isAnonymous?x:null)})})}
   if(!u){const e=document.getElementById("tst");if(e)e.textContent="Bitte mit E-Mail und Passwort anmelden (Team-Bereich), damit der Sync startet. Lokal funktioniert alles weiter.";throw new Error("login-required")}
-  T=["teams",c.code],col=fs.collection(db,...T,"recipes"),pcol=fs.collection(db,...T,"projects"),icol=fs.collection(db,...T,"inventory");
+  const T=["teams",c.code],col=fs.collection(db,...T,"recipes"),pcol=fs.collection(db,...T,"projects"),icol=fs.collection(db,...T,"inventory");
  try{const td=fs.doc(db,"teams",c.code),snap=await fs.getDoc(td);
   if(!snap.exists())await fs.setDoc(td,{members:{[u.uid]:true},created:fs.serverTimestamp()});
   else if(!(snap.data().members||{})[u.uid])await fs.updateDoc(td,{["members."+u.uid]:true});
@@ -870,4 +870,4 @@ if(c){try{
  renderShareUi();renderInv();
 }catch(e){CL.on=false;CL.err=e.message;teamRender()}}
 </script>
-<script src="klimasil.js?v=2026-12-16.2"></script><script src="patches.js?v=2026-12-16.2"></script><script src="pdf-import.js?v=2026-12-16.2"></script><script src="einheiten.js?v=2026-12-16.2"></script><script src="aufbau.js?v=2026-12-16.2"></script><script src="erledigt.js?v=2026-12-16.2"></script><script src="bereiche.js?v=2026-12-16.2"></script><script src="abdichtung.js?v=2026-12-16.2"></script><script src="waende.js?v=2026-12-16.2"></script><script src="faltbar.js?v=2026-12-16.2"></script><script src="farbe-misch.js?v=2026-12-16.2"></script><script src="layout5.js?v=2026-12-16.2"></script><script src="layouts.js?v=2026-12-16.2"></script><script src="kleinkram.js?v=2026-12-16.2"></script><script src="raeume.js?v=2026-12-16.2"></script><script src="einklappen.js?v=2026-12-16.2"></script><script src="redesign.js?v=2026-12-16.2"></script><script>(function(){function g(){document.documentElement.classList.add("rdy")}document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){requestAnimationFrame(g)},60)});setTimeout(g,2500)})()</script></body></html>
+<script src="klimasil.js?v=2026-12-16.3"></script><script src="patches.js?v=2026-12-16.3"></script><script src="pdf-import.js?v=2026-12-16.3"></script><script src="einheiten.js?v=2026-12-16.3"></script><script src="aufbau.js?v=2026-12-16.3"></script><script src="erledigt.js?v=2026-12-16.3"></script><script src="bereiche.js?v=2026-12-16.3"></script><script src="abdichtung.js?v=2026-12-16.3"></script><script src="waende.js?v=2026-12-16.3"></script><script src="faltbar.js?v=2026-12-16.3"></script><script src="farbe-misch.js?v=2026-12-16.3"></script><script src="layout5.js?v=2026-12-16.3"></script><script src="layouts.js?v=2026-12-16.3"></script><script src="kleinkram.js?v=2026-12-16.3"></script><script src="raeume.js?v=2026-12-16.3"></script><script src="einklappen.js?v=2026-12-16.3"></script><script src="redesign.js?v=2026-12-16.3"></script><script>(function(){function g(){document.documentElement.classList.add("rdy")}document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){requestAnimationFrame(g)},60)});setTimeout(g,2500)})()</script></body></html>
