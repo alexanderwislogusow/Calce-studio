@@ -1,7 +1,7 @@
 (function(){
 function update(){
  var p=document.getElementById('pcolc'), card=p&&p.closest('.card'), tab=document.getElementById('p2');
- if(!card||!tab||!tab.contains(card))return;
+ if(!card)return;
  var d=document.getElementById('matm2');
  if(!d){d=document.createElement('section');d.id='matm2';d.className='card';card.after(d)}
  var P=typeof P_==='function'?P_():null;
@@ -16,16 +16,9 @@ function update(){
  })});
 }
 function init(){
- var p5=document.getElementById('p5'), p2=document.getElementById('p2'), pc=document.getElementById('pcolc'), fc=pc&&pc.closest('.card');
- if(!p5||!p2||!fc)return;
- var m=Array.from(p5.children).find(function(e){return e.classList.contains('sec')&&e.textContent.trim()==='Mischverhältnisse'});
- if(m&&!p2.getAttribute('data-fm')){
-  var h=fc.querySelector(':scope > h2');if(h)h.textContent='Farbe im Projekt';
-  fc.classList.remove('fold');var b=document.getElementById('pcolgo');if(b)b.style.display='none';
-  p2.prepend(fc);while(m){var next=m.nextElementSibling;if(!m.classList.contains('lay-ui'))p2.append(m);m=next}p2.setAttribute('data-fm','1');
- }
+ var p2=document.getElementById('p2');if(!p2)return;
  function refresh(){var P=typeof P_==='function'?P_():null;if(P&&typeof renderColor==='function')renderColor(P);update()}
- var show=window.show;if(typeof show==='function')window.show=function(id){var r=show.apply(this,arguments);if(id==='p2')refresh();return r};
+ var show=window.show;if(typeof show==='function')window.show=function(id){var r=show.apply(this,arguments);if(id==='p2'||id==='p5')refresh();return r};
  p2.addEventListener('click',function(){setTimeout(refresh,80)});refresh();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

@@ -149,52 +149,35 @@ body.upd-on{padding-bottom:190px}
 @media(min-width:900px){.top,main{max-width:1100px}.panel.on{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.panel.on>.card{margin-bottom:0}}
 </style><style id="bootcss">html:not(.rdy) body{opacity:0}html.rdy body{transition:opacity .15s}</style>
 </head><body>
-<div class="top"><div class="hd"><div class="row1"><div style="display:flex;align-items:center;gap:8px"><button class="ib" id="back" style="display:none">‹ Start</button><span class="brand">Calce Studio · Arti Decorative</span></div><button class="ib" id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><h1 id="pt">Calce Studio</h1><p id="ps"></p></div></div>
 <main>
 <div class="tbn" id="tbn"></div>
-<section id="ph" class="panel on">
- <div class="hj"><small>Aktives Projekt</small><div><select id="hpj" class="hsel"></select></div></div>
- <div class="tiles">
-  <button class="tile t1" data-go="p5"><div class="ring" id="hring"><i id="hrt">0/0</i></div><div><b>Aufbau</b><span id="hsa"></span></div></button>
-  <button class="tile t2" data-go="p2"><div class="sw2 em" id="hsw"></div><div><b>Farbe &amp; Mischen</b><span id="hsf"></span></div></button>
-  <button class="tile t3" data-go="p4"><div class="hn" id="hrc">0</div><div><b>Rezepte</b><span id="hst"></span></div></button>
-  <button class="tile t4" data-go="shop"><div class="hn" id="hsp">–</div><div><b>Einkauf</b><span>Positionen</span></div></button>
-  <button class="tile t5" data-go="p7"><div><b>Lager</b><span id="hlg"></span></div><div class="hn" id="hli">0</div></button>
- </div>
- <div class="next" id="hnext"></div><details class="card"><summary>Technische Merkblätter</summary><h2>Im Einsatz</h2><ul><li><a href="merkblaetter/Unico.pdf" target="_blank" rel="noopener">Unico (PDF)</a></li><li><a href="merkblaetter/Primer-Unico.pdf" target="_blank" rel="noopener">Primer-Unico (PDF)</a></li><li><a href="merkblaetter/P5-.2026_compressed.pdf" target="_blank" rel="noopener">P5-.2026 (PDF)</a></li><li><a href="merkblaetter/Technisches-Kompendium-Arti-Decorative-1.pdf" target="_blank" rel="noopener">Technisches-Kompendium-Arti-Decorative-1 (PDF)</a></li></ul><h2>Archiv · für später</h2><ul><li><a href="merkblaetter/Silikat-Fixativ.pdf" target="_blank" rel="noopener">Silikat-Fixativ (PDF)</a></li><li><a href="merkblaetter/Quarzgrund.pdf" target="_blank" rel="noopener">Quarzgrund (PDF)</a></li><li><a href="merkblaetter/Oxidation.pdf" target="_blank" rel="noopener">Oxidation (PDF)</a></li><li><a href="merkblaetter/Polvere-Media-2026_compressed.pdf" target="_blank" rel="noopener">Polvere-Media-2026 (PDF)</a></li><li><a href="merkblaetter/Marmoree.pdf" target="_blank" rel="noopener">Marmoree (PDF)</a></li><li><a href="merkblaetter/Stuccolustro.pdf" target="_blank" rel="noopener">Stuccolustro (PDF)</a></li><li><a href="merkblaetter/Pastellone.pdf" target="_blank" rel="noopener">Pastellone (PDF)</a></li></ul></details>
- <button class="fab" id="hfab" aria-label="Neues Projekt">+</button>
-</section>
+<section id="ph" class="panel on"></section>
 <section id="p5" class="panel">
  <div class="card"><h2>Projekt</h2>
-  <label>Aktives Projekt</label>
-  <div class="row"><select id="pj"></select><button class="btn g sm" id="pjn" style="flex:none">Neu</button></div>
   <div class="mt"><label>Name</label><input id="pname" placeholder="Bad Müller, Loft grau" required></div>
   <div class="mt"><label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--t);font-weight:600;margin:0"><input type="checkbox" id="pshare"> Mit Team teilen</label><div class="src" id="pshst"></div></div>
   <div class="mt"><label>System</label><div class="seg" id="psys"><button data-v="Loft">Loft</button><button data-v="Unico">Unico</button></div></div>
   <div class="mt"><label>Variante (Finish)</label><div class="seg" id="pvar"></div></div>
-  <div class="mt" id="psealw"><label>Versiegelung (Unico)</label><div class="seg" id="pseal"><button data-v="p42">P4 + P2 (Altbestand)</button><button data-v="p5">P5</button></div></div>
   <div class="mt"><label>Untergrund</label><div class="seg" id="psub"><button data-v="est">Estrich / Platten</button><button data-v="fl">Fliesen</button></div></div>
   <div class="mg"><div><label>Fläche (m²)</label><input id="pa" type="number" inputmode="decimal" min="0" step="0.5"></div><div><label>Reserve (%)</label><input id="pres" type="number" inputmode="decimal" min="0" step="5"></div></div>
   <label style="display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px;color:var(--t);font-weight:500"><input type="checkbox" id="psl"> Ausgleichsmasse nötig (Unebenheiten über 3 mm)</label>
   <details><summary>Notizen</summary><textarea id="pnote" placeholder="Raum, Farbton, Besonderheiten …"></textarea></details>
   <button class="btn dg sm" id="pjd" style="margin-top:14px">Projekt löschen</button>
  </div>
- <div class="card"><h2>Farbe &amp; Rezept</h2><div id="pcolc"></div><button class="btn g" id="pcolgo">Farbe wählen oder ändern</button></div>
- <div class="card"><h2>Fortschritt</h2><div class="prog"><span id="pgt"></span><span id="pgp"></span></div><div class="bar"><b id="pgb" style="width:0"></b></div></div>
+ <div class="card"><h2>Farbe &amp; Rezept</h2><div id="pcolc"></div><button class="btn g" id="pcolgo">Farbe mischen oder ändern</button></div>
  <div class="card"><h2>Fotos <small id="phs"></small></h2><div class="pgrid" id="phg"></div><input type="file" id="phf" accept="image/*" multiple style="display:none"><button class="btn g" id="phadd">Foto hinzufügen</button></div>
  <div class="sec" id="shopH">Einkaufsliste</div>
  <div class="card" id="shop"></div>
  <button class="btn g" id="pprint" style="margin-top:0;margin-bottom:12px">Projektblatt als PDF speichern oder drucken</button>
- <div class="sec">Schritt für Schritt</div><div class="note" id="unico-doc-note" hidden>Unico: Aktuelles Merkblatt beachten. Es beschreibt zwei Aufträge Fondo Pozzolanico, danach Fondo Floor, und nennt P5 zur Nachbehandlung. Die ältere Checkliste ersetzt diesen Aufbau nicht. <a href="merkblaetter/Unico.pdf#page=6" target="_blank" rel="noopener">Original ab Seite 6 öffnen</a>.</div>
+ <div class="sec">Schritt für Schritt</div>
  <div id="psteps"></div>
  <div class="src" style="margin:0 4px 12px">Timer laufen zuverlässig nur, solange Calce Studio geöffnet bleibt und bleiben auf diesem Handy. Meldungen erlaubt der Browser nach der ersten Nachfrage. „Material verbraucht“ bucht die Mengen des Schritts vom Lager ab.</div>
- <div class="sec">Mischverhältnisse</div>
  <div class="card"><h2>Mischrechner</h2>
   <label>Produkt</label><select id="mv_sel"></select>
   <div class="mt"><label id="mv_l">Menge</label><input id="mv_n" type="number" inputmode="decimal" step="0.5" value="1"></div>
   <div id="mv_out" class="mt"></div><div class="src" id="mv_note"></div>
  </div>
- <details class="card" style="margin-top:0"><summary>Eigene Werte &amp; Mischverhältnisse</summary>
+ <details class="card" style="margin-top:0"><summary>Eigene Werte</summary>
   <div class="src">Hier stehen die Werte aus dem Technischen Kompendium und den Merkblättern. Leere Felder fehlen in den Unterlagen. Trage sie aus dem Datenblatt oder vom Gebinde ein. Die Gebindegrößen brauchst du auch, damit Lagerbestand in Gebinden und Verbrauch in kg zusammenpassen.</div>
   <div class="mt"><b>Fondo Pozzolanico und Super Level 50</b></div>
   <div class="mg"><div><label>Fondo Verbrauch (kg/m²)</label><input class="vi" id="v_fk" type="number" inputmode="decimal" step="0.1"></div><div><label>Fondo-Gebinde (kg)</label><input class="vi" id="v_fa" type="number" inputmode="decimal" step="1"></div><div><label>Wasser min (L je Gebinde)</label><input class="vi" id="v_w1" type="number" inputmode="decimal" step="0.1"></div><div><label>Wasser max (L je Gebinde)</label><input class="vi" id="v_w2" type="number" inputmode="decimal" step="0.1"></div><div><label>Super Level (kg/m² je mm)</label><input class="vi" id="v_sk" type="number" inputmode="decimal" step="0.1"></div><div><label>Super-Level-Gebinde (kg)</label><input class="vi" id="v_sa" type="number" inputmode="decimal" step="1"></div><div><label>Wasser min (L je Gebinde)</label><input class="vi" id="v_sw1" type="number" inputmode="decimal" step="0.1"></div><div><label>Wasser max (L je Gebinde)</label><input class="vi" id="v_sw2" type="number" inputmode="decimal" step="0.1"></div></div>
@@ -229,7 +212,7 @@ body.upd-on{padding-bottom:190px}
   </div>
   <div id="recw" style="display:none">
    <div class="card"><label>Farbstärke · <span id="sv2" style="color:var(--a)">100 %</span></label><input id="st" type="range" min="40" max="200" step="5" value="100"></div>
-   <div class="card" id="rec"><h2>Mischrezept</h2><div id="ro"></div><div id="rn"></div><button class="btn" id="spj">Zum Projekt speichern</button><button class="btn g" id="sr">In Rezepten speichern</button></div>
+   <div class="card" id="rec"><h2>Mischrezept</h2><div id="ro"></div><div id="rn"></div><button class="btn" id="spj">Im Projekt merken</button><button class="btn g" id="sr">Ins Rezeptbuch</button></div>
   </div>
   <details class="card" style="margin-top:0"><summary>Farbe per Foto bestimmen</summary>
    <div class="note ok" style="margin:6px 0 12px">Tageslicht, ohne Schatten. Erst Weißabgleich auf weißes Papier tippen, dann den Farbton.</div>
@@ -246,7 +229,7 @@ body.upd-on{padding-bottom:190px}
    <div class="pills" id="mx"></div>
    <div class="hero"><div class="big" id="tot">0<small>ml</small></div><div class="sub" id="tsub"></div></div>
    <div id="out"></div>
-   <button class="btn" id="sfj">Zum Projekt speichern</button><button class="btn g" id="sv">In Rezepten speichern</button>
+   <button class="btn" id="sfj">Im Projekt merken</button><button class="btn g" id="sv">Ins Rezeptbuch</button>
   </div>
   <details class="card" style="margin-top:0"><summary>Stufen &amp; Flaschentabelle · <span id="catl">Kat 3</span></summary>
    <div class="src">Tippe eine Stufe an, um ihren Wert zu ändern.</div>
@@ -284,6 +267,7 @@ body.upd-on{padding-bottom:190px}
  <div id="il"></div>
 </section>
 <section id="p6" class="panel">
+ <details class="card"><summary>Technische Merkblätter</summary><h2>Im Einsatz</h2><ul><li><a href="merkblaetter/Unico.pdf" target="_blank" rel="noopener">Unico (PDF)</a></li><li><a href="merkblaetter/Primer-Unico.pdf" target="_blank" rel="noopener">Primer-Unico (PDF)</a></li><li><a href="merkblaetter/P5-.2026_compressed.pdf" target="_blank" rel="noopener">P5-.2026 (PDF)</a></li><li><a href="merkblaetter/Technisches-Kompendium-Arti-Decorative-1.pdf" target="_blank" rel="noopener">Technisches-Kompendium-Arti-Decorative-1 (PDF)</a></li></ul><h2>Archiv · für später</h2><ul><li><a href="merkblaetter/Silikat-Fixativ.pdf" target="_blank" rel="noopener">Silikat-Fixativ (PDF)</a></li><li><a href="merkblaetter/Quarzgrund.pdf" target="_blank" rel="noopener">Quarzgrund (PDF)</a></li><li><a href="merkblaetter/Oxidation.pdf" target="_blank" rel="noopener">Oxidation (PDF)</a></li><li><a href="merkblaetter/Polvere-Media-2026_compressed.pdf" target="_blank" rel="noopener">Polvere-Media-2026 (PDF)</a></li><li><a href="merkblaetter/Marmoree.pdf" target="_blank" rel="noopener">Marmoree (PDF)</a></li><li><a href="merkblaetter/Stuccolustro.pdf" target="_blank" rel="noopener">Stuccolustro (PDF)</a></li><li><a href="merkblaetter/Pastellone.pdf" target="_blank" rel="noopener">Pastellone (PDF)</a></li></ul></details>
  <div class="card"><h2>Team verbinden</h2>
   <div class="tst" id="tst">Nicht verbunden. Rezepte bleiben nur auf diesem Handy.</div>
   <div class="row"><div><label>E-Mail</label><input id="temail" type="email" autocomplete="username" placeholder="name@firma.de"></div><div><label>Passwort</label><input id="tpass" type="password" autocomplete="current-password"></div></div><button class="btn g" id="treset">Passwort vergessen?</button><div class="row"><div><label>Teamcode (mind. 8 Zeichen)</label><input id="tcode" autocapitalize="none" autocomplete="off"></div><div><label>Dein Name</label><input id="tname"></div></div>
@@ -398,7 +382,7 @@ function teamRender(){const st=$("tst"),b=bk();if(!st)return;const t2=()=>{const
  t2();$("tm").innerHTML=CL.on?(CL.items.length?CL.items.map(x=>`<div class="rc"><div class="t"><span>${esc(x.n)}</span>${x.uid===CL.uid?`<button class="x" onclick="trm('${esc(x.id)}')">Löschen</button>`:""}</div><div class="l">von <b style="color:var(--t)">${esc(x.by||"?")}</b><br>${lines(x,b)}</div></div>`).join(""):'<div class="empty">Noch keine geteilten Rezepte.</div>'):"";
  if(window.__ready){renderHome();renderShareUi();renderInv()}}
 window.teamRender=teamRender;window.trm=id=>{if(CL.rm&&confirm("Geteiltes Rezept löschen?"))CL.rm(id)};
-window.shr=i=>{const x=rec()[i];if(!x)return;if(!CL.push){alert("Erst unter Einstellungen das Team verbinden.");return}CL.push(x).then(()=>alert("Mit Team geteilt")).catch(e=>alert("Fehler: "+e.message))};
+window.shr=i=>{const x=rec()[i];if(!x)return;if(!CL.push){alert("Erst unter „Mehr“ das Team verbinden.");return}CL.push(x).then(()=>alert("Mit Team geteilt")).catch(e=>alert("Fehler: "+e.message))};
 (function(){let c=null;try{c=JSON.parse(localStorage.getItem("cs_fb")||"null")}catch(e){}if(c){if(c.cfg&&c.cfg.apiKey&&c.cfg.apiKey!=FB_DEFAULT.apiKey)$("fbcfg").value=JSON.stringify(c.cfg);$("tcode").value=c.code||"";if($("temail"))$("temail").value=c.email||"";$("tname").value=c.name||""}$("tauto").checked=localStorage.getItem("cs_auto")=="1"})();
 $("tauto").onchange=e=>localStorage.setItem("cs_auto",e.target.checked?"1":"0");
 $("tcon").onclick=()=>{const t=$("fbcfg").value.trim();let cfg=FB_DEFAULT;
@@ -489,17 +473,16 @@ cv.onclick=e=>{const R=cv.getBoundingClientRect(),x=Math.max(4,Math.round((e.cli
 $("cu").onclick=()=>{pick(ch,"Kamera-Scan");go("p2");setTimeout(()=>$("rec").scrollIntoView({behavior:"smooth"}),80)};
 calc();
 
-const APP_VERSION="2026-12-16.3";
-const TITLES={ph:["Calce Studio","Arti Decorative · Loft &amp; Unico"],p5:["Aufbau","Projekt, Material und Verarbeitung Schritt für Schritt"],p2:["Farbe &amp; Mischen","Farbton wählen oder Formel eingeben"],p4:["Rezepte","Gespeicherte und geteilte Rezepte"],p6:["Einstellungen","Team, Sicherung und Base-Nummern"],p7:["Lager","Bestand, Reservierung und Nachbestellung"]};
+const APP_VERSION="2026-12-16.4";
+const TITLES={ph:["Heute"],pp:["Projekte"],p5:["Projekt"],p2:["Farbe"],p6:["Mehr"],p7:["Lager"]};
 let DEPTH=0;
 function show(id){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("on"));$(id).classList.add("on");
- $("pt").innerHTML=TITLES[id][0];$("ps").innerHTML=TITLES[id][1];$("back").style.display=id=="ph"?"none":"";scrollTo(0,0);if(id=="ph")renderHome();if(id=="p5")renderAuf();if(id=="p7")renderInv()}
+scrollTo(0,0);if(id=="ph")renderHome();if(id=="p5")renderAuf();if(id=="p7")renderInv()}
 function go(id,pop){if(id=="shop"){go("p5");setTimeout(()=>$("shopH").scrollIntoView({behavior:"smooth",block:"start"}),80);return}
  const c=document.querySelector(".panel.on"),cid=c?c.id:null;show(id);
  if(!pop&&cid&&cid!=id){DEPTH++;try{history.pushState({p:id,d:DEPTH},"")}catch(e){}}}
 try{history.replaceState({p:"ph",d:0},"")}catch(e){}
 window.addEventListener("popstate",e=>{const s=e.state;DEPTH=s&&s.d||0;go(s&&s.p&&TITLES[s.p]?s.p:"ph",true)});
-$("back").onclick=()=>{if(DEPTH>0)history.go(-DEPTH);else go("ph")};$("gear").onclick=()=>go("p6");
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 function setMode(m){localStorage.setItem("cs_mm",m);document.querySelectorAll("#mmode button").forEach(b=>b.classList.toggle("on",b.dataset.v==m));$("m_color").style.display=m=="color"?"":"none";$("m_formula").style.display=m=="formula"?"":"none"}
 seg("mmode",setMode);setMode(localStorage.getItem("cs_mm")||"color");
@@ -543,8 +526,8 @@ window.projRemote=projRemote;
 function renderShareUi(){if(!window.__ready)return;const P=P_();if(!P)return;const on=!!P.shared,mine=isMine(P);
  $("pshare").checked=on;$("pshare").disabled=!CL.pPush||(on&&!mine);
  let t,er=false;
- if(CL.perr){er=true;t="Fehler beim Teilen: "+CL.perr+". Veröffentliche unter Einstellungen die neuen Firebase-Regeln."}
- else if(!CL.pPush)t=on?"Geteilt, aber gerade nicht mit dem Team verbunden. Änderungen werden nach dem Verbinden wieder abgeglichen.":"Nur auf diesem Handy. Zum Teilen erst unter Einstellungen das Team verbinden.";
+ if(CL.perr){er=true;t="Fehler beim Teilen: "+CL.perr+". Veröffentliche unter „Mehr“ → Team &amp; Sync die neuen Firebase-Regeln."}
+ else if(!CL.pPush)t=on?"Geteilt, aber gerade nicht mit dem Team verbunden. Änderungen werden nach dem Verbinden wieder abgeglichen.":"Nur auf diesem Handy. Zum Teilen erst unter „Mehr“ das Team verbinden.";
  else if(on)t=mine?"Geteilt. Dein Team sieht und bearbeitet dieses Projekt. Timer bleiben auf deinem Handy.":"Geteilt von "+(P.ownerName||"einem Teammitglied")+". Änderungen gelten für alle. Timer bleiben auf deinem Handy.";
  else t="Nur auf diesem Handy.";
  const e=$("pshst");e.textContent=t;e.className="src"+(er?" er":"");$("pjd").textContent=on&&!mine?"Aus meiner Liste entfernen":"Projekt löschen"}
@@ -668,15 +651,14 @@ function needOf(it,R){const free=(+it.qty||0)-((R||{})[it.id]||0);return Math.ma
 const whole=it=>["gebinde","stk"].includes(String(it.unit).toLowerCase());
 function reorderList(R){return INV.map(it=>{const nd=needOf(it,R);return nd>1e-9?{it,r:R[it.id]||0,n:whole(it)?Math.ceil(nd-1e-9):Math.round(nd*100)/100}:null}).filter(Boolean).sort((a,b)=>a.it.name.localeCompare(b.it.name,"de"))}
 function renderInv(){const R=reservedMap(null),q=norm($("iq").value),ro=reorderList(R);
- $("hli").textContent=INV.length;$("hlg").textContent=INV.length?(ro.length?ro.length+" zum Nachbestellen":"Artikel, alles ausreichend"):"Noch keine Artikel";
- const rb=$("reo");
+  const rb=$("reo");
  if(ro.length){rb.style.display="";rb.innerHTML=`<h2>Jetzt nachbestellen <small>· ${ro.length} Artikel</small></h2>`+ro.map(x=>`<div class="part"><div class="ph"><span class="chip">${esc(x.it.name)}</span><span class="pv">${f2(x.n)} ${esc(x.it.unit)}</span></div><div class="pm"><span>Bestand ${f2(x.it.qty)}${x.r>0?" · reserviert "+f2(x.r):""} · Mindest ${f2(x.it.min)}</span></div></div>`).join("")+'<button class="btn" id="reoshare">Bestellliste teilen</button><div class="src">Bestellmenge = Mindestbestand minus freier Bestand (Bestand abzüglich Reservierung für geplante Projekte). Gebinde werden aufgerundet.</div>';
   $("reoshare").onclick=()=>{const t="Bestellung Calce Studio, "+new Date().toLocaleDateString("de-DE")+"\n"+ro.map(x=>"- "+x.it.name+(x.it.art?" (Art.-Nr. "+x.it.art+")":"")+": "+f2(x.n)+" "+x.it.unit).join("\n");
    if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast("Liste kopiert")).catch(()=>toast("Kopieren nicht möglich"));else toast("Teilen nicht möglich")}}
  else{rb.style.display="none";rb.innerHTML=""}
- const st=$("ist");st.className="tst"+(CL.ierr?" er":CL.iInc?" ok":"");st.textContent=CL.ierr?"Fehler: "+CL.ierr+". Veröffentliche unter Einstellungen die neuen Firebase-Regeln.":CL.iInc?"Mit dem Team geteilt. Jede Änderung ist sofort für alle sichtbar.":"Nur auf diesem Handy. Mit Team verbinden, um das Lager gemeinsam zu führen.";
+ const st=$("ist");st.className="tst"+(CL.ierr?" er":CL.iInc?" ok":"");st.textContent=CL.ierr?"Fehler: "+CL.ierr+". Veröffentliche unter „Mehr“ → Team &amp; Sync die neuen Firebase-Regeln.":CL.iInc?"Mit dem Team geteilt. Jede Änderung ist sofort für alle sichtbar.":"Nur auf diesem Handy. Mit Team verbinden, um das Lager gemeinsam zu führen.";
  const items=INV.filter(it=>!q||norm(it.name+" "+it.art).includes(q)).sort((a,b)=>((needOf(b,R)>1e-9)-(needOf(a,R)>1e-9))||a.name.localeCompare(b.name,"de"));
- $("il").innerHTML=items.length?items.map(it=>{const lg=(it.log||[])[0],r=R[it.id]||0,low=needOf(it,R)>1e-9;return `<div class="inv ${low?"low":""}"><div class="ih"><div style="min-width:0"><div class="nm">${esc(it.name)}${low?' <span class="badge er">nachbestellen</span>':""}</div><div class="src" style="margin:2px 0 0">${it.art?"Art.-Nr. "+esc(it.art)+" · ":""}${(+it.min)>0?"Mindestbestand "+f2(it.min)+" "+esc(it.unit):"kein Mindestbestand"}</div></div><div class="iq"><button data-ia="${esc(it.id)}" data-d="-1" aria-label="Eins weniger">−</button><button class="qv" data-iq="${esc(it.id)}"><b>${f2(+it.qty||0)}</b>${esc(it.unit)}</button><button data-ia="${esc(it.id)}" data-d="1" aria-label="Eins mehr">+</button></div></div>${r>0?`<div class="rs">Reserviert für Projekte: ${f2(r)} ${esc(it.unit)} · frei: ${f2((+it.qty||0)-r)} ${esc(it.unit)}</div>`:""}${lg?`<div class="lgl">${lg.d>0?"+":""}${f2(lg.d)} · ${dstr(lg.t)}${lg.by?" · "+esc(lg.by):""}${lg.n?" · "+esc(lg.n):""}</div>`:""}<div style="margin-top:8px"><button class="x" data-ie="${esc(it.id)}">Bearbeiten</button></div></div>`}).join(""):`<div class="empty">${INV.length?"Nichts gefunden.":"Noch keine Artikel. Lege einen Artikel an oder buche eine Lieferung ein."}</div>`}
+ $("il").innerHTML=items.length?items.map(it=>{const lg=(it.log||[])[0],r=R[it.id]||0,low=needOf(it,R)>1e-9;return `<div class="inv ${low?"low":""}"><div class="ih"><div style="min-width:0"><div class="nm">${esc(it.name)}</div><div class="src" style="margin:2px 0 0">${it.art?"Art.-Nr. "+esc(it.art)+" · ":""}${(+it.min)>0?"Mindestbestand "+f2(it.min)+" "+esc(it.unit):"kein Mindestbestand"}</div></div><div class="iq"><button data-ia="${esc(it.id)}" data-d="-1" aria-label="Eins weniger">−</button><button class="qv" data-iq="${esc(it.id)}"><b>${f2(+it.qty||0)}</b>${esc(it.unit)}</button><button data-ia="${esc(it.id)}" data-d="1" aria-label="Eins mehr">+</button></div></div>${r>0?`<div class="rs">Reserviert für Projekte: ${f2(r)} ${esc(it.unit)} · frei: ${f2((+it.qty||0)-r)} ${esc(it.unit)}</div>`:""}${lg?`<div class="lgl">${lg.d>0?"+":""}${f2(lg.d)} · ${dstr(lg.t)}${lg.by?" · "+esc(lg.by):""}${lg.n?" · "+esc(lg.n):""}</div>`:""}<div style="margin-top:8px"><button class="x" data-ie="${esc(it.id)}">Bearbeiten</button></div></div>`}).join(""):`<div class="empty">${INV.length?"Nichts gefunden.":"Noch keine Artikel. Lege einen Artikel an oder buche eine Lieferung ein."}</div>`}
 let IED=null;
 function iform(it){IED=it?it.id:null;$("iform").style.display="";$("iformh").textContent=it?"Artikel bearbeiten":"Neuer Artikel";$("in_n").value=it?it.name:"";$("in_a").value=it?it.art:"";$("in_u").value=it?it.unit:"Gebinde";if(![...$("in_u").options].some(o=>o.value==$("in_u").value)){const o=document.createElement("option");o.textContent=it.unit;$("in_u").appendChild(o);$("in_u").value=it.unit}$("in_q").value=it?it.qty:"";$("in_m").value=it?it.min:"";$("in_d").style.display=it?"":"none";$("iform").scrollIntoView({behavior:"smooth",block:"start"})}
 $("iadd").onclick=()=>iform(null);$("in_c").onclick=()=>{$("iform").style.display="none"};
@@ -724,16 +706,13 @@ $("pcolgo").onclick=()=>go("p2");
 $("spj").onclick=()=>{if(!cur)return;const P=P_(),R=raw(cur,+$("st").value),p=bmap.map(x=>({n:`Base ${x.n} (${close(R[x.id])})`,ml:Math.round(R[x.id]*10)/10})).filter(x=>x.ml>=.5);P.color={h:cur,t:curT,kat:fac,prod,p};psave();toast("Farbe im Projekt „"+P.name+"“ gespeichert")};
 $("sfj").onclick=()=>{const p=parse($("code").value);if(!p.length){toast("Erst eine Formel eingeben");return}const P=P_();P.color={h:"",t:"Formel "+$("code").value.trim().toUpperCase(),kat:fac,prod,p:p.map(x=>({n:`Base ${x.n} (${x.l})`,ml:x.e}))};psave();toast("Formel im Projekt „"+P.name+"“ gespeichert")};
 
-function renderAuf(){const P=P_(),S=mkSteps(P),V=vals();$("unico-doc-note").hidden=P.sys!=="Unico";
- $("pj").innerHTML=PR.list.map(p=>`<option value="${esc(p.id)}" ${p.id==PR.cur?"selected":""}>${esc(plabel(p))}</option>`).join("");
+function renderAuf(){const P=P_(),S=mkSteps(P),V=vals();
  if(document.activeElement!==$("pname"))$("pname").value=P.name;if(document.activeElement!==$("pa"))$("pa").value=P.area;if(document.activeElement!==$("pres"))$("pres").value=P.res;
  $("psl").checked=!!P.sl;if(document.activeElement!==$("pnote"))$("pnote").value=P.note||"";
  document.querySelectorAll("#psys button").forEach(b=>b.classList.toggle("on",b.dataset.v==P.sys));document.querySelectorAll("#psub button").forEach(b=>b.classList.toggle("on",b.dataset.v==P.sub));
- $("psealw").style.display=P.sys=="Unico"?"":"none";document.querySelectorAll("#pseal button").forEach(b=>b.classList.toggle("on",b.dataset.v==(P.seal||"p42")));
  $("pvar").innerHTML=VARS[P.sys].map(([v,l])=>`<button data-v="${v}" class="${v==P.var?"on":""}">${l}</button>`).join("");
  document.querySelectorAll("#pvar button").forEach(b=>b.onclick=()=>{P.var=b.dataset.v;psave();renderAuf()});
  renderShareUi();renderColor(P);
- const cnt=S.filter(s=>!s.opt),dn=cnt.filter(s=>P.done[s.id]).length;$("pgt").textContent=`${dn} von ${cnt.length} Schritten erledigt`;$("pgp").textContent=cnt.length?Math.round(dn/cnt.length*100)+" %":"";$("pgb").style.width=(cnt.length?dn/cnt.length*100:0)+"%";
  const rows=aggBuy(S);
  $("shop").innerHTML=`<h2>Einkaufsliste <small>· ${f1(+P.area||0)} m² inkl. ${f1(+P.res||0)} % Reserve</small></h2>`+(A_(P)?(rows.length?`<table class="shop">${rows.map(a=>`<tr><td>${esc(a.n)}${a.n_>1&&a.u=="kg"&&V.geb&&["lg","lf","lp"].includes(a.k)?`<small>≈ ${f1(a.v/V.geb)} Gebinde à ${f1(V.geb)} kg</small>`:""}${gebNote(a,V)}${a.sub?`<small>${esc(a.sub)}</small>`:""}${stockLine(a)}</td><td>${a.txt&&!a.n_?esc(a.txt):fq(a)}</td></tr>`).join("")}</table>`:'<div class="empty">Keine Mengen berechenbar.</div>'):'<div class="empty">Fläche eintragen, dann erscheinen die Mengen.</div>')+`<div class="src">Richtwerte aus dem Technischen Kompendium und den Merkblättern. Genaue Mengen per Probeauftrag am Objekt ermitteln. Fehlende Werte trägst du unter „Eigene Werte“ ein. Der Lagerabgleich vergleicht gleiche Einheiten.</div>`;
  $("psteps").innerHTML=S.map((s,i)=>{const d=!!P.done[s.id],k=PR.cur+":"+s.id,t=TM[k];
@@ -744,18 +723,7 @@ function renderAuf(){const P=P_(),S=mkSteps(P),V=vals();$("unico-doc-note").hidd
   const ub=canUse?(usedOf(P,s)?`<button class="btn g sm" style="margin-top:10px" data-unuse="${esc(s.id)}">✓ Vom Lager abgebucht · Rückgängig</button>`:`<button class="btn g sm" style="margin-top:10px" data-use="${esc(s.id)}">Material verbraucht</button>`):"";
   return `<div class="stp ${d?"dn":""}" id="stp_${esc(s.id)}"><div class="sh"><button class="ck" data-ck="${esc(s.id)}" aria-label="Erledigt">${d?"✓":""}</button><div><div class="sn">Schritt ${i+1}${s.opt?'<span class="badge">optional</span>':""}</div><div class="st">${esc(s.t)}</div></div></div><div class="sb">${mats}${s.how?`<ul class="how">${s.how.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}${wt}${ub}${s.act?`<button class="btn sm" style="margin-top:10px" data-act="${s.act.id}">${esc(s.act.label)}</button>`:""}</div></div>`}).join("");
  tick(true);phWatchSwitch();renderPhotos()}
-function renderHome(){const P=P_();if(!P)return;const S=mkSteps(P),cnt=S.filter(s=>!s.opt),dn=cnt.filter(s=>P.done[s.id]).length,pc=cnt.length?dn/cnt.length*100:0;
- $("hpj").innerHTML=PR.list.map(p=>`<option value="${esc(p.id)}" ${p.id==PR.cur?"selected":""}>${esc(plabel(p))}</option>`).join("");
- $("hring").style.background=`conic-gradient(#fff ${pc}%,#ffffff44 0)`;$("hrt").textContent=dn+"/"+cnt.length;$("hsa").textContent=`${P.sys} · ${f1(+P.area||0)} m²`+(P.shared?" · geteilt":"");
- const sw=$("hsw"),ch=P.color&&P.color.h?P.color.h:cur;if(ch){sw.style.background=ch;sw.classList.remove("em")}else{sw.style.background="";sw.classList.add("em")}
- $("hsf").textContent=P.color?P.color.t||"Formel":(cur?curT:"Farbe wählen oder Formel");
- $("hrc").textContent=rec().length;$("hst").textContent=CL.on?CL.items.length+" im Team":"Team nicht verbunden";
- const rows=aggBuy(S);$("hsp").textContent=A_(P)?rows.length:"–";renderInv();
- const nx=cnt.find(s=>!P.done[s.id]);
- $("hnext").innerHTML=nx?`<small>NÄCHSTER SCHRITT</small><h3>${esc(nx.t)}</h3><div class="nr"><span>${esc(((nx.mats||[])[0]||{}).q&&nx.mats[0].q!="–"?nx.mats[0].q:(nx.wait?nx.wait.txt:"Details im Aufbau"))}</span><button class="btn sm" id="hopen">Öffnen</button></div>`:`<small>FERTIG</small><h3>Alle Schritte erledigt</h3><div class="nr"><span>${esc(P.name)}</span></div>`;
- const ho=$("hopen");if(ho)ho.onclick=()=>{go("p5");setTimeout(()=>{const e=$("stp_"+nx.id);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})},80)}}
-$("hpj").onchange=e=>{PR.cur=e.target.value;psave();renderHome()};
-$("hfab").onclick=()=>{const n=prompt("Name des neuen Projekts","Projekt "+(PR.list.length+1));if(n===null)return;newProj(n.trim()||"Projekt "+PR.list.length);psave();renderHome();go("p5")};
+function renderHome(){renderInv()}
 function fmtT(ms){const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")}
 function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.15;o.start();setTimeout(()=>{o.stop();c.close()},600)}catch(e){}}
 function fire(k,t){const p=PR.list.find(x=>x.id==k.split(":")[0]);if(navigator.vibrate)navigator.vibrate([300,150,300,150,300]);beep();try{if(window.Notification&&Notification.permission=="granted")new Notification("Calce Studio",{body:(p?p.name+": ":"")+t.label+" – Zeit ist um"})}catch(e){}}
@@ -777,8 +745,6 @@ $("psteps").addEventListener("click",e=>{const P=P_(),b=e.target.closest("button
  else if(b.dataset.unuse){const sid=b.dataset.unuse,rl=(P.used||{})[sid]||[];if(!confirm("Abbuchung rückgängig machen? Die Mengen kommen zurück ins Lager."))return;
   P.ukeys=P.ukeys||{};rl.forEach(x=>{const it=INV.find(y=>y.id==x.i);if(it)invAdjust(it,+x.d,"Rückgängig: "+P.name);if(x.o)P.ukeys[x.k]=false});P.used[sid]=[];psave();renderAuf();toast("Zurückgebucht")}
  else if(b.dataset.act=="gomix"){const q=document.querySelector('#prod button[data-v="'+P.sys+'"]');if(q)q.click();setMode("formula");go("p2")}});
-$("pj").onchange=e=>{PR.cur=e.target.value;psave();renderAuf()};
-$("pjn").onclick=()=>{let n=prompt("Name des neuen Projekts (z. B. Bad Müller, Loft grau)","");if(n===null)return;while(!n.trim()){n=prompt("Bitte einen Projektnamen eintragen, z. B. Bad Müller, Loft grau","");if(n===null)return}newProj(n.trim());psave();renderAuf()};
 $("pjd").onclick=()=>{const P=P_();if(PR.list.length<2){alert("Das letzte Projekt kann nicht gelöscht werden.");return}
  const mine=isMine(P),sh=!!P.shared;
  if(sh&&!mine){if(!confirm("Projekt aus deiner Liste entfernen? Für die anderen bleibt es bestehen."))return;let h=[];try{h=JSON.parse(localStorage.getItem("cs_pjhide")||"[]")}catch(e){}h.push(P.id);localStorage.setItem("cs_pjhide",JSON.stringify(h))}
@@ -789,10 +755,10 @@ $("pshare").onchange=e=>{const P=P_();
  else{if(!isMine(P)){e.target.checked=true;return}if(!confirm("Freigabe beenden? Das Projekt verschwindet für das Team. Bei dir bleibt es erhalten.")){e.target.checked=true;return}
   if(CL.pDel)CL.pDel(P.id).catch(x=>{CL.perr=x.message;renderShareUi()});P.shared=false;delete P.owner;delete P.ownerName;delete LASTP[P.id];psave()}
  renderAuf()};
-$("pname").oninput=e=>{P_().name=e.target.value;e.target.setCustomValidity(e.target.value.trim()?"":"Bitte einen Projektnamen eintragen, z. B. Bad Müller, Loft grau");psave();const o=$("pj").selectedOptions[0];if(o)o.textContent=plabel(P_())};
+$("pname").oninput=e=>{P_().name=e.target.value;e.target.setCustomValidity(e.target.value.trim()?"":"Bitte einen Projektnamen eintragen, z. B. Bad Müller, Loft grau");psave()};
 $("pa").oninput=e=>{P_().area=num(e.target.value)||0;psave();renderAuf()};$("pres").oninput=e=>{P_().res=num(e.target.value)||0;psave();renderAuf()};
 $("psl").onchange=e=>{P_().sl=e.target.checked;psave();renderAuf()};$("pnote").oninput=e=>{P_().note=e.target.value;psave()};
-seg("psys",v=>{const P=P_();P.sys=v;P.var="1";psave();renderAuf()});seg("psub",v=>{P_().sub=v;psave();renderAuf()});seg("pseal",v=>{P_().seal=v;psave();renderAuf()});
+seg("psys",v=>{const P=P_();P.sys=v;P.var="1";psave();renderAuf()});seg("psub",v=>{P_().sub=v;psave();renderAuf()});
 VI.forEach(e=>e.oninput=()=>{vsave();renderAuf()});
 $("v_reset").onclick=()=>{if(confirm("Alle Werte auf die Kompendiumwerte zurücksetzen? Eigene Eintragungen gehen verloren.")){localStorage.removeItem("cs_vals2");vload();renderAuf()}};
 $("pprint").onclick=()=>{const P=P_(),S=mkSteps(P),rows=aggBuy(S),vl=(VARS[P.sys].find(v=>v[0]==P.var)||[0,""])[1];
@@ -870,4 +836,4 @@ if(c){try{
  renderShareUi();renderInv();
 }catch(e){CL.on=false;CL.err=e.message;teamRender()}}
 </script>
-<script src="klimasil.js?v=2026-12-16.3"></script><script src="patches.js?v=2026-12-16.3"></script><script src="pdf-import.js?v=2026-12-16.3"></script><script src="einheiten.js?v=2026-12-16.3"></script><script src="aufbau.js?v=2026-12-16.3"></script><script src="erledigt.js?v=2026-12-16.3"></script><script src="bereiche.js?v=2026-12-16.3"></script><script src="abdichtung.js?v=2026-12-16.3"></script><script src="waende.js?v=2026-12-16.3"></script><script src="faltbar.js?v=2026-12-16.3"></script><script src="farbe-misch.js?v=2026-12-16.3"></script><script src="layout5.js?v=2026-12-16.3"></script><script src="layouts.js?v=2026-12-16.3"></script><script src="kleinkram.js?v=2026-12-16.3"></script><script src="raeume.js?v=2026-12-16.3"></script><script src="einklappen.js?v=2026-12-16.3"></script><script src="redesign.js?v=2026-12-16.3"></script><script>(function(){function g(){document.documentElement.classList.add("rdy")}document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){requestAnimationFrame(g)},60)});setTimeout(g,2500)})()</script></body></html>
+<script src="klimasil.js?v=2026-12-16.4"></script><script src="patches.js?v=2026-12-16.4"></script><script src="pdf-import.js?v=2026-12-16.4"></script><script src="einheiten.js?v=2026-12-16.4"></script><script src="aufbau.js?v=2026-12-16.4"></script><script src="erledigt.js?v=2026-12-16.4"></script><script src="bereiche.js?v=2026-12-16.4"></script><script src="abdichtung.js?v=2026-12-16.4"></script><script src="waende.js?v=2026-12-16.4"></script><script src="faltbar.js?v=2026-12-16.4"></script><script src="farbe-misch.js?v=2026-12-16.4"></script><script src="raeume.js?v=2026-12-16.4"></script><script src="redesign.js?v=2026-12-16.4"></script><script>(function(){function g(){document.documentElement.classList.add("rdy")}document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){requestAnimationFrame(g)},60)});setTimeout(g,2500)})()</script></body></html>

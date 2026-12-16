@@ -75,7 +75,6 @@ function itemBody(r,it){
  }else if(it.type==="floor"){
   h+='<div class="mt"><label>System</label>'+seg(r,it,"sys",it.sys,[["Loft","Loft"],["Unico","Unico"]])+'</div>';
   h+='<div class="mt"><label>Variante (Finish)</label>'+seg(r,it,"var",it.var,VR(it.sys).map(function(v){return [v[0],v[1]]}))+'</div>';
-  if(it.sys==="Unico")h+='<div class="mt"><label>Versiegelung</label>'+seg(r,it,"seal",it.seal,[["p42","P4 + P2 (Altbestand)"],["p5","P5"]])+'</div>';
   h+='<div class="mt"><label>Untergrund</label>'+seg(r,it,"sub",it.sub,[["est","Estrich / Platten"],["fl","Fliesen"]])+'</div>';
   h+=num(r,it,it.area,"Fläche (m²)");
   h+=chk(r,it,"sl",it.sl,"Ausgleichsmasse nötig");

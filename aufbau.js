@@ -1,6 +1,6 @@
 (function(){
 function css(){
- try{var st=document.createElement("style");st.textContent="#psealw{display:none!important}";document.head.appendChild(st)}catch(e){}
+ 
 }
 function hideOld(){
  try{
