@@ -330,7 +330,7 @@ service cloud.firestore {
 }</pre>
   <button class="btn g" id="rcopy">Regeln kopieren</button>
  </div>
- <div class="card"><h2>Mischfarben · alle 17 Pigmente</h2><div class="src" style="margin-top:0">Schätzwerte aus der Farbkarte. Farbe und Färbekraft kannst du nach einem Probeauftrag anpassen – der Rechner nutzt dann deine Werte.</div><div class="piglib" id="bmg"></div><button class="btn g" id="pigreset">Schätzwerte zurücksetzen</button></div>
+ <div class="card"><h2>Mischfarben · alle 17 Pigmente</h2><div class="src" style="margin-top:0">Standardwerte aus Tageslicht-Fotos der Farbkarte (17.12.2026, Toner- und Intensitätsfelder mit Weißabgleich). Eigene Anpassungen bleiben erhalten; „Zurücksetzen“ stellt diese neuen Standardwerte her. Nach einem Probeauftrag kannst du Farbe und Färbekraft weiter anpassen.</div><div class="piglib" id="bmg"></div><button class="btn g" id="pigreset">Neue Standardwerte zurücksetzen</button></div>
  <div class="src" style="text-align:center;margin-bottom:12px">Calce Studio · Version <span id="ver"></span></div>
 </section>
 </main>
@@ -433,18 +433,19 @@ const nearN=h=>NCSV.map(([c,x])=>({code:c,h:x})).reduce((m,r)=>{const d=dE(h,r.h
 
 /* ---------- Mischrechner mit allen 17 Pigmenten ----------
    Modell: Kubelka-Munk-Naeherung (ein Koeffizient) in heller Base.
-   Pigmentfarben sind Schaetzwerte aus der Farbkarte (Foto) + Namensabgleich,
+   Pigmentfarben/Faerbestaerken am 17.12.2026 aus Tageslicht-Fotos der Farbkarte
+   (Toner- + Intensitaetsfelder Base/A/B/C/F, Weissabgleich) kalibriert,
    in der Pigment-Bibliothek editierbar (Kalibrierung per Probeauftrag). */
 const PIG_DEFAULT=[
- {n:1,name:"Pure Black",h:"#191B1C",s:1.35},{n:2,name:"Darkness",h:"#4A4433",s:.9},
- {n:3,name:"Earth",h:"#4A3319",s:.9},{n:4,name:"Antique Red",h:"#6B2A24",s:1.05},
- {n:5,name:"Dark Yellow",h:"#9A7B24",s:.85},{n:6,name:"Golden Yellow",h:"#C08A1E",s:.9},
- {n:9,name:"Cobalt Blue",h:"#243B8F",s:1.25},{n:11,name:"Violett",h:"#4A2596",s:1.25},
- {n:14,name:"Green English",h:"#245C2E",s:1.15},{n:19,name:"Light Brown",h:"#9A682E",s:.8},
- {n:20,name:"Chestnut",h:"#74401F",s:.9},{n:21,name:"Earthenware",h:"#5A4020",s:.85},
- {n:22,name:"Dark Tobacco",h:"#3B2A20",s:.95},{n:23,name:"Dark Brown",h:"#211712",s:1.05},
- {n:24,name:"Lavastone",h:"#565A5C",s:.65},{n:27,name:"Purple Red",h:"#7E1B2E",s:1.2},
- {n:29,name:"Anthracite Grey",h:"#343A3E",s:1.1}];
+ {n:1,name:"Pure Black",h:"#3C3630",s:.35},{n:2,name:"Darkness",h:"#68593B",s:.35},
+ {n:3,name:"Earth",h:"#6C4E33",s:.25},{n:4,name:"Antique Red",h:"#873F2D",s:.25},
+ {n:5,name:"Dark Yellow",h:"#B98948",s:.75},{n:6,name:"Golden Yellow",h:"#DF9933",s:.45},
+ {n:9,name:"Cobalt Blue",h:"#24447B",s:.4},{n:11,name:"Violett",h:"#764A7C",s:.5},
+ {n:14,name:"Green English",h:"#5A6B49",s:.7},{n:19,name:"Light Brown",h:"#B47647",s:1},
+ {n:20,name:"Chestnut",h:"#8F604B",s:1.35},{n:21,name:"Earthenware",h:"#7D6042",s:.9},
+ {n:22,name:"Dark Tobacco",h:"#634D3C",s:.75},{n:23,name:"Dark Brown",h:"#4A3E33",s:.65},
+ {n:24,name:"Lavastone",h:"#6C6253",s:1.8},{n:27,name:"Purple Red",h:"#8A4C49",s:1.85},
+ {n:29,name:"Anthracite Grey",h:"#4A4D4B",s:.95}];
 let PIGS=PIG_DEFAULT.map(x=>({...x})),pigRev=0;
 try{const o=JSON.parse(localStorage.getItem("cs_pigments_v1")||"{}");
  PIGS.forEach(x=>{const v=o[x.n];if(v){if(/^#[0-9a-f]{6}$/i.test(v.h||""))x.h=v.h.toUpperCase();if(+v.s>0)x.s=Math.min(2.5,Math.max(.3,+v.s))}})}catch(e){}
@@ -538,7 +539,7 @@ function rals(){if(!cur){$("recw").style.display="none";return}$("recw").style.d
   (small?` Achtung: Bei ${f1(b)} Eimer liegt eine Menge unter 0,5 ml und ist mit der Spritze schwer dosierbar – größere Probe anmischen.`:"")+`</div>`}
 function renderPigLib(){const g=$("bmg");if(!g)return;
  g.innerHTML=PIGS.map((x,i)=>`<div class="pigrow"><input type="color" value="${x.h}" data-pig="${i}" aria-label="Farbe ${x.n} ${x.name}">`+
-  `<div><div class="pn">${x.n} · ${x.name}</div><div class="ps">${x.h} · Schätzwert</div></div>`+
+  `<div><div class="pn">${x.n} · ${x.name}</div><div class="ps">${x.h} · Tageslicht-Standard</div></div>`+
   `<div><label>Färbekraft</label><input type="number" min="0.3" max="2.5" step="0.05" value="${x.s}" data-pigs="${i}"></div></div>`).join("");
  const savePigs=()=>{const o={};PIGS.forEach((x,i)=>{const d=PIG_DEFAULT[i];
    if(x.h!==d.h||x.s!==d.s)o[x.n]={h:x.h,s:x.s}});
@@ -547,7 +548,7 @@ function renderPigLib(){const g=$("bmg");if(!g)return;
  g.querySelectorAll("[data-pigs]").forEach(e=>e.onchange=()=>{const v=parseFloat(e.value);
   if(v>0){PIGS[+e.dataset.pigs].s=Math.min(2.5,Math.max(.3,v));savePigs();renderPigLib()}});
  const rb=$("pigreset");if(rb)rb.onclick=()=>{PIGS=PIG_DEFAULT.map(x=>({...x}));
-  localStorage.removeItem("cs_pigments_v1");pigCache();pigRev++;mixCache={};renderPigLib();rals();toast("Pigment-Schätzwerte zurückgesetzt")}}
+  localStorage.removeItem("cs_pigments_v1");pigCache();pigRev++;mixCache={};renderPigLib();rals();toast("Neue Pigment-Standardwerte hergestellt")}}
 window.__mix={PIGS:()=>PIGS,optimizeMix,currentMix,predictMix,dE00,linRGB,labLin,lin2hex};
 function pick(h,t,sub){cur=h.toUpperCase();curT=t;$("cp").value=cur;$("liq").setAttribute("fill",cur);$("rt").textContent=t;$("rh").textContent=cur;
  const hn=$("hint");if(sub){hn.style.display="block";hn.className="note";hn.textContent=sub}else hn.style.display="none";rals()}
@@ -584,7 +585,7 @@ cv.onclick=e=>{const R=cv.getBoundingClientRect(),x=Math.max(4,Math.round((e.cli
 $("cu").onclick=()=>{pick(ch,"Kamera-Scan");go("p2");setTimeout(()=>$("rec").scrollIntoView({behavior:"smooth"}),80)};
 calc();
 
-const APP_VERSION="2026-12-16.5";
+const APP_VERSION="2026-12-17.1";
 const TITLES={ph:["Heute"],pp:["Projekte"],p5:["Projekt"],p2:["Farbe"],p6:["Mehr"],p7:["Lager"]};
 let DEPTH=0;
 function show(id){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("on"));$(id).classList.add("on");
@@ -947,4 +948,4 @@ if(c){try{
  renderShareUi();renderInv();
 }catch(e){CL.on=false;CL.err=e.message;teamRender()}}
 </script>
-<script src="klimasil.js?v=2026-12-16.5"></script><script src="patches.js?v=2026-12-16.5"></script><script src="pdf-import.js?v=2026-12-16.5"></script><script src="einheiten.js?v=2026-12-16.5"></script><script src="aufbau.js?v=2026-12-16.5"></script><script src="erledigt.js?v=2026-12-16.5"></script><script src="bereiche.js?v=2026-12-16.5"></script><script src="abdichtung.js?v=2026-12-16.5"></script><script src="waende.js?v=2026-12-16.5"></script><script src="faltbar.js?v=2026-12-16.5"></script><script src="farbe-misch.js?v=2026-12-16.5"></script><script src="raeume.js?v=2026-12-16.5"></script><script src="redesign.js?v=2026-12-16.5"></script><script>(function(){function g(){document.documentElement.classList.add("rdy")}document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){requestAnimationFrame(g)},60)});setTimeout(g,2500)})()</script></body></html>
+<script src="klimasil.js?v=2026-12-17.1"></script><script src="patches.js?v=2026-12-17.1"></script><script src="pdf-import.js?v=2026-12-17.1"></script><script src="einheiten.js?v=2026-12-17.1"></script><script src="aufbau.js?v=2026-12-17.1"></script><script src="erledigt.js?v=2026-12-17.1"></script><script src="bereiche.js?v=2026-12-17.1"></script><script src="abdichtung.js?v=2026-12-17.1"></script><script src="waende.js?v=2026-12-17.1"></script><script src="faltbar.js?v=2026-12-17.1"></script><script src="farbe-misch.js?v=2026-12-17.1"></script><script src="raeume.js?v=2026-12-17.1"></script><script src="redesign.js?v=2026-12-17.1"></script><script>(function(){function g(){document.documentElement.classList.add("rdy")}document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){requestAnimationFrame(g)},60)});setTimeout(g,2500)})()</script></body></html>
