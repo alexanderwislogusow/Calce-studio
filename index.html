@@ -87,7 +87,7 @@ canvas{width:100%;display:none;border-radius:16px;margin-top:12px;border:1px sol
 .bm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mixcmp{display:flex;gap:10px;margin:4px 0 12px}.mixcmp>div{flex:1}.mixcmp .swf{height:54px;border-radius:13px;border:1px solid #0003}.mixcmp .cap{font-size:13px;color:var(--m);margin-top:5px;line-height:1.35}
 .piglib{display:grid;grid-template-columns:1fr;gap:8px}.pigrow{display:grid;grid-template-columns:52px 1fr 86px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}.pigrow:first-child{border-top:0}
-.pigrow input[type=color]{width:52px;height:44px;padding:2px}.pigrow input[type=number]{height:44px}.pigrow .pn{font-weight:700;font-size:14.5px}.pigrow .ps{font-size:12.5px;color:var(--m)}
+.pigrow input[type=color]{width:52px;height:44px;padding:2px}.pigown{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#f3e2c7;color:#7a4b12;font-size:11.5px;font-weight:700;vertical-align:1px}.pigstd{margin-top:5px;min-height:44px;padding:6px 12px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.pigrow input[type=number]{height:44px}.pigrow .pn{font-weight:700;font-size:14.5px}.pigrow .ps{font-size:12.5px;color:var(--m)}
 .empty{text-align:center;color:var(--m);padding:16px;font-size:13px}
 details{margin-top:12px}summary{cursor:pointer;font-weight:700;color:var(--a);padding:6px 0;font-size:14px}
 .tst{font-size:13px;color:var(--m);margin-bottom:8px}.tst.ok{color:var(--ok)}.tst.er{color:var(--er)}
@@ -330,7 +330,7 @@ service cloud.firestore {
 }</pre>
   <button class="btn g" id="rcopy">Regeln kopieren</button>
  </div>
- <div class="card"><h2>Mischfarben · alle 17 Pigmente</h2><div class="src" style="margin-top:0">Standardwerte aus Tageslicht-Fotos der Farbkarte (17.12.2026, Toner- und Intensitätsfelder mit Weißabgleich). Eigene Anpassungen bleiben erhalten; „Zurücksetzen“ stellt diese neuen Standardwerte her. Nach einem Probeauftrag kannst du Farbe und Färbekraft weiter anpassen.</div><div class="piglib" id="bmg"></div><button class="btn g" id="pigreset">Neue Standardwerte zurücksetzen</button></div>
+ <div class="card"><h2>Mischfarben · alle 17 Pigmente</h2><div class="src" style="margin-top:0">Standardwerte aus Tageslicht-Fotos der Farbkarte (17.12.2026, Toner- und Intensitätsfelder mit Weißabgleich). Die neuen Werte gelten automatisch – nur Pigmente mit eigener Anpassung behalten deine Werte und sind unten markiert. „Alle zurücksetzen“ löscht diese eigenen Anpassungen, deshalb fragt die App vorher nach. Nach einem Probeauftrag kannst du Farbe und Färbekraft weiter anpassen.</div><div class="src" id="pigsum" style="margin:8px 0 0"></div><div class="piglib" id="bmg"></div><button class="btn g" id="pigreset">Alle auf neue Standardwerte zurücksetzen</button></div>
  <div class="src" style="text-align:center;margin-bottom:12px">Calce Studio · Version <span id="ver"></span></div>
 </section>
 </main>
@@ -538,16 +538,24 @@ function rals(){if(!cur){$("recw").style.display="none";return}$("recw").style.d
   `Immer erst 0,1 Eimer als Probe anmischen, trocknen lassen und mit der Farbkarte vergleichen – Probeauftrag bleibt Pflicht.`+
   (small?` Achtung: Bei ${f1(b)} Eimer liegt eine Menge unter 0,5 ml und ist mit der Spritze schwer dosierbar – größere Probe anmischen.`:"")+`</div>`}
 function renderPigLib(){const g=$("bmg");if(!g)return;
- g.innerHTML=PIGS.map((x,i)=>`<div class="pigrow"><input type="color" value="${x.h}" data-pig="${i}" aria-label="Farbe ${x.n} ${x.name}">`+
-  `<div><div class="pn">${x.n} · ${x.name}</div><div class="ps">${x.h} · Tageslicht-Standard</div></div>`+
-  `<div><label>Färbekraft</label><input type="number" min="0.3" max="2.5" step="0.05" value="${x.s}" data-pigs="${i}"></div></div>`).join("");
+ const own=PIGS.map((x,i)=>x.h!==PIG_DEFAULT[i].h||x.s!==PIG_DEFAULT[i].s);
+ const nOwn=own.filter(Boolean).length, sum=$("pigsum");
+ if(sum)sum.textContent=nOwn?`${nOwn} von 17 Pigmenten ${nOwn===1?"hat":"haben"} eine eigene Anpassung und ${nOwn===1?"behält":"behalten"} deine Werte. Alle anderen rechnen schon mit den neuen Tageslicht-Standardwerten.`:"Alle 17 Pigmente rechnen mit den neuen Tageslicht-Standardwerten – keine eigene Anpassung gespeichert.";
+ g.innerHTML=PIGS.map((x,i)=>{const d=PIG_DEFAULT[i];return `<div class="pigrow"><input type="color" value="${x.h}" data-pig="${i}" aria-label="Farbe ${x.n} ${x.name}">`+
+  `<div><div class="pn">${x.n} · ${x.name}${own[i]?'<span class="pigown">Eigene Anpassung</span>':''}</div><div class="ps">${x.h} · ${own[i]?`dein Wert · Standard ${d.h}, Färbekraft ${d.s}`:"Tageslicht-Standard"}</div>${own[i]?`<button class="pigstd" data-pigstd="${i}">Nur dieses auf Standard</button>`:""}</div>`+
+  `<div><label>Färbekraft</label><input type="number" min="0.3" max="2.5" step="0.05" value="${x.s}" data-pigs="${i}"></div></div>`}).join("");
  const savePigs=()=>{const o={};PIGS.forEach((x,i)=>{const d=PIG_DEFAULT[i];
    if(x.h!==d.h||x.s!==d.s)o[x.n]={h:x.h,s:x.s}});
   localStorage.setItem("cs_pigments_v1",JSON.stringify(o));pigCache();pigRev++;mixCache={};rals()};
  g.querySelectorAll("[data-pig]").forEach(e=>e.oninput=()=>{PIGS[+e.dataset.pig].h=e.value.toUpperCase();savePigs();renderPigLib()});
  g.querySelectorAll("[data-pigs]").forEach(e=>e.onchange=()=>{const v=parseFloat(e.value);
   if(v>0){PIGS[+e.dataset.pigs].s=Math.min(2.5,Math.max(.3,v));savePigs();renderPigLib()}});
- const rb=$("pigreset");if(rb)rb.onclick=()=>{PIGS=PIG_DEFAULT.map(x=>({...x}));
+ g.querySelectorAll("[data-pigstd]").forEach(e=>e.onclick=()=>{const i=+e.dataset.pigstd;
+  PIGS[i]={...PIG_DEFAULT[i]};savePigs();renderPigLib();toast(`${PIGS[i].n} ${PIGS[i].name} auf Standard zurückgesetzt`)});
+ const rb=$("pigreset");if(rb)rb.onclick=()=>{const n=PIGS.filter((x,i)=>x.h!==PIG_DEFAULT[i].h||x.s!==PIG_DEFAULT[i].s).length;
+  if(!n){toast("Alle Pigmente sind schon auf den neuen Standardwerten");return}
+  if(!confirm(`${n} eigene Pigment-Anpassung${n===1?"":"en"} wirklich löschen und alle 17 auf die neuen Tageslicht-Standardwerte zurücksetzen?`))return;
+  PIGS=PIG_DEFAULT.map(x=>({...x}));
   localStorage.removeItem("cs_pigments_v1");pigCache();pigRev++;mixCache={};renderPigLib();rals();toast("Neue Pigment-Standardwerte hergestellt")}}
 window.__mix={PIGS:()=>PIGS,optimizeMix,currentMix,predictMix,dE00,linRGB,labLin,lin2hex};
 function pick(h,t,sub){cur=h.toUpperCase();curT=t;$("cp").value=cur;$("liq").setAttribute("fill",cur);$("rt").textContent=t;$("rh").textContent=cur;
@@ -585,7 +593,7 @@ cv.onclick=e=>{const R=cv.getBoundingClientRect(),x=Math.max(4,Math.round((e.cli
 $("cu").onclick=()=>{pick(ch,"Kamera-Scan");go("p2");setTimeout(()=>$("rec").scrollIntoView({behavior:"smooth"}),80)};
 calc();
 
-const APP_VERSION="2026-12-17.1";
+const APP_VERSION="2026-12-17.2";
 const TITLES={ph:["Heute"],pp:["Projekte"],p5:["Projekt"],p2:["Farbe"],p6:["Mehr"],p7:["Lager"]};
 let DEPTH=0;
 function show(id){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("on"));$(id).classList.add("on");
@@ -948,4 +956,4 @@ if(c){try{
  renderShareUi();renderInv();
 }catch(e){CL.on=false;CL.err=e.message;teamRender()}}
 </script>
-<script src="klimasil.js?v=2026-12-17.1"></script><script src="patches.js?v=2026-12-17.1"></script><script src="pdf-import.js?v=2026-12-17.1"></script><script src="einheiten.js?v=2026-12-17.1"></script><script src="aufbau.js?v=2026-12-17.1"></script><script src="erledigt.js?v=2026-12-17.1"></script><script src="bereiche.js?v=2026-12-17.1"></script><script src="abdichtung.js?v=2026-12-17.1"></script><script src="waende.js?v=2026-12-17.1"></script><script src="faltbar.js?v=2026-12-17.1"></script><script src="farbe-misch.js?v=2026-12-17.1"></script><script src="raeume.js?v=2026-12-17.1"></script><script src="redesign.js?v=2026-12-17.1"></script><script>(function(){function g(){document.documentElement.classList.add("rdy")}document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){requestAnimationFrame(g)},60)});setTimeout(g,2500)})()</script></body></html>
+<script src="klimasil.js?v=2026-12-17.2"></script><script src="patches.js?v=2026-12-17.2"></script><script src="pdf-import.js?v=2026-12-17.2"></script><script src="einheiten.js?v=2026-12-17.2"></script><script src="aufbau.js?v=2026-12-17.2"></script><script src="erledigt.js?v=2026-12-17.2"></script><script src="bereiche.js?v=2026-12-17.2"></script><script src="abdichtung.js?v=2026-12-17.2"></script><script src="waende.js?v=2026-12-17.2"></script><script src="faltbar.js?v=2026-12-17.2"></script><script src="farbe-misch.js?v=2026-12-17.2"></script><script src="raeume.js?v=2026-12-17.2"></script><script src="redesign.js?v=2026-12-17.2"></script><script>(function(){function g(){document.documentElement.classList.add("rdy")}document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){requestAnimationFrame(g)},60)});setTimeout(g,2500)})()</script></body></html>
